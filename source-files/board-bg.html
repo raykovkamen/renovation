@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="bg"><head><meta charset="utf-8"><title>Основното помещение: избраните продукти</title><style>
+:root{--bg:#141414;--ink:#f2f2ef;--mute:#a3a39e;--rule:#2e2e2c;--acc:#e2622f}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 "Segoe UI",system-ui,sans-serif}
+.page{width:1600px;padding:40px 56px}
+h1{font-size:40px;margin:0 0 6px;letter-spacing:-.02em}
+.lede{color:var(--mute);margin:0 0 18px;font-size:17px;max-width:1300px}
+.sum{display:flex;gap:12px;margin:0 0 8px;flex-wrap:wrap}
+.sum div{border:1px solid var(--rule);border-radius:8px;padding:10px 14px}
+.sum b{font-size:22px;display:block}.sum span{color:var(--mute);font-size:13px}
+.sum .t{border-color:var(--acc)}.sum .t b{color:var(--acc)}
+h2{font-size:21px;margin:26px 0 10px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.c{background:#1c1c1b;border-radius:8px;overflow:hidden;border:1px solid var(--rule)}
+.im{height:170px;background:#fff;display:flex;align-items:center;justify-content:center}
+.im img{max-width:100%;max-height:100%;object-fit:contain}
+.im.cover img{width:100%;height:100%;object-fit:cover}
+.im.none{background:#2a2a29;color:var(--mute);font-size:13px;text-align:center;padding:10px}
+.tx{padding:8px 10px 10px}
+.tx b{display:block;font-size:14.5px}
+.tx .p{color:var(--mute);font-size:12.5px;margin:2px 0 6px;min-height:32px}
+.tx .pr{display:flex;justify-content:space-between;font-size:13px}
+.pr span:first-child{font-weight:700;color:var(--ink)}.pr span:last-child{color:var(--mute)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:26px;border-top:1px solid var(--rule);padding-top:14px}
+ul{margin:4px 0 0;padding-left:1.2em}li{margin-bottom:4px}h3{margin:0 0 4px;font-size:17px}
+</style></head><body><div class="page">
+<h1>Основното помещение: избраните продукти</h1>
+<p class="lede">Реалните продукти, избрани за помещението, от български магазини, с цени, проверени на 7.12.2026 г. Линковете са в списъка за пазаруване.</p>
+<div class="sum" id="sum"></div>
+<div id="g"></div>
+<div class="notes">
+<div><h3>Да се провери преди поръчка</h3><ul>
+<li><b>Работен плот:</b> Egger F235 Шист Скиваро, черна матова имитация на шисти, от Bauhaus: един плот 4,1 м и гръб 8 мм в същия декор. Разкроява се по размер в цех за плотове или от монтажника. Вижте мостра на живо: шарката на камъка варира.</li><li><b>Хладилник:</b> RISNÄS и VÄRMD вече не се продават; заменят ги TINAD и MATTRADITION. Проверете дали височината на TINAD пасва в колоната от 220 см.</li>
+<li><b>Под:</b> Quick-Step Midnight Oak е по поръчка и е много тъмен, почти черно-кафяв. Първо вижте истинска дъска на дневна светлина.</li>
+<li><b>Диван:</b> JYSK EGENSE няма сваляема дамаска, но антрацитният плат скрива петната. Краката са от светло дърво; черни резервни крака струват ок. 20 €.</li>
+<li><b>Прозорци:</b> измерете преди да купите пердетата. Северните прозорци до стълбата остават без пердета (пердето би се търкало в стълбата).</li></ul></div>
+<div><h3>Промени спрямо първия списък</h3><ul>
+<li>Под: ламинат → <b>трислоен паркет Quick-Step Midnight Oak</b>, +6 м² от същите дъски за ТВ стената, за пълно съвпадение. Рустикалният Egger отпада.</li>
+<li>Диван: сив IKEA SALTSJÖBADEN → <b>антрацитен JYSK EGENSE</b>.</li>
+<li>Холна маса: ниска LACK → <b>черна маса с повдигащ се плот</b>; плотът се вдига за хранене.</li>
+<li>Маса за гости: бяла IKEA NORDEN → <b>черна сгъваема маса на колелца</b>, сгъната е 23 см.</li>
+<li>Пендели и луни: намерени реални продукти (Praktiker, Philips).</li></ul></div></div>
+</div>
+<script>
+const S=[
+['Кухня',[
+['k_front','Кухненски шкафове и врати','IKEA METOD с матови антрацитни врати NICKEBO, панти, крачета, цокъл, дребни части','1 705','IKEA'],
+['k_F235','Работен плот и гръб','Egger F235 Шист Скиваро, черен мат, плот 38 мм 4,1 м + гръб 8 мм в същия декор','288','Bauhaus',1],
+['k_sink2','Черна мивка','KILSVIKEN 72×46 с отцедник, кварцов композит','189','IKEA'],
+['k_tap','Черен смесител','DELSJÖN','102','IKEA'],
+['a_hob','Индукционен плот 60','VILSTA IKEA 300','255','IKEA'],
+['a_oven','Фурна, черна','SPJUTBO IKEA 300','337','IKEA'],
+['a_micro','Микровълнова, вградена','MATTRADITION, черна','306','IKEA'],
+['a_dish','Съдомиялна, вградена','LAGAN','383','IKEA'],
+['a_fridge2','Хладилник с фризер, вграден','TINAD IKEA 500','613','IKEA'],
+['a_hood','Абсорбатор, комин, черен','RULLBO IKEA 300','204','IKEA'],
+]],
+['Под, стени и техника',[
+['up_floor','Под + ТВ стена','Quick-Step Palazzo Midnight Oak, трислоен, четкан и маслен, 19 пакета, 39,4 м² (+ подложка 237 €)','3 262','Паркетен свят',1],
+['m_skirting','Скрит перваз, черен','Вграден алуминиев, 13 профила × 2 м','260','vrati-yukka.bg',1],
+['m_led','LED осветление','Лента ACA 3000 K + черни профили + захранвания','117','led-zona.bg'],
+['m_switch','Ключове и димери','Schneider Sedna Design, антрацит, 2 димера','241','Bauhaus'],
+['m_ac','Климатик','Gree Infinity II 18000 BTU, A++, с монтаж','989','Klimatici.bg'],
+['up_spot','Луни ×6','Philips Ledinaire DN065B, 12 W, 3000 K: 5 в кухнята + 1 над холната маса (версия с димиране)','76','LED-Zona'],
+]],
+['Дневна',[
+['up_sofa','Диван','JYSK EGENSE, триместен, тъмносив, 200 см','369','JYSK'],
+['f_bench','ТВ шкаф','IKEA JÄTTESTA, черен, 160×40','157','IKEA'],
+['up_table','Холна маса с повдигащ се плот','Черна, 100×50, плотът се вдига за хранене','97','eMAG'],
+['f_rug','Килим','IKEA VODSKOV, плоскотъкан, 170×240','143','IKEA'],
+['up_pendant','Пендели ×2','VITO VITEZ-XM, матов черен купол, ø28','22','Praktiker'],
+]],
+['Кът за гости и прозорци',[
+['up_gateleg','Маса за гости','Homcom, сгъваема, черна, сгъната 23 см, на колелца','80','eMAG'],
+['f_chair','Сгъваеми столове ×4','IKEA VIHALS, черни','63','IKEA'],
+['f_frame','Рамка с постер','IKEA LOMVIKEN 61×91, черна + постер BILD','39','IKEA'],
+['t_curtain','Тюлени пердета ×10','IKEA SILVERLÖNN, светлосиви, 145×300: северните и западният прозорец','128','IKEA'],
+['t_track','Таванна релса','IKEA VIDGA, 5 × 140 см','51','IKEA'],
+]]];
+const sums=[['Кухненски мебели','2 283'],['Уреди','2 098'],['Под, стени, техника','4 943'],['Мебели и текстил','1 149'],['Труд (прибл. оценка)','4 730'],['Резерв 15%','2 230']];
+document.getElementById('sum').innerHTML=sums.map(([a,b])=>`<div><b>${b} €</b><span>${a}</span></div>`).join('')+`<div class="t"><b>≈ 17 430 €</b><span>Общо</span></div>`;
+document.getElementById('g').innerHTML=S.map(([h,items])=>`<h2>${h}</h2><div class="grid">`+items.map(([f,t,p,pr,sh,cov])=>`<div class="c"><div class="im${f?'':' none'}${cov?' cover':''}">${f?`<img src="photos/${f}.${f=='m_switch'?'png':'jpg'}">`:'няма снимка'}</div><div class="tx"><b>${t}</b><div class="p">${p}</div><div class="pr"><span>${pr} €</span><span>${sh}</span></div></div></div>`).join('')+`</div>`).join('');
+</script></body></html>

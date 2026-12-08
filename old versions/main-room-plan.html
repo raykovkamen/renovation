@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main Room Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and exact like an architect's sheet
+   IDEA the client's own plan drawings: dark sheet, white walls, orange door arcs
+   PICTURE the room drawn to scale in mm, every piece numbered
+   COLOUR charcoal sheet / white paper, wall ink, orange marks, window blue
+   TYPE Hanken Grotesk throughout
+   LAYOUT title across the top; plan left, numbered list right; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#141414);--ink:light-dark(#151515,#f2f2ef);--mute:light-dark(#5c5c58,#a3a39e);--rule:light-dark(#dcdcd6,#2e2e2c);--acc:#e2622f;--win:#3d84e8;--k:light-dark(#cfcfca,#3e3e3b);--kt:light-dark(#a9a9a3,#5a5a56);--l:light-dark(#ece9e2,#26241f);--paper:light-dark(#ffffff,#1b1b1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+.lede{max-width:68ch;margin:0;color:var(--mute);font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:28px}
+.plan{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:12px}
+.plan svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px;border:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule);padding:6px 8px}
+td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n{width:2.2em}
+.badge{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:13px}
+td.p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grp td{padding-top:20px;font-weight:700;border-bottom:1px solid var(--ink)}
+.tot td{font-weight:700}
+small,.note{color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;border-top:1px solid var(--rule)}
+ul{margin:0;padding-left:1.1em}
+li{margin-bottom:6px}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.plan{max-width:560px}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 4px}.stack td.w{grid-column:2/4}.stack td.s{grid-column:2/3}.stack .grp td{grid-column:1/-1}.stack td.p{grid-column:3;grid-row:1}.stack .tot td:nth-child(2){grid-column:2}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+<div class="wrap">
+<h1>Main room: kitchen, dining and living</h1>
+<p class="lede">The kitchen is an L along the east and south walls. Dining sits in the middle, and the sofa faces a TV on the west wall, side-on to the view. Nothing stands against the north windows, and nothing hangs on the light east wall.</p>
+</div>
+</header>
+<main class="band">
+<div class="wrap grid">
+<figure class="plan" style="margin:0">
+<svg id="plan" viewBox="-1000 -820 6550 8820" role="img" aria-label="Floor plan of the main room with numbered furniture"></svg>
+<div class="legend"><span><i style="background:var(--k)"></i>Kitchen base units</span><span><i style="background:var(--kt)"></i>Tall units</span><span><i style="background:var(--l)"></i>Furniture</span><span><i style="background:var(--win)"></i>Windows</span></div>
+<p class="note" style="margin:8px 0 0">Drawn to scale from your measurements, north on the left as in your sketch. Dashed: table extended and guest chairs.</p>
+</figure>
+<section>
+<table class="stack">
+<thead><tr><th>#</th><th>Item</th><th>Where / size</th><th style="text-align:right">Price</th></tr></thead>
+<tbody id="list"></tbody>
+</table>
+<p class="note">Kitchen: IKEA's kitchen planner priced the cabinets and appliances at 5,070.46 €. That figure excludes the corner carousel, the microwave and the dark fronts, so expect the real total to be higher. Living prices are from IKEA's room planner.</p>
+</section>
+</div>
+</main>
+<section class="band" style="padding-top:0">
+<div class="wrap cols" style="padding-top:28px">
+<div><h2>Wall rules this plan follows</h2><ul>
+<li><b>North wall (windows):</b> nothing stands against it.</li>
+<li><b>East wall (light AAC block):</b> only floor-standing base units with a worktop. No wall cabinets, no shelves, no AC.</li>
+<li><b>South wall:</b> carries the hood and all the tall units. The riser is boxed in between the oven tower and the fridge.</li>
+</ul></div>
+<div><h2>Check on site before ordering</h2><ul>
+<li>Water and drain for the sink at 2.2–3.0 m along the east wall, plus the dishwasher next to it.</li>
+<li>A separate circuit for the induction hob and the oven tower.</li>
+<li>The stair's real size and where you step on. The sofa leaves about 55 cm in front of it.</li>
+<li>The space for the TV bench, 1.2 m wide between the stair and the corner.</li>
+</ul></div>
+<div><h2>What changed from the IKEA planners</h2><ul>
+<li>The corner carousel is back in the south-east corner; IKEA's planner wouldn't place it there.</li>
+<li>The oven tower now holds a microwave above the oven.</li>
+<li>JÄTTESTA (160 cm) doesn't fit beside the stair, so the TV bench is a 120 cm one.</li>
+</ul></div>
+</div>
+</section>
+<script>
+{
+const items=[
+{g:'Kitchen: matt anthracite fronts, dark stone-look worktop, black handles'},
+{n:1,name:'Corner base cabinet with carousel',w:'South-east corner, 88×88 cm',p:''},
+{n:2,name:'Integrated dishwasher',w:'East wall, 60 cm',p:''},
+{n:3,name:'Sink base cabinet with sink and tap',w:'East wall, 80 cm',p:''},
+{n:4,name:'Drawer base cabinet, 3 MAXIMERA drawers',w:'East wall, 60 cm',p:''},
+{n:5,name:'Hob base cabinet with drawers, induction hob, hood above',w:'South wall, 80 cm, with a 9 cm filler at the corner',p:''},
+{n:6,name:'Tall unit: built-in oven below, built-in microwave above',w:'South wall, 60 cm, next to the riser',p:''},
+{n:7,name:'Tall unit with integrated fridge/freezer',w:'South wall, 60 cm, other side of the riser',p:''},
+{n:8,name:'Tall pull-out pantry',w:'South wall, 30 cm, next to the door',p:''},
+{g:'Dining and living'},
+{n:9,name:'NORDVIKEN drop-leaf table, black',w:'74×74 cm, opens to 104 cm for 4',p:'157.51 €'},
+{n:10,name:'2× YNGVAR chair, anthracite',w:'Plus 2 folding chairs stored for guests',p:'198.10 €'},
+{n:11,name:'SALTSJÖBADEN 3-seat sofa, Tonerud grey, black legs',w:'About 215×95 cm, facing west',p:'473.19 €'},
+{n:12,name:'TV bench 120 cm, black (e.g. BESTÅ)',w:'West wall, between stair and corner',p:'check'},
+{t:1,name:'Dining and living, without the TV bench',p:'828.80 €'}];
+const list=document.getElementById('list');
+list.innerHTML=items.map(i=>i.g?`<tr class="grp"><td colspan="4">${i.g}</td></tr>`:i.t?`<tr class="tot"><td></td><td colspan="2">${i.name}</td><td class="p">${i.p}</td></tr>`:`<tr><td class="n"><span class="badge">${i.n}</span></td><td class="s">${i.name}</td><td class="w"><small>${i.w}</small></td><td class="p">${i.p}</td></tr>`).join('');
+
+const R=(x,y,w,h,f,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="var(--ink)" stroke-width="18" ${extra}/>`;
+const B=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="185" fill="var(--acc)"/><text x="${x}" y="${y+78}" text-anchor="middle" font-size="220" font-weight="700" fill="#fff">${n}</text>`;
+const T=(s,x,y,a='middle',sz=230,c='var(--mute)',rot='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" fill="${c}" ${rot}>${s}</text>`;
+const dimV=(x,y1,y2,s)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--mute)" stroke-width="12"/><line x1="${x-70}" y1="${y1}" x2="${x+70}" y2="${y1}" stroke="var(--mute)" stroke-width="12"/><line x1="${x-70}" y1="${y2}" x2="${x+70}" y2="${y2}" stroke="var(--mute)" stroke-width="12"/>`+T(s,x+110,(y1+y2)/2+80,'start',210);
+const dimH=(y,x1,x2,s,dy=-90)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--mute)" stroke-width="12"/><line x1="${x1}" y1="${y-70}" x2="${x1}" y2="${y+70}" stroke="var(--mute)" stroke-width="12"/><line x1="${x2}" y1="${y-70}" x2="${x2}" y2="${y+70}" stroke="var(--mute)" stroke-width="12"/>`+T(s,(x1+x2)/2,y+dy,'middle',210);
+
+let s='';
+// floor
+s+=`<path d="M0 0H4470V4990H2830V7190H0Z" fill="var(--paper)"/>`;
+// windows on north wall
+s+=`<line x1="-70" y1="0" x2="-70" y2="7190" stroke="var(--win)" stroke-width="90"/>`;
+// kitchen: worktop and base units
+s+=`<path d="M1590 0H4470V1770H3835V635H1590Z" fill="var(--k)" stroke="var(--ink)" stroke-width="18"/>`;
+s+=R(3590,0,880,880,'var(--k)')+`<path d="M3590 880A880 880 0 0 1 4470 0" fill="none" stroke="var(--mute)" stroke-width="14" stroke-dasharray="50 40"/>`;
+s+=R(2990,0,600,600,'var(--k)');
+s+=R(2190,0,800,600,'var(--k)')+`<rect x="2350" y="110" width="480" height="380" rx="70" fill="none" stroke="var(--ink)" stroke-width="18"/>`;
+s+=R(1590,0,600,600,'var(--k)');
+s+=R(3870,880,600,90,'var(--k)');
+s+=R(3870,970,600,800,'var(--k)')+[[4030,1160],[4310,1160],[4030,1580],[4310,1580]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="105" fill="none" stroke="var(--ink)" stroke-width="16"/>`).join('');
+s+=R(3870,1770,600,600,'var(--kt)');
+s+=R(4040,2370,430,430,'var(--k)')+`<circle cx="4255" cy="2585" r="150" fill="none" stroke="var(--ink)" stroke-width="16"/><line x1="4150" y1="2690" x2="4360" y2="2480" stroke="var(--ink)" stroke-width="16"/>`;
+s+=R(3870,2800,600,600,'var(--kt)');
+s+=R(3870,3400,600,300,'var(--kt)');
+// dining
+s+=R(1180,1930,740,1040,'none','stroke-dasharray="60 50" stroke-opacity=".6"');
+s+=R(1180,2080,740,740,'var(--l)');
+s+=R(1300,1560,500,470,'var(--l)','rx="60"')+R(1300,2870,500,470,'var(--l)','rx="60"');
+s+=R(640,2200,470,500,'none','rx="60" stroke-dasharray="60 50" stroke-opacity=".6"')+R(1990,2200,470,500,'none','rx="60" stroke-dasharray="60 50" stroke-opacity=".6"');
+// sofa facing west (down)
+s+=R(650,4100,2150,950,'var(--l)','rx="70"')+R(650,4100,2150,230,'var(--l)','rx="60"')+R(650,4100,210,950,'var(--l)','rx="60"')+R(2590,4100,210,950,'var(--l)','rx="60"');
+s+=`<line x1="1437" y1="4330" x2="1437" y2="5050" stroke="var(--ink)" stroke-width="12"/><line x1="2013" y1="4330" x2="2013" y2="5050" stroke="var(--ink)" stroke-width="12"/>`;
+// tv bench and tv
+s+=R(1625,6790,1200,400,'var(--l)')+`<rect x="1775" y="6880" width="900" height="70" fill="var(--ink)"/>`;
+// stair
+s+=`<circle cx="850" cy="6345" r="760" fill="var(--paper)" stroke="var(--mute)" stroke-width="18"/>`+Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<line x1="850" y1="6345" x2="${850+760*Math.cos(a)}" y2="${6345+760*Math.sin(a)}" stroke="var(--mute)" stroke-width="12"/>`}).join('')+`<circle cx="850" cy="6345" r="70" fill="var(--mute)"/><path d="M490 6345A360 360 0 1 1 850 6705" fill="none" stroke="var(--acc)" stroke-width="30"/><path d="M850 6705l110 -70v140z" fill="var(--acc)"/>`;
+// walls
+s+=`<path d="M0 0H4470V4990H2830V7190H0Z" fill="none" stroke="var(--ink)" stroke-width="110" stroke-linejoin="miter"/>`;
+s+=`<line x1="4470" y1="3700" x2="4470" y2="4500" stroke="var(--paper)" stroke-width="140"/>`;
+s+=`<line x1="4470" y1="3700" x2="3670" y2="3700" stroke="var(--acc)" stroke-width="30"/><path d="M3670 3700A800 800 0 0 0 4470 4500" fill="none" stroke="var(--acc)" stroke-width="16" stroke-dasharray="60 45"/>`;
+// badges
+s+=B(1,4030,440)+B(2,3290,300)+B(3,2590,300)+B(4,1890,300)+B(5,4170,1370)+B(6,4170,2070)+B(7,4170,3100)+B(8,4170,3550)+B(9,1550,2450)+B(10,1550,1795)+B(11,1725,4690)+B(12,2225,6560);
+// zone labels
+s+=T('Kitchen',2700,1150)+T('Dining',1550,3700)+T('Living',1725,5420)+T('Stair',850,5460)+T('Entry',3650,4830)+T('Riser',3780,2660,'end',200);
+// dimensions
+s+=dimH(-380,0,4470,'4.47 m · east wall');
+s+=dimH(7570,0,2830,'2.83 m · west wall',260);
+s+=dimH(5330,2830,4470,'1.64',260);
+s+=dimV(4880,0,2370,'2.37')+dimV(4880,2370,2800,'0.43')+dimV(4880,2800,3700,'0.90')+dimV(4880,3700,4500,'0.80')+dimV(4880,4500,4990,'0.49')+dimV(4880,4990,7190,'2.20');
+s+=`<text transform="translate(-460 3595) rotate(-90)" text-anchor="middle" font-size="220" fill="var(--win)" font-weight="500">7.19 m · north wall, all windows, kept clear</text>`;
+document.getElementById('plan').innerHTML=s;
+}
+</script>
+</body>
+</html>

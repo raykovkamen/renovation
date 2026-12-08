@@ -1,0 +1,105 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--bg:#141414;--ink:#f2f2ef;--mute:#a3a39e;--rule:#2e2e2c;--acc:#e2622f;--win:#3d84e8;--k:#3e3e3b;--kt:#4d4d49;--l:#2b2924;--paper:#1b1b1a;--pow:#e2622f;--lit:#f2c84b;--wat:#3d84e8;--sw:#f2f2ef}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,sans-serif}
+.page{width:1600px;padding:44px 56px}
+h1{font-size:42px;line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+.lede{color:var(--mute);margin:0 0 22px;max-width:1250px;font-size:18px}
+.row{display:grid;grid-template-columns:600px 1fr;gap:40px;align-items:start}
+svg{display:block;width:100%;height:auto}svg text{font-family:"Segoe UI",system-ui,sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:13px;padding:4px 6px;border-bottom:1px solid var(--rule)}
+td{padding:5px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.h{white-space:nowrap;text-align:right}
+.grp td{font-weight:700;padding-top:12px;border-bottom:1px solid var(--ink)}
+.c{white-space:nowrap;display:inline-grid;place-items:center;min-width:30px;height:22px;border-radius:11px;font-weight:700;font-size:12px;padding:0 5px}
+.p{background:var(--pow);color:#fff}.l{background:var(--lit);color:#111}.w{background:var(--wat);color:#fff}.s{background:var(--sw);color:#111;border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:8px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px}
+h2{font-size:18px;margin:0 0 6px}ul{margin:0;padding-left:1.1em}li{margin-bottom:4px}
+</style></head><body><div class="page">
+<h1>Sockets, lights, switches and water: install before the walls are closed</h1>
+<p class="lede">Positions on the east wall are measured from the north (window) corner. Positions on the south wall are measured from the east corner. Heights are to the centre of the box, above the finished floor. The furniture is shown faintly for context.</p>
+<div class="row">
+<div><svg id="plan" viewBox="-900 -800 6500 8900"></svg>
+<div class="legend"><span><span class="c p">P</span> power</span><span><span class="c l">L</span> ceiling light</span><span><span class="c s">S</span> switch</span><span><span class="c w">W</span> water</span><span>grey dashed: hood duct</span></div></div>
+<div><table><thead><tr><th></th><th>What</th><th>Where</th><th style="text-align:right">Height</th></tr></thead><tbody id="list"></tbody></table></div>
+</div>
+<div class="notes">
+<div><h2>Circuits (electrician to confirm)</h2><ul><li>Hob: its own circuit, sized to the hob. Induction hobs are about 7.4 kW: usually 2 phases at 16 A, or 1 phase at 32 A.</li><li>Oven, dishwasher and fridge: each on its own 16 A circuit.</li><li>Microwave and worktop sockets: one shared kitchen circuit, with RCD protection.</li><li>Total load (hob, oven, 18000 BTU AC, bathroom floor heating and towel rail, boiler and washing machine in the storage room): the electrician checks the house supply and decides whether a new panel upstairs is needed.</li></ul></div>
+<div><h2>Before the floor and walls are finished</h2><ul><li>The drain from the sink on the east wall must reach the house drain with a 1–2% fall. Check the route first.</li><li>If the hood vents outside: Ø150 duct along the ceiling to the east wall, through a Ø160 core hole centred at about 220 cm (the ceiling there is only about 238 cm).</li><li>Floor box P11 needs its conduit laid in the floor screed.</li><li>A smoke alarm on the ceiling at the top of the stair (battery, 10-year, no wiring needed).</li><li>The curtain pockets and the AC hole are made before plastering. If the ceiling is solid, build a 10 cm drop-down strip along the windows instead.</li><li>No underfloor heating: the AC heats and cools. Floor: engineered dark oak, matt.</li></ul></div>
+<div><h2>Checks on site</h2><ul><li>The ceiling slopes from 240 cm (south) to 212 cm (north windows). Check whether it is deep enough for recessed spots. If not, use surface spots or a track.</li><li>The window sill height on the north wall, so P12 sits under it.</li><li>What the riser is (drain, chimney or vent). It is boxed in, so keep it accessible.</li></ul></div>
+</div>
+</div>
+<script src="common.js"></script>
+<script>{
+const {R,T,ln}=H;
+const rows=[
+{g:'Kitchen'},
+['P1','p','Hob connection box (behind the bottom drawer)','South wall, 130 cm from the east corner','30 cm'],
+['P2','p','Hood power, hidden in the chimney','South wall, 130 cm','220 cm'],
+['P3','p','Oven socket, in the top compartment of the tall unit','South wall, 200 cm','210 cm'],
+['P4','p','Microwave socket, next to P3','South wall, 215 cm','210 cm'],
+['P5','p','Fridge/freezer socket, in the top compartment','South wall, 310 cm','210 cm'],
+['P6','p','Dishwasher socket, inside the sink cabinet (not behind the dishwasher)','East wall, 315 cm from the window corner','40 cm'],
+['P7','p','Double worktop socket','East wall, 270 cm','110 cm'],
+['P8','p','Double worktop socket','East wall, 415 cm (corner)','110 cm'],
+['P9','p','Double worktop socket','South wall, 80 cm from the east corner','110 cm'],
+['W1','w','Cold and hot water supply with shut-off valves','East wall, 337 and 357 cm','50 cm'],
+['W2','w','Drain Ø50 for the sink and dishwasher','East wall, 347 cm','45 cm'],
+['L1–L5','l','5 ceiling spots over the worktop front edge, about 60 cm from the walls. Plain on/off (task light; these spots are not dimmable)','Above the dishwasher, sink, corner, hob and oven','ceiling'],
+{g:'Living and dining'},
+['P10','p','TV: 2 double sockets, TV aerial and network cable, behind the TV bench','East wall, 130–145 cm from the window corner','30 cm'],
+['P11','p','Floor box: double socket and USB, for a lamp and charging by the sofa','Floor: 2.55 m from the north windows, 3.2 m from the east wall','floor'],
+['P12','p','Socket under the window sill, for a lamp','North wall, 4.65 m from the east wall','30 cm'],
+['P13','p','Socket by the door (vacuum cleaner)','South wall, 475 cm from the east corner','30 cm'],
+['P14','p','Air conditioning: own 16 A circuit, cable outlet beside the indoor unit','Step wall by the door, 115 cm from the 2.20 m wall corner','215 cm'],
+['P15','p','TV socket behind the TV, in the panel cavity, plus Ø40 conduit down to P10 for HDMI and network','East wall, 137 cm from the window corner','110 cm'],
+['P16','p','Feed for the LED driver of the TV panel light (L9), switched','East wall, 210 cm, behind the TV bench','30 cm'],
+['P17','p','Feed for the LED driver of the kitchen plinth light (L10), switched','South wall, 95 cm from the east corner, behind the plinth','10 cm'],
+['P19','p','Double socket by the guest table (laptop, charging, a table grill)','2.20 m wall, behind the folded guest table','30 cm'],
+['P18','p','Feed for a curtain motor and the pocket LED (L11), optional','East end of the curtain pocket, north wall','ceiling'],
+['L6','l','Ceiling spot over the sofa table, the same look as the kitchen spots but the dimmable version','1.4 m from the north windows, 1.9 m from the east wall','ceiling'],
+['L7','l','Black dome pendant over the guest table, right of the stair; dimmable E27 LED bulb','2.43 m from the north windows, 6.05 m from the east wall','ceiling'],
+['L8','l','Stair light: the second black dome pendant, hung high so it clears heads on the steps. Not dimmed','Over the top of the stair, by the 2.20 m wall','ceiling'],
+['L9','l','LED strips on both sides of the TV panel (shadow gap); dimmable only with a dimmable driver','East wall, both edges of the panel','strip'],
+['L10','l','LED strip under the kitchen plinth (night light)','Under the south and east kitchen runs','plinth'],
+['L11','l','LED strip in the curtain pocket, washes light down the curtains','Ceiling pocket along the north windows','ceiling'],
+{g:'Switches'},
+['S1','s','Entrance, 5 controls: kitchen spots (switch, 2-way with S3), L6 and L7 (dimmers), L9 and L11 (switches, or dimmers with dimmable drivers). Or one smart scene keypad','South wall, 460 cm from the east corner, beside the door','105 cm'],
+['S2','s','Stair light L8 only, 2-way with a switch at the bottom of the stair (not on S1: three switch points would need an extra intermediate switch)','2.20 m wall, 30 cm from the corner','105 cm'],
+['S3','s','Kitchen: 2-gang (spots 2-way with S1, plinth LED L10)','South wall, 45 cm from the east corner, above the worktop','110 cm'],
+{g:'Building work (before plastering)'},
+['AC','w','AC pipes and condensate drain: Ø65 hole through the step wall behind the unit, falling outwards. Outdoor unit position to decide on site','Step wall, behind the unit','about 210 cm'],
+['CP','s','Curtain pocket in the ceiling: 12 cm wide, 8 cm deep, track 15 cm from the glass','North wall, from the east corner to 5.30 m','ceiling'],
+['CW','s','Second curtain pocket in the ceiling, like CP. No blinds: the north windows by the stair stay bare','West window (south half, 1.42–2.83 m from the north wall)','ceiling'],
+['TV','s','Battens for the dark oak TV panel, with a cavity for cables. TV bracket fixed with resin anchors for AAC','East wall, 25–245 cm from the window corner','full height'],
+];
+document.getElementById('list').innerHTML=rows.map(r=>r.g?`<tr class="grp"><td colspan="4">${r.g}</td></tr>`:`<tr><td><span class="c ${r[1]}">${r[0]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td class="h">${r[4]}</td></tr>`).join('');
+
+let s=H.room()+H.kitchen(.45);
+// faint furniture
+s+=`<g opacity=".4">`+R(575,0,1600,400,'var(--l)')+R(375,2550,2000,800,'var(--l)','rx="50"')+R(875,1650,1000,500,'var(--l)','rx="30"')+R(2600,5775,230,750,'var(--l)')+R(2050,7020,450,160,'var(--l)')+`</g>`;
+s+=R(2030,5550,800,1000,'none','stroke-dasharray="60 50" stroke-opacity=".5"');
+s+=T('sofa',1375,3050,'middle',170)+T('sofa table',1375,2160,'middle',140)+T('TV bench',1375,250,'middle',150)+T('guest table',2430,6750,'middle',130);
+s+=H.stair('#555');
+s+=H.walls();
+// duct
+s+=`<path d="M4170 1300V60" fill="none" stroke="var(--mute)" stroke-width="40" stroke-dasharray="80 50"/>`;
+const C=(t,x,y,cl)=>{const col={p:'var(--pow)',l:'var(--lit)',w:'var(--wat)',s:'var(--sw)'}[cl];const tc=(cl==='l'||cl==='s')?'#111':'#fff';const w=t.length>2?440:330;return `<rect x="${x-w/2}" y="${y-140}" width="${w}" height="280" rx="${cl==='s'?40:140}" fill="${col}" stroke="var(--bg)" stroke-width="20"/><text x="${x}" y="${y+62}" text-anchor="middle" font-size="175" font-weight="700" fill="${tc}">${t}</text>`};
+// kitchen power (south wall badges just inside wall)
+s+=C('P1',4250,1150,'p')+C('P2',4250,1460,'p')+C('P3',4250,1900,'p')+C('P4',4250,2210,'p')+C('P5',4250,3100,'p')+C('P9',4250,800,'p');
+s+=C('P7',2700,220,'p')+C('P6',3150,220,'p')+C('W1',3530,220,'w')+C('W2',3530,520,'w')+C('P8',4000,220,'p');
+s+=C('L1',2770,720,'l')+C('L2',3300,720,'l')+C('L3',3720,720,'l')+C('L4',3700,1300,'l')+C('L5',3700,2070,'l');
+s+=C('S3',4250,500,'s');
+// living
+s+=C('P10',1375,560,'p')+C('P11',2600,3200,'p')+C('P12',230,4650,'p')+C('L6',1375,1830,'l')+C('L7',2430,6050,'l')+C('L8',1250,5850,'l');
+s+=`<g opacity=".8">`+H.ln(150,0,150,5300,'var(--mute)',45)+H.ln(1420,7080,2830,7080,'var(--mute)',45)+R(2890,4790,1010,200,'#e9e9e6')+`</g>`+T('AC',3350,4700,'middle',140,'var(--ink)');
+s+=C('P14',3700,4560,'p')+C('P15',900,560,'p')+C('P16',1850,560,'p')+C('P17',3950,950,'p')+C('P18',300,900,'p')+C('L9',2350,560,'l')+C('L10',3950,1650,'l')+C('L11',300,2600,'l');
+s+=C('S1',4250,4600,'s')+C('P13',4250,4900,'p')+C('S2',2600,5250,'s')+C('P19',2680,6700,'p');
+// dims
+s+=H.dimH(-420,0,4470,'4.47 m · east wall, measured from the window corner');
+s+=H.dimV(4880,0,2370,'2.37')+H.dimV(4880,2370,2800,'0.43')+H.dimV(4880,2800,3700,'0.90')+H.dimV(4880,3700,4500,'0.80')+H.dimV(4880,4500,4990,'0.49')+H.dimV(4880,4990,7190,'2.20');
+s+=`<text transform="translate(-450 3595) rotate(-90)" text-anchor="middle" font-size="200" fill="var(--win)">7.19 m · north wall, windows</text>`;
+s+=H.T('south wall measured from the east corner ↓',5300,-150,'end',150);
+document.getElementById('plan').innerHTML=s;
+}</script></body></html>

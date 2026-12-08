@@ -1,0 +1,102 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--bg:#141414;--ink:#f2f2ef;--mute:#a3a39e;--rule:#2e2e2c;--acc:#e2622f;--win:#3d84e8;--k:#3e3e3b;--kt:#4d4d49;--l:#2b2924;--paper:#1b1b1a;--front:#3a3b3c;--top:#262626;--pow:#e2622f;--lit:#f2c84b;--wat:#3d84e8}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Segoe UI",system-ui,sans-serif}
+.page{width:1600px;padding:44px 56px}
+h1{font-size:42px;line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:21px;margin:0 0 8px}
+.lede{color:var(--mute);margin:0 0 24px;max-width:1200px;font-size:18px}
+.row{display:grid;grid-template-columns:440px 1fr;gap:44px;align-items:start}.els{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:22px;border-top:1px solid var(--rule);padding-top:16px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"Segoe UI",system-ui,sans-serif}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{color:var(--mute);width:150px}
+.badge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:12px;margin-right:6px}
+.el{margin-top:26px;border-top:1px solid var(--rule);padding-top:18px}
+.note{color:var(--mute);font-size:14px;margin:6px 0 0}
+</style></head><body><div class="page">
+<h1>Kitchen: how it looks and where it goes</h1>
+<p class="lede">A compact L in the south-east corner, with matt anthracite fronts, a matt black slate-look worktop and backsplash (Egger F235 Scivaro Slate), and black appliances. There are no wall cabinets, so the kitchen reads as furniture. The hood and the tall units are on the solid south wall. The east wall carries only base units, and nothing is hung on it.</p>
+<div class="row">
+<div><svg id="plan" viewBox="2150 -700 3250 4500"></svg></div>
+<div>
+<table>
+<tr><td>Units, left to right</td><td><span class="badge">1</span>Dishwasher 60 · <span class="badge">2</span>Sink 80 · <span class="badge">3</span>Corner 60 · <span class="badge">4</span>Drawers 40 · <span class="badge">5</span>Hob 60 + pull-out 15 · <span class="badge">6</span>Oven and microwave tower 60 · <span class="badge">7</span>Fridge/freezer tower 60</td></tr>
+<tr><td>Fronts</td><td>Matt anthracite, handleless or with slim black handles (e.g. IKEA NICKEBO matt anthracite). Plinths in the same colour.</td></tr>
+<tr><td>Worktop</td><td>Egger F235 Scivaro Slate laminate, matt black, 38 mm (Bauhaus, 4.1 m board), cut to size by a worktop shop or the fitter; top at about 92 cm. Black KILSVIKEN 72×46 sink with drainer.</td></tr>
+<tr><td>Backsplash</td><td>The same F235 decor (Egger 8 mm splashback panel), from the worktop up to 155 cm. On the east wall, use a thin panel glued on, so nothing heavy hangs there.</td></tr>
+<tr><td>Tall units</td><td>220 cm cabinets on 8 cm legs (top at 228 cm), closed to the ceiling with a cover panel.</td></tr>
+<tr><td>Hood</td><td>Black chimney hood, 60 cm wide, bottom at 155 cm (about 63 cm above the hob). Venting outside is best.</td></tr>
+<tr><td>Appliances</td><td>Induction hob 60 cm, built-in oven 60 cm, built-in microwave (38 cm niche), integrated dishwasher 60 cm, integrated fridge/freezer (178 cm niche). Oven and microwave in black glass.</td></tr>
+<tr><td>Sink and tap</td><td>Black KILSVIKEN 72×46 bowl with drainer, black DELSJÖN tap.</td></tr>
+<tr><td>Free space</td><td>1.4 m of floor in front of the tall units. Worktop for preparing food runs from the sink round the corner to the hob, about 1 m.</td></tr>
+</table>
+<p class="note">Sizes follow the IKEA METOD system. Ceiling: 240 cm at the south wall, sloping down to 212 cm at the north windows. The tall units (top 228 cm) get an 8–12 cm filler to the ceiling.</p>
+</div></div>
+<div class="els"><div><h2>South wall, seen from the room (east corner on the left)</h2><svg id="south" viewBox="-600 -300 5700 3000"></svg></div>
+<div><h2>East wall, seen from the room (window corner on the left)</h2><svg id="east" viewBox="-600 -300 5200 3000"></svg></div></div>
+<p class="note">Orange = socket, blue = water, yellow = ceiling light, white = switch. Dashed means hidden behind a cabinet. Exact positions are on the electrical sheet.</p>
+</div>
+<script src="common.js"></script>
+<script>{
+const {R,T,ln,dimV,dimH}=H;
+// PLAN
+let p=H.room()+H.kitchen();
+p+=H.walls();
+const B=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="170" fill="var(--acc)"/><text x="${x}" y="${y+66}" text-anchor="middle" font-size="190" font-weight="700" fill="#fff">${n}</text>`;
+p+=B(1,2770,300)+B(2,3470,300)+B(3,4170,300)+B(4,4170,800)+B(5,4170,1300)+B(6,4170,2070)+B(7,4170,3100);
+p+=dimH(-380,2470,4470,'2.00 m · east wall run');
+p+=dimV(4880,0,1770,'1.77')+dimV(4880,1770,2370,'0.60')+dimV(4880,2370,2800,'0.43')+dimV(4880,2800,3400,'0.60')+dimV(4880,3700,4500,'door');
+p+=T('1.4 m clear',3200,1300,'middle',180)+T('Riser',3770,2640,'end',170);
+document.getElementById('plan').innerHTML=p;
+
+// ELEVATION helper: x along wall, y height (0 floor .. 2500 ceiling); svg y = 2500-y
+const Y=y=>2500-y;
+const box=(x,y,w,h,f,extra='')=>`<rect x="${x}" y="${Y(y+h)}" width="${w}" height="${h}" fill="${f}" stroke="var(--ink)" stroke-width="12" ${extra}/>`;
+const front=(x,w,parts,bottom=80)=>{let s='',y=bottom;for(const h of parts){s+=box(x,y,w,h,'var(--front)');y+=h}return s};
+const plinth=(x,w)=>box(x,0,w,80,'#2a2a2a');
+const sock=(x,y,hid)=>`<rect x="${x-60}" y="${Y(y)-60}" width="120" height="120" rx="20" fill="${hid?'none':'var(--pow)'}" stroke="var(--pow)" stroke-width="14" ${hid?'stroke-dasharray="30 20"':''}/>`;
+const wat=(x,y)=>`<circle cx="${x}" cy="${Y(y)}" r="55" fill="var(--wat)"/>`;
+const spot=(x,h=2400)=>`<path d="M${x-80} ${Y(h)}h160l-80 110z" fill="var(--lit)"/>`;
+const frame=(L,a=2400,b=a,lab='ceiling 240 cm')=>ln(0,Y(0),L,Y(0),'var(--ink)',20)+ln(0,Y(a),L,Y(b),'var(--mute)',10,'40 30')+T(lab,L-20,Y(b)-60,'end',150);
+const hdim=(x,ys)=>ys.map((y,i)=>i?dimV(x,Y(y),Y(ys[i-1]),''):'').join('')+ys.map(y=>T(String(y/10),x-110,Y(y)+55,'end',150)).join('');
+
+// SOUTH WALL (x = distance from east corner)
+let s=frame(4990);
+s+=box(0,920,1770,630,'#1c1c1c')+T('F235 backsplash',885,Y(1300),'middle',150);
+s+=plinth(0,1770)+box(0,80,600,800,'var(--front)')+T('end panel',300,Y(480),'middle',130,'var(--mute)');
+s+=front(600,400,[240,240,320]);
+s+=front(1000,600,[400,400]);
+s+=front(1600,150,[800])+box(1750,80,20,800,'#2a2a2a');
+s+=box(0,880,1770,40,'var(--top)');
+s+=ln(1080,Y(925),1520,Y(925),'var(--ink)',16);
+// hood
+s+=`<path d="M1000 ${Y(1550)}H1600L1520 ${Y(1650)}H1080Z" fill="#111" stroke="var(--ink)" stroke-width="12"/>`+box(1180,1650,240,750,'#111');
+// oven tower
+s+=plinth(1770,600)+front(1770,600,[400,400])+box(1770,880,600,600,'#0d0d0d')+ln(1830,Y(1400),2310,Y(1400),'var(--mute)',10)+T('oven',2070,Y(1150),'middle',140)+box(1770,1480,600,400,'#0d0d0d')+T('microwave',2070,Y(1660),'middle',115)+box(1770,1880,600,400,'var(--front)')+box(1770,2280,600,120,'#2a2a2a');
+// riser
+s+=box(2370,0,430,2400,'var(--kt)')+T('riser',2585,Y(1300),'middle',140);
+// fridge tower
+s+=plinth(2800,600)+front(2800,600,[800,1000,400])+box(2800,2280,600,120,'#2a2a2a')+T('freezer',3100,Y(480),'middle',140)+T('fridge',3100,Y(1380),'middle',140);
+// door + wall
+s+=box(3700,0,800,2050,'none','stroke-dasharray="40 30"')+T('door',4100,Y(1100),'middle',150);
+// outlets
+s+=sock(800,1100)+sock(1300,300,1)+sock(1300,2200,1)+sock(2010,2100,1)+sock(2130,2100,1)+sock(3100,2100,1)+sock(4700,300)+`<rect x="4640" y="${Y(1050)-90}" width="120" height="180" rx="16" fill="none" stroke="var(--ink)" stroke-width="14"/>`;
+s+=spot(600)+spot(1300)+spot(2070);
+s+=hdim(-120,[0,920,1550,2400]);
+document.getElementById('south').innerHTML=s;
+
+// EAST WALL (x = distance from north window corner)
+let e=frame(4470,2120,2400,'ceiling slopes 212 → 240 cm');
+e+=`<rect x="0" y="${Y(2120)}" width="40" height="2120" fill="var(--win)"/>`+T('windows',80,Y(2300),'start',150,'var(--win)');
+e+=box(575,0,1600,500,'#2b2924')+ln(575,Y(250),2175,Y(250),'var(--ink)',8)+T('TV bench',1375,Y(390),'middle',130);
+e+=box(1375-40,500,80,40,'#111')+box(760,540,1230,710,'#0d0d0d')+T('TV 55"',1375,Y(930),'middle',150);
+e+=box(2470,920,2000,630,'#1c1c1c')+T('F235 backsplash (thin panel)',3470,Y(1420),'middle',130);
+e+=plinth(2470,2000)+front(2470,600,[800])+T('dishwasher',2770,Y(480),'middle',105)+front(3070,400,[800])+front(3470,400,[800])+front(3870,600,[800]);
+e+=box(2470,880,2000,40,'var(--top)');
+e+=`<path d="M3450 ${Y(920)}v-260h-140" fill="none" stroke="var(--ink)" stroke-width="28" stroke-linecap="round"/>`;
+e+=sock(1300,300,1)+sock(1450,300,1)+sock(2700,1100)+sock(4150,1100)+sock(3150,400,1)+wat(3370,500)+wat(3570,500)+`<circle cx="3470" cy="${Y(450)}" r="70" fill="none" stroke="var(--wat)" stroke-width="18"/>`;
+e+=spot(2770,2290)+spot(3470,2335)+spot(3870,2360);
+e+=hdim(-120,[0,500,920,1550]);
+document.getElementById('east').innerHTML=e;
+}</script></body></html>

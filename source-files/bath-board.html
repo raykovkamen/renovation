@@ -1,0 +1,74 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--bg:#141414;--ink:#f2f2ef;--mute:#a3a39e;--rule:#2e2e2c;--acc:#e2622f}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 "Segoe UI",system-ui,sans-serif}
+.page{width:1600px;padding:40px 56px}
+h1{font-size:40px;margin:0 0 6px;letter-spacing:-.02em}
+.lede{color:var(--mute);margin:0 0 18px;font-size:17px;max-width:1300px}
+.sum{display:flex;gap:12px;margin:0 0 8px;flex-wrap:wrap}
+.sum div{border:1px solid var(--rule);border-radius:8px;padding:10px 14px}
+.sum b{font-size:22px;display:block}.sum span{color:var(--mute);font-size:13px}
+.sum .t{border-color:var(--acc)}.sum .t b{color:var(--acc)}
+h2{font-size:21px;margin:26px 0 10px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.c{background:#1c1c1b;border-radius:8px;overflow:hidden;border:1px solid var(--rule)}
+.im{height:170px;background:#fff;display:flex;align-items:center;justify-content:center}
+.im img{max-width:100%;max-height:100%;object-fit:contain}
+.im.cover img{width:100%;height:100%;object-fit:cover}
+.im.none{background:#2a2a29;color:var(--mute);font-size:13px;text-align:center;padding:10px}
+.tx{padding:8px 10px 10px}
+.tx b{display:block;font-size:14.5px}
+.tx .p{color:var(--mute);font-size:12.5px;margin:2px 0 6px;min-height:32px}
+.tx .pr{display:flex;justify-content:space-between;font-size:13px}
+.pr span:first-child{font-weight:700;color:var(--ink)}.pr span:last-child{color:var(--mute)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:26px;border-top:1px solid var(--rule);padding-top:14px}
+ul{margin:4px 0 0;padding-left:1.2em}li{margin-bottom:4px}h3{margin:0 0 4px;font-size:17px}
+</style></head><body><div class="page">
+<h1>Bathroom: the actual products</h1>
+<p class="lede">Your idea (photos 1000011794, 1000011796 and 1000011800) made real, with a sauna feel, in dark wood and black: dark-brown wood-look planks on the walls, matt black tiles on the floor and inside the shower, a thermowood slat ceiling, an 18 cm false wall along the bottom wall that closes the slot behind the shower (one long wood shelf from the toilet to the shower, and a lit niche inside the shower) and a warm 2700 K LED glow under the shelf, the vanity and in the niche; white bath and wall-hung toilet, matt black vanity and matt black taps, shower, glass frame and towel rail. Real products from Bulgarian shops, prices checked on 7 Dec 2026. Links are on the bathroom shopping list page.</p>
+<div class="sum" id="sum"></div>
+<div id="g"></div>
+<div class="notes">
+<div><h3>Check before ordering</h3><ul>
+<li><b>Measure:</b> ceiling height (drawn at 2.50 m), the window, and the two notches. Tile quantities depend on them.</li>
+<li><b>Roca L20 bath mixer:</b> confirm with bania.bg that it is matt black (its spec table says chrome).</li>
+<li><b>Toilet set:</b> make sure the matt black Skate Cosmopolitan flush plate is on the order.</li>
+<li><b>Vanity:</b> the Blake is 46 cm deep and its black basin is probably resin. Ask the shop, and wipe it dry, because black shows limescale.</li>
+<li><b>Boiler and washing machine:</b> in the storage room next to the bathroom, with the wardrobe. Plan their pipes before the plumbing starts.</li></ul></div>
+<div><h3>How it follows the main room</h3><ul>
+<li>Two colours only: dark wood on the walls (close to the Midnight Oak floor and TV wall) and matt black on the floor and in the shower, with a real thermowood ceiling, like a sauna. White sanitaryware and matt black details tie it to the black kitchen.</li>
+<li>Same anthracite Schneider Sedna switches as the main room.</li>
+<li>Warm 3000 K spots like the main room, plus a softer 2700 K LED glow for evening baths.</li>
+<li>Bathroom on its own circuit with a 30 mA RCD. All spots IP65.</li><li>Electric floor heating under the black floor tiles, with a black thermostat to match the switches.</li></ul></div></div>
+</div>
+<script>
+const S=[
+['Bath, shower and toilet',[
+['b_bath.jpg','Bath 170×70','SuperLux ARKO with front and end panel, frame and waste','297','eMAG'],
+['b_bathmix.jpg','Bath mixer, wall','Roca L20, matt black, with hand shower','228','bania.bg'],
+['b_bwaste.png','Bath waste, black','Rea click-clack 1½"','40','eMAG'],
+['b_shower.jpg','Shower 80×80','Rea City Black Open: tray, waste and black-frame clear glass','359','eMAG'],
+['b_showersys.jpg','Thermostatic rain shower','Ideal Standard Ceratherm Alu+, silk black, 260 mm head','424','Praktiker'],
+['b_wc.jpg','Wall-hung toilet set','Grohe frame, Tesi AquaBlade rimless bowl, soft-close seat, matt black plate','449','bania.bg'],
+]],
+['Basin, mirror and accessories',[
+['b_vanity2.jpg','Vanity 60 with basin','Inter Ceramic Blake, all matt black, PVC, handleless','347','formabania.bg'],
+['b_basinmix.jpg','Basin mixer, black','Ideal Standard Ceralife O, silk black','86','bania.bg'],
+['b_mirror.jpg','LED mirror 55×70','Metavak LED6','66','Praktiker'],
+['b_acc.jpg','Black accessories','Grohe Essentials: roll holder, 2 hooks, wall brush','135','bania.bg'],
+['b_rail.png','Electric towel rail','Nero 200 W, 50×80, matt black','231','eMAG'],
+['b_fan.jpg','Extractor fan','Vents 100 Quiet TH, humidity sensor and timer','59','eMAG'],
+]],
+['Tiles, light and technical',[
+['b_black.jpg','Floor + shower walls','Nowa Gala Neutro Black 60×60 matt, R10, 8 packs','267','formabania.bg'],
+['b_wood.jpg','Walls','KAI Willow dark brown 20×120 wood-look porcelain, 22 packs','496','siko.bg'],
+['b_ceil.png','Thermowood ceiling','Rettenmeier thermo-treated slats on battens, 23 boards (incl. the long shelf)','376','Bauhaus'],
+['b_led.jpg','Warm LED glow','2700 K strip under the long shelf and vanity, IP67 in the shower niche, profiles + 12 V driver','57','Vivalux / LED-Zona'],
+['b_membrane.jpg','Waterproofing','Ceresit CL 51 + CL 152 tape','95','Praktiker'],
+['b_spot.jpg','Ceiling spots ×4','Philips Ledinaire RS071B 6 W, IP65, 3000 K','84','LED-Zona'],
+['','Adhesive and grout','Ceresit CM 17 ×6, Mapei chocolate ×3 + black ×2','155','Bauhaus / Praktiker'],
+['b_heat2.png','Electric floor heating','Warmcoin 2 m² mat, 320 W, black W51 thermostat','93','Eurotokk'],
+]]];
+const sums=[['Bath, shower and toilet','1,798'],['Basin, mirror, accessories','636'],['Tiles and materials','1,828'],['Electrics, light, air','629'],['Labour (estimate)','3,315'],['Reserve 15%','1,230']];
+document.getElementById('sum').innerHTML=sums.map(([a,b])=>`<div><b>€${b}</b><span>${a}</span></div>`).join('')+`<div class="t"><b>≈ €9,440</b><span>Bathroom total</span></div><div><b>≈ €26,870</b><span>Main room + bathroom</span></div>`;
+document.getElementById('g').innerHTML=S.map(([h,items])=>`<h2>${h}</h2><div class="grid">`+items.map(([f,t,p,pr,sh,cov])=>`<div class="c"><div class="im${f?'':' none'}${cov?' cover':''}">${f?`<img src="photos/${f}">`:'bagged product, no photo'}</div><div class="tx"><b>${t}</b><div class="p">${p}</div><div class="pr"><span>€${pr}</span><span>${sh}</span></div></div></div>`).join('')+`</div>`).join('');
+</script></body></html>

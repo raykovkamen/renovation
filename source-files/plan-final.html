@@ -1,0 +1,109 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--bg:#141414;--ink:#f2f2ef;--mute:#a3a39e;--rule:#2e2e2c;--acc:#e2622f;--win:#3d84e8;--k:#3e3e3b;--kt:#5a5a56;--l:#2b2924;--paper:#1b1b1a;--oak:#6b4f37}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Segoe UI",system-ui,sans-serif}
+.page{width:1600px;padding:48px 56px}
+h1{font-size:44px;line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+.lede{color:var(--mute);margin:0 0 28px;max-width:1150px;font-size:18px}
+.grid{display:grid;grid-template-columns:640px 1fr;gap:48px;align-items:start}
+.plan svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule);padding:5px 8px}
+td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.badge{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:13px}
+.grp td{padding-top:16px;font-weight:700;border-bottom:1px solid var(--ink)}
+small{color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px}
+h2{font-size:18px;margin:0 0 6px}ul{margin:0;padding-left:1.1em}li{margin-bottom:4px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-3px;margin-right:6px;border:1px solid #555}
+</style></head><body><div class="page">
+<h1>Main room: final layout</h1>
+<p class="lede">Kitchen in the south-east corner by the door. Living area in the north-east, with the TV on the dark oak panel on the east wall and the eating table in front of the sofa. Right of the stair is the guest corner: every day the folding table stands there folded (23 cm deep) with the 4 folding chairs beside it, and when guests come it opens in the same spot for 4, under its own pendant.</p>
+<div class="grid"><div class="plan"><svg id="plan" viewBox="-1000 -820 6550 8900"></svg>
+<div class="legend"><span><i style="background:var(--k)"></i>Kitchen base units</span><span><i style="background:var(--kt)"></i>Tall units</span><span><i style="background:var(--l);border:1px solid #777"></i>Furniture</span><span><i style="background:var(--oak)"></i>Dark oak TV panel</span><span><i style="background:var(--win)"></i>Windows</span><span>Dashed: guest table opened in the corner, with 4 chairs</span></div></div>
+<div><table><thead><tr><th>#</th><th>Item</th><th>Where / size</th></tr></thead><tbody id="list"></tbody></table>
+<div class="cols">
+<div><h2>Colours and materials</h2><ul>
+<li><span class="sw" style="background:#4a3727"></span>Floor: Quick-Step Midnight Oak, engineered, matt</li>
+<li><span class="sw" style="background:#4a3727"></span>TV wall: the same boards as the floor</li>
+<li><span class="sw" style="background:#eeeeec"></span>Walls and ceiling: plain neutral white, matt</li>
+<li><span class="sw" style="background:#3a3b3d"></span>Kitchen: handleless matt anthracite</li>
+<li><span class="sw" style="background:#1c1c1c"></span>Worktop and backsplash: matt black slate look (Egger F235 Scivaro Slate)</li>
+<li><span class="sw" style="background:#4a4846"></span>Sofa: dark grey fabric, light wood legs</li>
+<li><span class="sw" style="background:#111"></span>Accents: black only</li></ul></div>
+<div><h2>Guests over</h2><ul><li>Roll the table round on its wheels so the long side runs along the wall, open both leaves (140 × 75 cm) and put the 4 chairs around it: one at each end, two on the stair side.</li><li>Every day it is only 23 cm deep, so the stair is free.</li><li>The Ø120 stair leaves about 20 cm more room than the first drawing, but the chair nearest the stair is still close to the railing: move it aside when someone uses the stair.</li></ul></div>
+<div><h2>Rules kept</h2><ul><li>North and west windows: no furniture against them. Only sheer curtains, hidden in the ceiling.</li><li>East wall (AAC): only light items. The panel sits on battens, and the TV is fixed with resin anchors.</li><li>Ceiling slopes from 240 cm at the kitchen to 212 cm at the windows.</li></ul></div></div>
+</div></div></div>
+<script>{
+const items=[
+{g:'Kitchen (south-east corner)'},
+{n:1,name:'Integrated dishwasher',w:'East wall, 60 cm'},
+{n:2,name:'Sink cabinet, black sink and tap',w:'East wall, 80 cm'},
+{n:3,name:'Corner cabinet',w:'Corner, 60 cm'},
+{n:4,name:'Drawer cabinet',w:'South wall, 40 cm'},
+{n:5,name:'Induction hob, black chimney hood, 15 cm pull-out',w:'South wall, 60 + 15 cm'},
+{n:6,name:'Tall unit: built-in oven and microwave',w:'South wall, 60 cm'},
+{n:7,name:'Tall unit: integrated fridge/freezer',w:'South wall, 60 cm, beyond the riser'},
+{g:'Living (north-east)'},
+{n:8,name:'Dark oak TV wall (same boards as the floor) with LED edges',w:'East wall, 2.20 m wide, Midnight Oak boards, floor to ceiling'},
+{n:9,name:'TV bench IKEA JÄTTESTA, black; TV fixed to the panel',w:'160 × 40 × 49 cm'},
+{n:10,name:'3-seat sofa JYSK EGENSE, dark grey',w:'200 × 80 cm, facing the TV'},
+{n:11,name:'Lift-top sofa table, black',w:'100 × 50 cm, 43 cm high, top rises for eating'},
+{n:12,name:'Rug IKEA VODSKOV, flatweave',w:'170 × 240 cm'},
+{g:'Guests, AC and windows'},
+{n:13,name:'Drop-leaf table Homcom, black, on wheels',w:'Right of the stair: folded 75 × 23 cm, open 140 × 75 cm'},
+{n:14,name:'4 folding chairs IKEA VIHALS, black',w:'Stored flat beside the table'},
+{n:15,name:'AC indoor unit, white',w:'Step wall by the door, top at about 225 cm'},
+{n:16,name:'Sheer curtains in ceiling pockets (the windows by the stair stay bare)',w:'North windows; west window'},
+{n:17,name:'Artwork, black frame',w:'LOMVIKEN 91 × 61 cm, landscape, above the table'}];
+document.getElementById('list').innerHTML=items.map(i=>i.g?`<tr class="grp"><td colspan="3">${i.g}</td></tr>`:`<tr><td><span class="badge">${i.n}</span></td><td>${i.name}</td><td><small>${i.w}</small></td></tr>`).join('');
+const R=(x,y,w,h,f,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="var(--ink)" stroke-width="18" ${extra}/>`;
+const B=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="170" fill="var(--acc)"/><text x="${x}" y="${y+70}" text-anchor="middle" font-size="${n>9?170:200}" font-weight="700" fill="#fff">${n}</text>`;
+const T=(s,x,y,a='middle',sz=230,c='var(--mute)')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" fill="${c}">${s}</text>`;
+const ln=(x1,y1,x2,y2,c='var(--mute)',w=12,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const dimV=(x,y1,y2,s)=>ln(x,y1,x,y2)+ln(x-70,y1,x+70,y1)+ln(x-70,y2,x+70,y2)+T(s,x+110,(y1+y2)/2+80,'start',210);
+const dimH=(y,x1,x2,s,dy=-90,c)=>ln(x1,y,x2,y)+ln(x1,y-70,x1,y+70)+ln(x2,y-70,x2,y+70)+T(s,(x1+x2)/2,y+dy,'middle',210,c);
+const DASH='stroke-dasharray="60 50" stroke-opacity=".7"';
+let s=`<path d="M0 0H4470V4990H2830V7190H0Z" fill="var(--paper)"/>`;
+// kitchen
+s+=`<path d="M2470 0H4470V1770H3835V635H2470Z" fill="var(--k)" stroke="var(--ink)" stroke-width="18"/>`;
+s+=R(2470,0,600,600,'var(--k)')+R(3070,0,800,600,'var(--k)')+`<rect x="3230" y="110" width="480" height="380" rx="70" fill="none" stroke="var(--ink)" stroke-width="18"/>`+R(3870,0,600,600,'var(--k)');
+s+=R(3870,600,600,400,'var(--k)')+R(3870,1000,600,600,'var(--k)')+[[4030,1150],[4310,1150],[4030,1450],[4310,1450]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="95" fill="none" stroke="var(--ink)" stroke-width="16"/>`).join('')+R(3870,1600,600,170,'var(--k)');
+s+=R(3870,1770,600,600,'var(--kt)')+R(4040,2370,430,430,'#d8d6d2')+R(3870,2800,600,600,'var(--kt)');
+// living: panel, bench, rug, sofa, sofa table
+s+=`<rect x="250" y="0" width="2200" height="50" fill="var(--oak)"/>`+R(575,60,1600,400,'var(--l)')+`<rect x="775" y="40" width="1200" height="40" fill="var(--ink)"/>`;
+s+=`<rect x="175" y="1000" width="2400" height="1700" fill="#3a3937" opacity=".8"/>`;
+s+=R(875,1650,1000,500,'#151515');
+s+=R(375,2550,2000,800,'#3b3a38','rx="50"')+R(375,3150,2000,200,'#3b3a38','rx="40"')+R(375,2550,155,800,'#3b3a38','rx="40"')+R(2220,2550,155,800,'#3b3a38','rx="40"');
+s+=ln(1375,2550,1375,3150,'var(--ink)');
+// guest table opened (dashed) + chairs
+s+=R(2080,5300,750,1400,'none',DASH)+[[2455,5050],[2455,6950],[1840,5650],[1860,6350]].map(([u,v])=>R(u-200,v-200,400,400,'none','rx="50" '+DASH)).join('');
+
+// stored table + chairs in the stair corner
+s+=R(2600,5775,230,750,'#151515')+R(2050,7020,450,160,'#151515');
+// AC on step wall
+s+=R(2890,4790,1010,200,'#e9e9e6');
+// curtains + blinds
+s+=ln(150,0,150,5300,'#cfcac2',45)+ln(1420,7080,2830,7080,'#cfcac2',45);
+// stair
+s+=`<circle cx="650" cy="6545" r="560" fill="var(--paper)" stroke="var(--mute)" stroke-width="18"/>`+Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return ln(650,6545,650+560*Math.cos(a),6545+560*Math.sin(a))}).join('')+`<circle cx="650" cy="6545" r="60" fill="var(--mute)"/>`;
+// walls, windows, door
+s+=`<path d="M0 0H4470V4990H2830V7190H0Z" fill="none" stroke="var(--ink)" stroke-width="110"/>`;
+s+=ln(-70,0,-70,7190,'var(--win)',90)+ln(1415,7260,2830,7260,'var(--win)',90);
+s+=ln(4470,3700,4470,4500,'var(--paper)',140)+ln(4470,3700,3670,3700,'var(--acc)',30)+`<path d="M3670 3700A800 800 0 0 0 4470 4500" fill="none" stroke="var(--acc)" stroke-width="16" stroke-dasharray="60 45"/>`;
+// art on the 2.20 m wall
+s+=ln(2790,5750,2790,6550,'#e8e5de',40);
+// badges
+s+=B(1,2770,300)+B(2,3470,300)+B(3,4170,300)+B(4,4170,800)+B(5,4170,1300)+B(6,4170,2070)+B(7,4170,3100);
+s+=B(8,300,-330)+B(9,1375,700)+B(10,1375,2860)+B(11,1375,1900)+B(12,2100,1250)+B(13,2300,6150)+B(14,1850,7000)+B(15,3350,4550)+B(16,420,3500)+B(17,3100,6150);
+// labels
+s+=T('Kitchen',3170,1250)+T('Living',1950,750,'start',200)+T('Guest corner',2400,4700,'middle',170)+T('Stair down, Ø120',170,5880,'start',150)+T('Entry',3550,4300)+T('Riser',3780,2660,'end',190);
+// dims
+s+=dimH(-560,0,4470,'4.47 m · east wall',-110);
+s+=dimH(7620,0,2830,'2.83 m · west wall: 1.42 solid + 1.41 window',280,'var(--win)');
+s+=dimH(5330,2830,4470,'1.64',260);
+s+=dimV(4880,0,2370,'2.37')+dimV(4880,2370,2800,'0.43')+dimV(4880,2800,3700,'0.90')+dimV(4880,3700,4500,'0.80')+dimV(4880,4500,4990,'0.49')+dimV(4880,4990,7190,'2.20');
+s+=`<text transform="translate(-460 3595) rotate(-90)" text-anchor="middle" font-size="220" fill="var(--win)" font-weight="500">7.19 m · north wall, windows kept clear</text>`;
+document.getElementById('plan').innerHTML=s;
+}</script></body></html>

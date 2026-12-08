@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--bg:#141414;--ink:#f2f2ef;--mute:#a3a39e;--rule:#2e2e2c;--acc:#e2622f;--win:#3d84e8;--k:#3e3e3b;--kt:#4d4d49;--l:#2b2924;--paper:#1b1b1a;--pow:#e2622f;--lit:#f2c84b;--wat:#3d84e8;--sw:#f2f2ef}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,sans-serif}
+.page{width:1600px;padding:40px 56px}
+h1{font-size:40px;line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:19px;margin:0 0 4px}
+.lede{color:var(--mute);margin:0 0 18px;max-width:1300px;font-size:17px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.box{border-top:1px solid var(--rule);padding-top:12px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 6px}
+svg{display:block;width:100%;height:auto}svg text{font-family:"Segoe UI",system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:10px 0 0}
+.c{white-space:nowrap;display:inline-grid;place-items:center;min-width:30px;height:22px;border-radius:11px;font-weight:700;font-size:12px;padding:0 6px;margin-right:4px}
+.p{background:var(--pow);color:#fff}.l{background:var(--lit);color:#111}.w{background:var(--wat);color:#fff}.s{background:var(--sw);color:#111;border-radius:4px}
+ul{margin:0;padding-left:1.1em;font-size:15px}li{margin-bottom:4px}
+</style></head><body><div class="page">
+<h1>Electrics and lights: every wall</h1>
+<p class="lede">Each wall is drawn as seen from inside the room. The ceiling slopes from 240 cm at the south (kitchen) wall to 212 cm at the north windows (dashed line). The number under each mark is its height in cm to the centre of the box, above the finished floor. Horizontal positions are in cm from the corner marked 0. The furniture is outlined faintly, so you can see why each point sits where it does.</p>
+<div class="g">
+<div class="box"><h2>East wall</h2><p class="sub">0 = window corner. Light AAC block: boxes and pipes only, nothing heavy hung. P10 = 2 double sockets; TV = aerial + network. W1 = hot and cold supply; W2 = drain Ø50.</p><svg id="east" viewBox="-350 -420 5150 3300"></svg></div>
+<div class="box"><h2>South wall (kitchen and door)</h2><p class="sub">0 = east corner. P1 hob, P2 hood, P3 oven, P4 microwave, P5 fridge: all hidden in or behind cabinets.</p><svg id="south" viewBox="-350 -420 5650 3300"></svg></div>
+<div class="box"><h2>North wall (windows), the 2.20 m wall by the stair, and the step wall by the door</h2><p class="sub">North wall: 0 = east corner. 2.20 m wall: 0 = the corner by the door side. Step wall: 0 = the corner with the 2.20 m wall.</p><svg id="north" viewBox="-350 -420 7900 3300"></svg><div style="display:flex;gap:4%;margin-top:10px"><svg id="stairwall" viewBox="-350 -420 2900 3300" style="width:52%"></svg><svg id="stepwall" viewBox="-350 -420 2300 3300" style="width:42%"></svg></div></div>
+<div class="box"><h2>Ceiling lights (seen from above, north on the left)</h2><p class="sub">Distances: first from the north windows, then from the east wall.</p><svg id="ceil" viewBox="-700 -700 5900 8400" style="max-width:420px"></svg>
+<ul style="margin-top:8px">
+<li><b>L1–L5</b> kitchen spots: 60 cm out from the walls, above the front edge of the worktop. One switch at the door (S1) and one at the worktop (S3).</li>
+<li><b>L6</b> over the sofa table (140 / 190 cm), dimmable.</li>
+<li><b>L7</b> pendant over the guest table right of the stair (243 / 605 cm), dimmable.</li>
+<li><b>L8</b> stair light, switched at the top of the stair (S2) and downstairs.</li><li><b>L9</b> LED strips on both sides of the TV panel · <b>L10</b> LED under the kitchen plinth · <b>L11</b> LED in the curtain pocket. All warm white 3000 K; dimmable only with dimmable drivers.</li><li>Solid lines along the windows: curtain pockets (north and west). No blinds.</li>
+</ul></div>
+</div>
+<div class="legend"><span><span class="c p">P</span>socket or power point</span><span><span class="c w">W</span>water and drain</span><span><span class="c s">S</span>switch</span><span><span class="c l">L</span>ceiling light</span><span>Dashed mark: inside or behind a cabinet</span></div>
+</div>
+<script src="common.js"></script>
+<script>{
+const {T,ln}=H;
+const Y=y=>2500-y;
+const col={p:'var(--pow)',l:'var(--lit)',w:'var(--wat)',s:'var(--sw)'};
+// mark: code, x, height(mm), class, hidden
+const M=(code,x,h,cl,hid,lab)=>{const c=col[cl],tc=(cl==='l'||cl==='s')?'#111':'#fff',w=code.length>2?400:320;
+ return `<rect x="${x-w/2}" y="${Y(h)-110}" width="${w}" height="220" rx="${cl==='s'?30:110}" fill="${hid?'var(--bg)':c}" stroke="${c}" stroke-width="22" ${hid?'stroke-dasharray="40 25"':''}/><text x="${x}" y="${Y(h)+52}" text-anchor="middle" font-size="150" font-weight="700" fill="${hid?c:tc}">${code}</text>`+T(lab??String(h/10),x,Y(h)+290,'middle',140,'var(--ink)')};
+const ghost=(x,y,w,h,txt)=>`<rect x="${x}" y="${Y(y+h)}" width="${w}" height="${h}" fill="none" stroke="var(--mute)" stroke-width="10" stroke-dasharray="30 20" opacity=".7"/>`+(txt?T(txt,x+w/2,Y(y+h/2)+50,'middle',130):'');
+const frame=(L,a=2400,b=a)=>`<path d="M0 ${Y(0)}H${L}V${Y(b)}L0 ${Y(a)}Z" fill="var(--paper)"/>`+ln(0,Y(0),L,Y(0),'var(--ink)',22)+ln(0,Y(a),L,Y(b),'var(--mute)',10,'40 30');
+const ruler=(L,ticks)=>ticks.map(x=>ln(x,2560,x,2640,'var(--mute)',10)+T(String(x/10),x,2830,'middle',140)).join('')+ln(0,2600,L,2600,'var(--mute)',8);
+const hgrid=hs=>hs.map(h=>ln(-60,Y(h),0,Y(h),'var(--mute)',10)+T(String(h/10),-90,Y(h)+50,'end',130)).join('');
+
+// EAST
+let e=frame(4470,2120,2400)+`<rect x="0" y="${Y(2120)}" width="45" height="2120" fill="var(--win)"/>`;
+e+=ghost(575,0,1600,500,'TV bench')+ghost(760,540,1230,710,'')+ghost(2470,0,2000,920,'')+T('dishwasher · sink · corner (base units)',3470,Y(1500),'middle',110);
+e+=M('P10',1250,300,'p',1)+M('TV',1650,300,'p',1)+M('P7',2700,1100,'p')+M('P6',2950,400,'p',1)+M('W1',3330,500,'w',1)+M('W2',3700,450,'w',1)+M('P8',4150,1100,'p');
+e+=`<circle cx="4170" cy="${Y(2200)}" r="80" fill="none" stroke="var(--mute)" stroke-width="20"/>`+T('duct Ø160 at 220 (if venting out)',4100,Y(2200)+40,'end',120);
+e+=`<path d="M250 ${Y(40)}H2450V${Y(2230)}L250 ${Y(2100)}Z" fill="none" stroke="#9a7552" stroke-width="18"/>`+T('dark oak panel on battens',1350,Y(1900),'middle',120,'#b08a62')+ln(1370,Y(990),1370,Y(420),'var(--pow)',14,'40 30')+M('P15',1370,1100,'p',1)+M('P16',2100,300,'p',1)+ln(230,Y(2090),230,Y(40),'var(--lit)',30)+ln(2470,Y(2220),2470,Y(40),'var(--lit)',30)+T('L9',2560,Y(1300),'start',130,'var(--lit)');
+e+=ruler(4470,[0,1300,2700,3150,3470,4150,4470])+hgrid([300,1100,2120,2400]);
+document.getElementById('east').innerHTML=e;
+
+// SOUTH
+let s=frame(4990);
+s+=ghost(0,0,1770,920,'')+ghost(1000,1550,600,950,'')+T('hood',1300,Y(1700),'middle',120)+ghost(1770,0,600,2280,'oven')+ghost(2370,0,430,2500,'riser')+ghost(2800,0,600,2280,'fridge')+`<rect x="3700" y="${Y(2050)}" width="800" height="2050" fill="var(--bg)" stroke="var(--ink)" stroke-width="14"/>`+T('door',4100,Y(1000),'middle',140);
+s+=T('hob',1300,Y(1000)-30,'middle',120);
+s+=M('S3',450,1100,'s')+M('P9',800,1100,'p')+M('P1',1300,300,'p',1,'30 · hob')+M('P2',1300,2200,'p',1)+M('P3',1880,2100,'p',1)+M('P4',2250,2100,'p',1)+M('P5',3100,2100,'p',1)+M('S1',4620,1050,'s')+M('P13',4750,300,'p');
+s+=ruler(4990,[0,450,800,1300,2070,3100,3700,4500,4990])+hgrid([300,1100,2100,2400]);
+document.getElementById('south').innerHTML=s;
+
+// NORTH (windows), 0 = east corner
+let n=frame(7190,2120);
+n+=`<rect x="0" y="${Y(2000)}" width="7190" height="1000" fill="none" stroke="var(--win)" stroke-width="30"/>`+T('windows along the whole wall (sill height to check)',3600,Y(1500),'middle',150,'var(--win)');
+n+=M('P12',4650,300,'p');
+n+=`<rect x="0" y="${Y(2120)}" width="5300" height="80" fill="var(--mute)"/>`+T('curtain pocket in the ceiling, LED L11 inside',2650,Y(2120)-60,'middle',120)+M('P18',300,1880,'p',1,'ceiling');
+n+=ruler(7190,[0,4650,7190])+hgrid([300,1000,2120]);
+document.getElementById('north').innerHTML=n;
+
+// 2.20 wall by the stair, 0 = corner by the door side
+let w=frame(2200,2300);
+w+=ghost(310,0,1400,740,'guest table, open')+ghost(705,1040,910,610,'art 91 × 61')+M('S2',300,1050,'s')+M('P19',1550,300,'p');
+w+=ruler(2200,[0,300,2200])+hgrid([1050,2300]);
+document.getElementById('stairwall').innerHTML=w;
+
+// STEP wall by the door (1.64 m), 0 = corner with the 2.20 m wall
+let q=frame(1640,2300,2400);
+q+=`<rect x="60" y="${Y(2240)}" width="1010" height="290" fill="#e9e9e6" stroke="var(--ink)" stroke-width="14"/>`+T('AC',565,Y(2095)+45,'middle',130,'#111')+M('P14',1150,2150,'p');
+q+=T('pipes and drain go',520,Y(1700),'middle',110)+T('through the wall behind it',520,Y(1530),'middle',110);
+q+=ruler(1640,[0,520,1150,1640])+hgrid([2150,2400]);
+document.getElementById('stepwall').innerHTML=q;
+
+// CEILING plan
+let c=H.room()+H.kitchen(.35)+`<g opacity=".35">`+H.R(575,0,1600,400,'var(--l)')+H.R(375,2550,2000,800,'var(--l)','rx="50"')+H.R(875,1650,1000,500,'var(--l)')+`</g>`+H.stair('#555')+H.walls();
+const L=(t,x,y)=>`<circle cx="${x}" cy="${y}" r="230" fill="var(--lit)" stroke="var(--bg)" stroke-width="20"/><text x="${x}" y="${y+60}" text-anchor="middle" font-size="170" font-weight="700" fill="#111">${t}</text>`;
+c+=L('L1',2770,600)+L('L2',3470,600)+L('L3',3870,600)+L('L4',3870,1300)+L('L5',3870,2070)+L('L6',1400,1900)+L('L7',2430,6050)+L('L8',1500,5300);
+c+=T('sofa',1375,3050,'middle',170)+T('sofa table',1375,2380,'middle',140);
+c+=H.ln(150,0,150,5300,'var(--mute)',45)+H.ln(1420,7080,2830,7080,'var(--mute)',45)+H.R(2890,4790,1010,200,'#e9e9e6')+T('AC',3350,4700,'middle',150,'var(--ink)')+H.R(2080,5300,750,1400,'none','stroke-dasharray="60 50" stroke-opacity=".6"')+H.R(2050,7020,450,160,'var(--l)')+T('guest table',2430,6800,'middle',120)+L('L11',420,2700);
+document.getElementById('ceil').innerHTML=c;
+}</script></body></html>

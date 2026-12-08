@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="bg"><head><meta charset="utf-8"><title>Баня: 3D изглед</title><style>
+html,body{margin:0;background:#141414;color:#f2f2ef;font:16px/1.4 "Segoe UI",system-ui,sans-serif}
+.page{width:1600px;padding:36px 56px}
+h1{font-size:38px;margin:0 0 6px;letter-spacing:-.02em}
+p{color:#a3a39e;margin:0 0 14px;font-size:17px;max-width:1450px}
+h2{font-size:19px;margin:18px 0 8px}
+canvas{display:block;width:1488px;height:820px;border-radius:6px}
+.opt{color:#a3a39e;font-size:17px;max-width:1300px;margin:0 0 6px}
+</style></head><body><div class="page">
+<h1>Баня: 3D изглед</h1>
+<p id="lede">Вашето разпределение в стил сауна, в тъмно дърво и черно: стените са в гранитогрес KAI Willow dark brown 20×120, тъмнокафява имитация на дърво (близка до паркета Midnight Oak, дъските са вертикално), подът и душът до тавана са в черен мат гранитогрес Nowa Gala Neutro 60×60, таван от термодървени летви, предстенна обшивка 18 см по цялата долна стена, която затваря процепа зад душа: на 115 см с един дълъг дървен рафт от тоалетната до душа, а в душа до тавана с черни плочки и осветена ниша, и топла LED светлина 2700 K под рафта и шкафа. Бяла вана SuperLux 170×70, душ кабина Rea City Black 80×80 с черна душ система с дъждовна глава Ideal Standard Ceratherm, окачена тоалетна Grohe/Tesi с черен мат бутон, шкаф с мивка Inter Ceramic Blake 60 в черен мат, LED огледало Metavak, черна лира Nero 50×80, черен смесител за вана Roca L20. Таванът е приет за равен, на 2,50 м.</p>
+<h2>1 · Поглед отгоре (стените са срязани на 1 м; стената с прозореца е горе, както на вашия план)</h2>
+<canvas id="a" width="1488" height="820"></canvas>
+<h2>2 · От вратата: ваната под прозореца, душът в далечния ъгъл</h2>
+<canvas id="b" width="1488" height="820"></canvas>
+<h2>3 · От ъгъла с душа, към шкафа с мивка, тоалетната и вратата</h2>
+<canvas id="c" width="1488" height="820"></canvas>
+<h2>4 · Челната стена: ваната и стъклената душ кабина</h2>
+<canvas id="d" width="1488" height="820"></canvas>
+<h2>5 · Предстенната обшивка: един дълъг рафт от тоалетната до душа</h2>
+<canvas id="f" width="1488" height="820"></canvas>
+</div>
+<script src="three.min.js"></script>
+<script>{
+// metres: x = distance from the door wall (left on your plan), z = distance from the window wall (top on your plan), y = up
+const H=2.50;
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+// light wall tile: 60x120 portrait; texture = 1.2 m x 2.4 m (2 x 2 tiles)
+const wallTile=tex(512,1024,(g,W,Hh)=>{g.fillStyle='rgb(240,239,236)';g.fillRect(0,0,W,Hh);
+ for(let i=0;i<5000;i++){const v=rnd()*16-8|0;g.fillStyle=`rgba(${232+v},${230+v},${226+v},.35)`;g.fillRect(rnd()*W,rnd()*Hh,3,3)}
+ for(let k=0;k<6;k++){g.strokeStyle=`rgba(200,195,188,${.15+rnd()*.15})`;g.lineWidth=.8+rnd();g.beginPath();let x=rnd()*W,y=rnd()*Hh;g.moveTo(x,y);for(let s=0;s<10;s++){x+=(rnd()-.5)*80;y+=40+rnd()*50;g.lineTo(x,y)}g.stroke()}
+ g.fillStyle='rgba(170,165,158,.9)';g.fillRect(0,0,W,2);g.fillRect(0,Hh/2,W,2);g.fillRect(0,0,2,Hh);g.fillRect(W/2,0,2,Hh)});
+// dark floor / feature tile: Marazzi Davos 30x60, half-offset; texture = 1.2 m x 1.2 m
+const darkTile=tex(1024,1024,(g,W,Hh)=>{g.fillStyle='rgb(52,52,51)';g.fillRect(0,0,W,Hh);
+ for(let i=0;i<14000;i++){const v=rnd()*26-13|0;g.fillStyle=`rgba(${58+v},${58+v},${57+v},.35)`;g.fillRect(rnd()*W,rnd()*Hh,3,3)}
+ for(let i=0;i<40;i++){const x=rnd()*W,y=rnd()*Hh,r=30+rnd()*120;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(90,90,88,.12)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
+ g.fillStyle='rgba(25,25,25,.9)';for(let r=0;r<4;r++){g.fillRect(0,r*Hh/4,W,2);const o=r%2?W/4:0;g.fillRect(o,r*Hh/4,2,Hh/4);g.fillRect(o+W/2,r*Hh/4,2,Hh/4)}});
+// matt black porcelain 60x60 (Nowa Gala Neutro Black), black grout; texture = 1.2 m x 1.2 m
+const blackTile=tex(1024,1024,(g,W,Hh)=>{g.fillStyle='rgb(26,26,26)';g.fillRect(0,0,W,Hh);
+ for(let i=0;i<12000;i++){const v=rnd()*14-7|0;g.fillStyle=`rgba(${30+v},${30+v},${30+v},.35)`;g.fillRect(rnd()*W,rnd()*Hh,3,3)}
+ g.fillStyle='rgba(48,48,48,.9)';for(let k=0;k<2;k++){g.fillRect(0,k*Hh/2,W,3);g.fillRect(k*W/2,0,3,Hh)}});
+// dark wood-look porcelain planks 20x120, staggered by 1/3; texture = 1.2 m x 1.2 m (vertical: planks run up)
+function woodPlanks(vert){return tex(1024,1024,(g,W,Hh)=>{const n=6,s=W/n;
+ for(let r=0;r<n;r++){const off=(r%3)*W/3;for(let k=-1;k<2;k++){const x0=off+k*W;const v=rnd()*14-7|0;
+  const draw=(fx,fy,fw,fh)=>vert?g.fillRect(fy,fx,fh,fw):g.fillRect(fx,fy,fw,fh);
+  g.fillStyle=`rgb(${72+v},${50+v},${34+v})`;draw(x0,r*s,W,s);
+  for(let q=0;q<26;q++){const yy=r*s+rnd()*s,a=.06+rnd()*.12;g.fillStyle=rnd()<.5?`rgba(22,15,10,${a})`:`rgba(110,84,62,${a})`;draw(x0,yy,W,1+rnd()*2.5)}
+  for(let q=0;q<2;q++){const xx=x0+rnd()*W,yy=r*s+rnd()*s;g.fillStyle='rgba(25,17,11,.35)';vert?g.fillRect(yy-6,xx-10,12,20):g.fillRect(xx-10,yy-6,20,12)}
+  g.fillStyle='rgba(20,15,12,.95)';draw(x0,r*s,2,s)}
+  g.fillStyle='rgba(20,15,12,.95)';vert?g.fillRect(r*s,0,2,Hh):g.fillRect(0,r*s,W,2)}})}
+const woodH=woodPlanks(false),woodV=woodPlanks(true);
+// thermowood ceiling slats 9 cm + 1 cm shadow gap; texture = 1 m
+const slatTex=tex(1024,256,(g,W,Hh)=>{const n=10,s=W/n;for(let i=0;i<n;i++){const v=rnd()*16-8|0;g.fillStyle=`rgb(${150+v},${104+v},${66+v})`;g.fillRect(i*s,0,s,Hh);
+ for(let q=0;q<14;q++){g.fillStyle=rnd()<.5?`rgba(90,55,30,${.08+rnd()*.12})`:`rgba(200,150,100,${.06+rnd()*.1})`;g.fillRect(i*s+rnd()*s,0,1+rnd()*2,Hh)}
+ g.fillStyle='rgba(30,18,10,.95)';g.fillRect(i*s,0,s*.1,Hh)}});
+const oakTex=tex(512,512,(g,W,Hh)=>{g.fillStyle='rgb(62,46,35)';g.fillRect(0,0,W,Hh);
+ for(let k=0;k<120;k++){const y0=rnd()*Hh,a=.05+rnd()*.1;g.strokeStyle=rnd()<.5?`rgba(30,22,16,${a})`:`rgba(120,95,72,${a})`;g.lineWidth=.6+rnd()*1.8;g.beginPath();g.moveTo(0,y0);for(let x=0;x<=W;x+=30)g.lineTo(x,y0+Math.sin(x/(70+k)+k)*2.5);g.stroke()}});
+function tiled(t,w,h,o={}){const c=t.clone();c.needsUpdate=true;c.repeat.set(1/w,1/h);return new THREE.MeshStandardMaterial(Object.assign({map:c,roughness:.55},o))}
+const C={black:0x111111,white:0xf7f7f5,glass:0xcfe0e8};
+function build(withCeiling,cut,fillWall){
+ const S=new THREE.Scene();
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o));
+ const box=(x0,x1,y0,y1,z0,z1,mat,cast=true)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.castShadow=cast;m.receiveShadow=true;S.add(m);return m};
+ const lightW=tiled(wallTile,1.2,2.4,{roughness:.35}),darkW=tiled(darkTile,1.2,1.2,{roughness:.6}),woodW=tiled(woodV,1.2,1.2,{roughness:.5});
+ const blk=M(C.black,{roughness:.45,metalness:.3}),white=M(C.white,{roughness:.25}),glass=new THREE.MeshStandardMaterial({color:C.glass,transparent:true,opacity:.16,roughness:.05});
+ // walls: clockwise outline, each segment faces into the room; holes = [u0,u1,y0,y1]
+ const P=[[0,0],[2.47,0],[2.47,1.83],[2.17,1.83],[2.17,2.01],[.21,2.01],[.21,1.68],[0,1.68]];
+ const holes={0:[[.65,1.47,1.30,1.90]],7:[[.88,1.58,0,2.02]]};
+ const dark={},wood={0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1};
+ for(let i=0;i<P.length;i++){const [x0,z0]=P[i],[x1,z1]=P[(i+1)%P.length];const L=Math.hypot(x1-x0,z1-z0);
+  const WH=cut?1.05:H;
+  const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(L,0);sh.lineTo(L,WH);sh.lineTo(0,WH);sh.lineTo(0,0);
+  (holes[i]||[]).filter(h=>h[2]<WH-.01).map(([a,b,c,d])=>[a,b,c,Math.min(d,WH-.02)]).forEach(([a,b,c,d])=>{const p=new THREE.Path();p.moveTo(a,c);p.lineTo(a,d);p.lineTo(b,d);p.lineTo(b,c);p.lineTo(a,c);sh.holes.push(p)});
+  const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),dark[i]?darkW:wood[i]?woodW:lightW);m.rotation.y=Math.atan2(-(z1-z0),x1-x0);m.position.set(x0,0,z0);m.receiveShadow=true;S.add(m);
+  // wall thickness for the cut-away view
+  if(cut){const nx=-(z1-z0)/L,nz=(x1-x0)/L;const g=new THREE.BoxGeometry(L+.12,WH,.12);const w=new THREE.Mesh(g,M(0xf2f2f0));w.rotation.y=m.rotation.y;w.position.set((x0+x1)/2-nz*-.06+ (z1-z0)/L*.06*0,H/2,(z0+z1)/2);
+   const ox=(z1-z0)/L*.06,oz=-(x1-x0)/L*.06;w.position.set((x0+x1)/2+ox,WH/2-.001,(z0+z1)/2+oz);S.add(w)}}
+ // floor
+ const fs=new THREE.Shape();P.forEach(([x,z],i)=>i?fs.lineTo(x,z):fs.moveTo(x,z));
+ const fg=new THREE.ShapeGeometry(fs);fg.rotateX(Math.PI/2);const fl=new THREE.Mesh(fg,tiled(blackTile,1.2,1.2,{side:THREE.DoubleSide,roughness:.75}));fl.receiveShadow=true;S.add(fl);
+ // matt black tiles inside the shower, to the ceiling
+ const blkT=tiled(blackTile,1.2,1.2,{roughness:.75,side:THREE.DoubleSide});
+ [[2.47,1.03,2.47,1.83],[2.47,1.83,2.17,1.83],[2.17,1.83,2.17,2.01],[2.17,2.01,1.67,2.01]].forEach(([x0,z0,x1,z1])=>{const L=Math.hypot(x1-x0,z1-z0),WH=cut?1.05:H;
+  const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(L,0);sh.lineTo(L,WH);sh.lineTo(0,WH);sh.lineTo(0,0);
+  const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),blkT);m.rotation.y=Math.atan2(-(z1-z0),x1-x0);m.position.set(x0-(z1-z0)/L*.004,0,z0+(x1-x0)/L*.004);m.receiveShadow=true;S.add(m)});
+ if(withCeiling){const cg=new THREE.ShapeGeometry(fs);cg.rotateX(Math.PI/2);const st=slatTex.clone();st.needsUpdate=true;st.repeat.set(1,1);const c=new THREE.Mesh(cg,new THREE.MeshStandardMaterial({map:st,roughness:.7,side:THREE.DoubleSide}));c.position.y=H;S.add(c)}
+ // window: brown wood-look frame, the same as the main-room windows; and the open door
+ const brn=M(0x5a3a26,{roughness:.55});
+ if(!cut){box(.65,1.47,1.30,1.35,-.12,0,brn);box(.65,1.47,1.85,1.90,-.12,0,brn);box(.65,.70,1.30,1.90,-.12,0,brn);box(1.42,1.47,1.30,1.90,-.12,0,brn);box(1.03,1.09,1.30,1.90,-.10,-.04,brn);
+ box(.68,1.44,1.33,1.87,-.07,-.06,glass,false);box(.65,1.47,1.29,1.30,-.12,.03,M(0xe8e6e1),false);}
+ if(!cut){box(-.12,0,0,2.02,.10,.12,M(0xf0f0ee));}
+ box(0,.70,0,2.0,.10,.14,M(0xf4f4f2,{roughness:.4}));box(.62,.66,1.0,1.02,.14,.17,blk);
+ // bath 170 x 70, white panel
+ box(.77,2.47,0,.56,0,.70,white);box(.85,2.39,.50,.565,.08,.62,M(0xe6edf0,{roughness:.15}));
+ box(2.44,2.47,.72,.78,.30,.40,blk);const sp=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.14,10),blk);sp.rotation.z=Math.PI/2;sp.position.set(2.39,.75,.35);S.add(sp);
+ box(2.445,2.47,.85,1.05,.50,.53,blk);
+ // shower: 80 x 80 tray, black-frame glass on two sides, rain shower on the dark wall
+ box(1.67,2.47,0,.04,1.03,1.83,white);box(2.06,2.10,.04,.045,1.41,1.45,blk);
+ box(1.67,1.68,.04,2.0,1.03,1.83,glass,false);box(1.67,2.47,.04,2.0,1.03,1.04,glass,false);
+ box(1.665,1.685,1.98,2.0,1.03,1.83,blk);box(1.67,2.47,1.98,2.0,1.025,1.045,blk);box(1.665,1.685,.04,2.0,1.025,1.045,blk);box(1.665,1.685,.04,2.0,1.81,1.83,blk);
+ box(2.45,2.47,1.0,2.05,1.42,1.44,blk);box(2.18,2.47,2.05,2.07,1.42,1.44,blk);
+ const rain=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.015,32),blk);rain.position.set(2.18,2.04,1.43);S.add(rain);
+ box(2.43,2.47,1.03,1.09,1.30,1.56,blk);box(2.44,2.47,1.30,1.50,1.20,1.23,blk);
+ // wall-hung toilet in front of a half-height boxing (concealed cistern), black flush plate
+ box(.52,1.16,0,1.15,1.81,2.01,tiled(woodV,.64,1.15,{roughness:.5}));box(.52,1.16,1.15,1.19,1.79,2.01,M(0x96683f,{roughness:.6}));
+ // sauna glow: warm 2700 K LED strips under the boxing shelf, under the vanity and behind the mirror
+ {const led=new THREE.MeshBasicMaterial({color:0xffc98a});box(.54,1.14,1.145,1.15,1.785,1.79,led,false);[.66,1.02].forEach(x=>{const p=new THREE.PointLight(0xffb36b,.22,1.2);p.position.set(x,1.08,1.74);S.add(p)});
+  box(.44,.45,.44,.45,.97,1.53,led,false);const pv=new THREE.PointLight(0xffb36b,.28,1.1);pv.position.set(.30,.30,1.25);S.add(pv);
+  const pm=new THREE.PointLight(0xffb36b,.22,1.0);pm.position.set(.12,1.42,1.25);S.add(pm);}
+ box(.75,.93,.95,1.11,1.80,1.805,blk);
+ {const b=new THREE.Mesh(new THREE.CylinderGeometry(.18,.15,.20,40),white);b.scale.set(1,1,1.5);b.position.set(.84,.32,1.55);b.castShadow=true;S.add(b);
+  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.185,.185,.025,40),white);lid.scale.set(1,1,1.5);lid.position.set(.84,.435,1.545);S.add(lid);box(.70,.98,.22,.44,1.70,1.81,white)}
+ // OPTIONAL: false wall 18 cm deep along the bottom wall, flush with the back of the shower
+ if(fillWall){
+  box(.21,1.67,0,1.15,1.83,2.01,tiled(woodV,1.2/1.46,1.2/1.15,{roughness:.5}));
+  box(.21,1.67,1.15,1.195,1.785,2.01,M(0x96683f,{roughness:.6}));
+  {const led=new THREE.MeshBasicMaterial({color:0xffc98a});box(.23,1.65,1.14,1.145,1.78,1.785,led,false);[.4,1.3].forEach(x=>{const p=new THREE.PointLight(0xffb36b,.2,1.2);p.position.set(x,1.05,1.72);S.add(p)});}
+  {const fh=cut?1.05:H;box(1.67,2.17,0,fh,1.83,2.01,tiled(blackTile,1.2/.5,1.2/fh,{roughness:.75}));}
+  if(!cut)box(1.78,2.06,1.05,1.37,1.825,1.835,M(0x0b0b0b,{roughness:.6}),false);
+  if(!cut)box(1.79,2.05,1.355,1.36,1.82,1.826,new THREE.MeshBasicMaterial({color:0xffc98a}),false);
+ }
+ // towel rail, matt black ladder
+ {const rz=fillWall?-.155:0;[1.19,1.63].forEach(x=>box(x-.012,x+.012,.30,1.10,1.95+rz,1.975+rz,blk));for(let y=.36;y<1.1;y+=.1)box(1.19,1.63,y,y+.02,1.955+rz,1.975+rz,blk);}
+ // vanity 60 cm, all matt black with black basin, black tap, LED mirror
+ box(0,.46,.45,.82,.95,1.55,M(0x161616,{roughness:.75}));box(0,.46,.82,.86,.95,1.55,M(0x1c1c1c,{roughness:.4}));
+ box(.10,.38,.855,.861,1.05,1.45,M(0x0f0f0f,{roughness:.25}),false);
+ box(.04,.07,.86,1.02,1.23,1.27,blk);box(.04,.14,.99,1.01,1.24,1.26,blk);
+ box(0,.02,1.02,1.80,.98,1.52,M(0xd9e1e5,{roughness:.15}));
+ const glow=new THREE.MeshBasicMaterial({color:0xffd7a6});box(0,.022,1.01,1.03,.98,1.52,glow,false);box(0,.022,1.79,1.81,.98,1.52,glow,false);
+ // ceiling: 4 IP65 spots + extractor fan
+ if(withCeiling){[[.55,1.25],[1.25,1.05],[1.6,.35],[2.07,1.43]].forEach(([x,z])=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.01,24),new THREE.MeshBasicMaterial({color:0xffe0b0}));r.position.set(x,H-.005,z);S.add(r);const p=new THREE.PointLight(0xffd9a8,.22,3.2);p.position.set(x,H-.2,z);S.add(p)});
+  box(2.15,2.35,H-.012,H,.85,1.0,M(0x2a1d14));}
+ // light
+ S.add(new THREE.HemisphereLight(0xfbe9d6,0xb89c80,withCeiling?.55:.75));
+ const sun=new THREE.DirectionalLight(0xfff6ea,.32);sun.position.set(1.2,4.5,-5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});sun.target.position.set(1.2,0,1);S.add(sun,sun.target);
+ const fill=new THREE.DirectionalLight(0xffffff,.22);fill.position.set(-2,4,4);S.add(fill);
+ return S;
+}
+function render(id,ceil,pos,look,fov,cut,fillWall){
+ const cv=document.getElementById(id);const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
+ r.setSize(1488,820,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+ const S=build(ceil,cut,fillWall);S.background=new THREE.Color(cut?0x141414:0xdde5ea);
+ const cam=new THREE.PerspectiveCamera(fov,1488/820,.03,100);cam.position.set(...pos);cam.lookAt(...look);r.render(S,cam);
+}
+render('a',false,[1.25,6.4,3.9],[1.24,0,1.02],30,true,true);
+render('b',true,[.3,1.62,.48],[2.4,1.0,1.25],74,false,true);
+render('c',true,[2.2,1.62,1.2],[0.1,0.95,1.45],76,false,true);
+render('d',true,[.45,1.5,1.25],[2.47,1.1,.9],72,false,true);
+render('f',true,[1.35,1.55,.35],[1.35,0.85,2.0],76,false,true);
+document.title='done';
+}</script></body></html>
