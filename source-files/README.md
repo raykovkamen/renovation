@@ -16,6 +16,8 @@ Needs Google Chrome, Git Bash and Python with `pypdf` and `pymupdf`.
 ./pr.sh walls 1800  # reprint one page (name, page height in px), then: python merge.py
 ```
 
+After changing `room3d.html` or `bath3d.html`, also run `python make_viewer.py` to update the walk-around viewers in `../3d-view/`.
+
 If a page prints as 2 pages, its content got taller: raise its height in `build.sh`.
 
 ## Notes
