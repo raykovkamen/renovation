@@ -128,9 +128,10 @@ function build(withCeiling,cut,fillWall){
  box(.04,.07,.86,1.02,1.23,1.27,blk);box(.04,.14,.99,1.01,1.24,1.26,blk);
  box(0,.02,1.02,1.80,.98,1.52,M(0xd9e1e5,{roughness:.15}));
  const glow=new THREE.MeshBasicMaterial({color:0xffd7a6});box(0,.022,1.01,1.03,.98,1.52,glow,false);box(0,.022,1.79,1.81,.98,1.52,glow,false);
- // ceiling: 4 IP65 spots + extractor fan
+ // ceiling: 4 IP65 spots; extractor fan high on the window (outside) wall
  if(withCeiling){[[.55,1.25],[1.25,1.05],[1.6,.35],[2.07,1.43]].forEach(([x,z])=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.01,24),new THREE.MeshBasicMaterial({color:0xffe0b0}));r.position.set(x,H-.005,z);S.add(r);const p=new THREE.PointLight(0xffd9a8,.22,3.2);p.position.set(x,H-.2,z);S.add(p)});
-  box(2.15,2.35,H-.012,H,.85,1.0,M(0x2a1d14));}
+  }
+ if(!cut){box(2.02,2.20,2.27,2.45,0,.025,M(0x2a1d14));box(2.05,2.17,2.30,2.42,.025,.03,M(0x3a2a1e));}
  // light
  S.add(new THREE.HemisphereLight(0xfbe9d6,0xb89c80,withCeiling?.55:.75));
  const sun=new THREE.DirectionalLight(0xfff6ea,.32);sun.position.set(1.2,4.5,-5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});sun.target.position.set(1.2,0,1);S.add(sun,sun.target);

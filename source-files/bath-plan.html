@@ -63,7 +63,7 @@ const items=[
 {n:8,name:'Shower glass, 2 sides, matt black frame',w:'80 + 80 cm, 200 cm high'},
 {n:9,name:'Thermostatic rain shower set, matt black',w:'End wall, head at about 205 cm'},
 {n:10,name:'Heated towel rail, matt black',w:'On the face of the false wall, between toilet and shower, 50 × 80 cm'},
-{n:11,name:'Extractor fan with timer / humidity sensor',w:'Ceiling, next to the shower'},
+{n:11,name:'Extractor fan with timer / humidity sensor',w:'Window wall, high up (2.3 m), above the bath end'},
 {n:12,name:'Door 70 cm (existing), opens in',w:'Door wall'},
 {n:13,name:'Window, brown frame (same type as the main-room windows)',w:'Above the bath'},
 {n:14,name:'Electric floor heating, 2 m² mat (dashed area)',w:'Free floor only: not under the bath, tray, false wall or toilet'}];
@@ -73,7 +73,7 @@ const serv=[
 ["L1-4","l",'4 recessed LED spots IP65, 3000 K','Ceiling: over the vanity, middle, over the bath, over the shower','ceiling'],
 ['L5','l','LED mirror feed (from a box behind the mirror)','Door wall, behind the mirror','170 cm'],
 ['L6','l','Warm LED strip 2700 K, 12 V: under the long shelf (IP65), under the vanity, and in the shower niche (IP67, in a profile; only 12 V is allowed inside the shower). 12 V driver inside the false wall, reached through the flush-plate opening','False wall + door wall + niche','under shelf / vanity / niche'],
-['F','l','Extractor fan, 100 mm duct to outside, runs on after the light','Ceiling, next to the shower','ceiling'],
+['F','l','Extractor fan, straight through the outside wall (Ø100, outside grille with back-draft flap); no duct to the room above','Window wall, above the bath end','230 cm'],
 {g:'Switches and power'},
 ['S1','s','Switch: spots + fan (run-on timer)','Outside, next to the door','105 cm'],
 ['S2','s','2-gang switch: mirror light and the warm LED strips (L6)','Outside, next to S1','105 cm'],
@@ -112,14 +112,14 @@ const fixtures=(o=1)=>{let s=`<g opacity="${o}">`;
  return s+'</g>'};
 const heat=`<path d="M60 60H720V760H2420V980H1620V1760H500V1560H470V900H60Z" fill="rgba(226,98,47,.10)" stroke="var(--acc)" stroke-width="12" stroke-dasharray="50 30"/>`;
 let p=room()+heat+fixtures()+B(14,1350,1250);
-p+=B(1,230,1250)+B(2,90,1700-650)+B(3,840,1500)+B(4,840,1910)+B(5,1300,350)+B(6,2330,350)+B(7,2070,1600)+B(8,1580,1430)+B(9,2330,1180)+B(10,1400,1830)+B(11,2200,900)+B(12,300,450)+B(13,1060,-200);
+p+=B(1,230,1250)+B(2,90,1700-650)+B(3,840,1500)+B(4,840,1910)+B(5,1300,350)+B(6,2330,350)+B(7,2070,1600)+B(8,1580,1430)+B(9,2330,1180)+B(10,1400,1830)+B(11,2110,-200)+B(12,300,450)+B(13,1060,-200);
 p+=dimH(-380,0,2470,'2.47')+dimH(2330,210,2170,'1.96',110)+dimV(2700,0,1830,'1.83')+dimV(2700,1830,2010,'0.18')+dimV(-380,0,100,'')+T('0.10',-430,80,'end',90)+dimV(-380,100,800,'')+T('0.70 door',-430,480,'end',90)+dimV(-380,800,1680,'')+T('0.88',-430,1260,'end',90)+dimV(-380,1680,2010,'')+T('0.33',-430,1880,'end',90);
 p+=T('0.21',105,1880,'middle',80)+T('0.30',2320,1960,'middle',80);
 document.getElementById('plan').innerHTML=p;
 // services plan
 let q=room()+fixtures(.35);
 const lt=(id,x,y)=>B(id,x,y,'var(--lit)','#111'),pw=(id,x,y)=>B(id,x,y,'var(--acc)'),sw=(id,x,y)=>B(id,x,y,'#ddd','#111'),wt=(id,x,y)=>B(id,x,y,'var(--wat)','#fff');
-q+=lt('L1',550,1250)+lt('L2',1250,1050)+lt('L3',1600,350)+lt('L4',2070,1430)+lt('L5',120,1000)+lt('L6',1080,1760)+lt('L6',1920,1700)+lt('F',2250,900);
+q+=lt('L1',550,1250)+lt('L2',1250,1050)+lt('L3',1600,350)+lt('L4',2070,1430)+lt('L5',120,1000)+lt('L6',1080,1760)+lt('L6',1920,1700)+lt('F',2110,90);
 q+=sw('S1',-280,950)+sw('S2',-280,1180)+pw('P1',120,1620)+pw('P2',1400,1880)+pw('P3',-280,1410);
 q+=wt('W1',150,1400)+wt('W2',640,1900)+wt('W3',2340,560)+wt('W4',2340,1650)+wt('W5',1900,1250);
 q+=T('outside',-280,780,'middle',80)+dimH(-380,0,2470,'2.47')+dimV(2700,0,1830,'1.83')+dimV(2700,1830,2010,'0.18')+dimH(2330,210,2170,'1.96',110);
