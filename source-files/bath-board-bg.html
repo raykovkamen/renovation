@@ -68,7 +68,7 @@ const S=[
 ['','Лепило и фугираща смес','Ceresit CM 17 ×6, Mapei chocolate ×3 + черна ×2','155','Bauhaus / Praktiker'],
 ['b_heat2.png','Ел. подово отопление','Рогозка Warmcoin 2 м², 320 W, черен термостат W51','93','Eurotokk'],
 ]]];
-const sums=[['Вана, душ и тоалетна','1 798'],['Мивка, огледало, аксесоари','636'],['Плочки и материали','1 828'],['Ел., осветление, вентилация','629'],['Труд (прибл. оценка)','3 315'],['Резерв 15%','1 230']];
-document.getElementById('sum').innerHTML=sums.map(([a,b])=>`<div><b>${b} €</b><span>${a}</span></div>`).join('')+`<div class="t"><b>≈ 9 440 €</b><span>Баня общо</span></div><div><b>≈ 26 870 €</b><span>Основно помещение + баня</span></div>`;
+const sums=[['Вана, душ и тоалетна','1 798'],['Мивка, огледало, аксесоари','636'],['Плочки и материали','1 828'],['Ел., осветление, вентилация','629'],['Труд (прибл. оценка)','3 515'],['Резерв 15%','1 260']];
+document.getElementById('sum').innerHTML=sums.map(([a,b])=>`<div><b>${b} €</b><span>${a}</span></div>`).join('')+`<div class="t"><b>≈ 9 670 €</b><span>Баня общо</span></div><div><b>≈ 28 550 €</b><span>Основно помещение + баня</span></div>`;
 document.getElementById('g').innerHTML=S.map(([h,items])=>`<h2>${h}</h2><div class="grid">`+items.map(([f,t,p,pr,sh,cov])=>`<div class="c"><div class="im${f?'':' none'}${cov?' cover':''}">${f?`<img src="photos/${f}">`:'продукт в торби, без снимка'}</div><div class="tx"><b>${t}</b><div class="p">${p}</div><div class="pr"><span>${pr} €</span><span>${sh}</span></div></div></div>`).join('')+`</div>`).join('');
 </script></body></html>

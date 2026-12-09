@@ -71,6 +71,7 @@ const rows=[
 ['Плочки имитация на дърво: стените извън душа + обшивката','KAI Willow тъмнокафяв 20×120, мат, 23,50 €/м², пакети по 0,96 м² (≈ 18,4 м² + 10% за изрязване)',22,496.32,'https://siko.bg/granitogres-uilou-tamnokafyav-20h120'],
 ['Лепило за плочки','Ceresit CM 17 flexible, 25 кг',6,109.50,'https://bauhaus.bg/lepilo-za-plochki-ceresit-cm-17-flexible-gel-c2tes1/p/28352'],
 ['Фугираща смес: шоколад за дървото, черна за черните плочки','Mapei Ultracolor Plus 2 кг: 144 chocolate ×3 + 120 черна ×2',5,46.00,P+'bg/Fugi/FUGIRAShtA-SMES-ULTRACOLOR-PLUS-MAPEI-ShOKOLAD-144/p/488815'],
+['Изравнителна мазилка по стените от газобетон преди плочките (циментова, за мокро помещение), ок. 16 м²','',1,200,''],
 ['Хидроизолация','Ceresit CL 51, 15 кг (под, стени при душа и ваната)',1,59.00,P+'bg/Hidroizolaciya-za-bani-i-terasi/GAVKAVA-HIDROIZOLATzIYa-ZA-BA-15-KG-CERESIT-CL-51/p/466230'],
 ['Хидроизолационна лента','Ceresit CL 152 за ъгли и фуги',2,35.78,P+'bg/Hidroizolaciya-za-bani-i-terasi/HIDROIZOLATzIONNA-LENTA-CERESIT-CL-152/p/433860'],
 ['Черен ъглов профил','Алуминиев профил за външен ъгъл SAY, черен',4,23.56,P+'en/Profili-i-aksesoari/ALUMINIEV-PROFIL-ZA-VANShEN-AGAL-SAY/p/141287'],
@@ -114,7 +115,7 @@ let html=rows.map(r=>{
 const res=Math.round(tot*.15/10)*10;tot+=res;subs.push(['Резерв 15%',res]);
 html+=`<tr class="grp"><td colspan="5">Резерв</td></tr><tr><td>Резерв: промени в цените, допълнителни плочки, изненади под старите плочки</td><td>Ок. 15%</td><td class="n">1</td><td class="n">${fmt(res)}</td><td><span class="note">—</span></td></tr>`+
  `<tr class="tot"><td colspan="3">Общо за банята</td><td class="n">${eur(Math.round(tot))}</td><td></td></tr>`+
- `<tr><td colspan="3" class="note">Общо за основното помещение (предишната страница) 17&nbsp;433&nbsp;€ + баня = целият ремонт</td><td class="n"><b>${eur(Math.round(tot+17433))}</b></td><td></td></tr>`;
+ `<tr><td colspan="3" class="note">Общо за основното помещение (предишната страница) 18&nbsp;883&nbsp;€ + баня = целият ремонт</td><td class="n"><b>${eur(Math.round(tot+18883))}</b></td><td></td></tr>`;
 document.getElementById('t').innerHTML=html;
 document.getElementById('sum').innerHTML=subs.map(([a,b])=>`<div><b>${eur(Math.round(b))}</b><span>${a}</span></div>`).join('')+`<div style="border-color:var(--acc)"><b style="color:var(--acc)">${eur(Math.round(tot))}</b><span>Общо за банята</span></div>`;
 </script></body></html>

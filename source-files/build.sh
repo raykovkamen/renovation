@@ -15,7 +15,7 @@ electrical-bg 2560
 walls 1800
 walls-bg 1800
 shopping 3950
-shopping-bg 4030
+shopping-bg 4070
 bath-board 2100
 bath-board-bg 2100
 bath3d 4640
@@ -23,7 +23,7 @@ bath3d-bg 4640
 bath-plan 2970
 bath-plan-bg 3060
 bath-shopping 3660
-bath-shopping-bg 3720
+bath-shopping-bg 3760
 options 1450
 options-bg 1530
 LIST

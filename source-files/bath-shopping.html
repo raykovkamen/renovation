@@ -95,6 +95,7 @@ const rows=[
 ['Plumber: new supply and drain pipes, WC frame, bath, shower, basin','',1,700,''],
 ['Electrician: own circuit with 30 mA RCD, spots, fan, mirror, socket, towel rail connection','',1,250,''],
 ['Electrician: lay and connect the floor heating mat and thermostat','',1,70,''],
+['Levelling plaster on the block walls before tiling (cement-based, wet room), about 16 m²','',1,200,''],
 ['Waterproofing, about 15 m²','',1,150,''],
 ['False wall with niche, and thermowood ceiling on battens','',1,330,''],
 ['Tiling about 27 m² (20×120 planks and 60×60 tiles) at about €45/m²','',1,1215,''],
@@ -111,7 +112,7 @@ let html=rows.map(r=>{
 const res=Math.round(tot*.15/10)*10;tot+=res;subs.push(['Reserve 15%',res]);
 html+=`<tr class="grp"><td colspan="5">Reserve</td></tr><tr><td>Reserve: price changes, extra tiles, surprises behind the old tiles</td><td>About 15%</td><td class="n">1</td><td class="n">${res}</td><td><span class="note">—</span></td></tr>`+
  `<tr class="tot"><td colspan="3">Bathroom total</td><td class="n">€${Math.round(tot).toLocaleString('en')}</td><td></td></tr>`+
- `<tr><td colspan="3" class="note">Main room total (previous page) €17,433 + bathroom = whole renovation</td><td class="n"><b>€${Math.round(tot+17433).toLocaleString('en')}</b></td><td></td></tr>`;
+ `<tr><td colspan="3" class="note">Main room total (previous page) €18,883 + bathroom = whole renovation</td><td class="n"><b>€${Math.round(tot+18883).toLocaleString('en')}</b></td><td></td></tr>`;
 document.getElementById('t').innerHTML=html;
 document.getElementById('sum').innerHTML=subs.map(([a,b])=>`<div><b>€${Math.round(b).toLocaleString('en')}</b><span>${a}</span></div>`).join('')+`<div style="border-color:var(--acc)"><b style="color:var(--acc)">€${Math.round(tot).toLocaleString('en')}</b><span>Bathroom total</span></div>`;
 </script></body></html>
