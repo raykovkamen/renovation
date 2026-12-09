@@ -26,6 +26,102 @@ ROOMS = {
    toggles=None),
 }
 
+
+# Clickable items: [card id or info key, search text for the shop link (in the English shopping list), boxes [x0,x1,y0,y1,z0,z1]...]
+# The smallest box that contains the clicked point wins.
+CLICK = {
+ 'room': dict(board=('board.html','board-bg.html'), shop='shopping.html', items=[
+  ('k_front', None, [[0,.6,0,.88,3.07,4.47],[.6,1.77,0,.88,3.87,4.47],[1.77,2.37,0,2.7,3.86,4.47]]),
+  ('a_dish', 'LAGAN', [[0,.6,0,.88,2.46,3.07]]),
+  ('k_F235', 'F235', [[0,.64,.86,.945,2.44,4.47],[.6,1.77,.86,.945,3.83,4.47],[0,.025,.92,1.56,2.47,4.47],[0,1.77,.92,1.56,4.445,4.47]]),
+  ('k_sink2', 'KILSVIKEN', [[.08,.56,.89,.95,3.1,3.84]]),
+  ('k_tap', 'DELSJÖN', [[.04,.36,.92,1.32,3.26,3.42]]),
+  ('a_hob', 'VILSTA', [[1.03,1.57,.91,.945,3.91,4.43]]),
+  ('a_hood', 'RULLBO', [[.99,1.61,1.54,2.45,3.96,4.47]]),
+  ('a_oven', 'SPJUTBO', [[1.79,2.35,.87,1.49,3.85,3.91]]),
+  ('a_micro', 'MATTRADITION', [[1.79,2.35,1.49,1.87,3.85,3.91]]),
+  ('a_fridge2', 'TINAD', [[2.79,3.41,0,2.7,3.86,4.47]]),
+  ('up_floor', 'Midnight Oak', [[-.2,7.4,-.02,.006,-.2,4.6],[.02,.05,0,2.45,.27,2.43]]),
+  ('m_led', 'ACA Super Slim', [[0,.025,0,2.45,.25,.272],[0,.025,0,2.45,2.428,2.45]]),
+  ('m_skirting', 'Hidden aluminium', [[0,.02,0,.065,0,4.47],[0,7.19,0,.065,0,.02],[0,4.99,0,.065,4.45,4.47],[4.97,4.99,0,.065,2.83,4.47],[4.99,7.19,0,.065,2.83,2.85]]),
+  ('m_ac', 'Gree', [[4.77,4.99,1.94,2.26,2.88,3.91]]),
+  ('up_spot', 'DN065B', [[x-.11,x+.11,2.0,2.5,z-.11,z+.11] for x,z in [(.6,2.77),(.6,3.47),(.6,3.87),(1.3,3.87),(2.07,3.87),(1.9,1.38)]]),
+  ('up_sofa', 'EGENSE', [[2.54,3.36,0,.81,.36,2.39]]),
+  ('f_bench', 'JÄTTESTA', [[.06,.47,0,.5,.57,2.18]]),
+  ('i_tv', None, [[.05,.09,.59,1.32,.75,2.0]]),
+  ('up_table', 'lift-top', [[1.64,2.16,0,.44,.86,1.89]]),
+  ('f_rug', 'VODSKOV', [[.99,2.71,0,.016,.17,2.58]]),
+  ('up_gateleg', 'Homcom', [[5.76,6.54,0,.75,2.59,2.84],[5.29,6.71,0,.75,2.07,2.84]]),
+  ('f_chair', 'VIHALS', [[6.99,7.18,0,.83,2.04,2.51],[4.83,5.27,0,.86,2.24,2.67],[6.73,7.17,0,.86,2.24,2.67],[5.43,5.87,0,.86,1.62,2.06],[6.13,6.57,0,.86,1.64,2.08]]),
+  ('f_frame', 'LOMVIKEN', [[5.69,6.61,1.03,1.66,2.79,2.84]]),
+  ('t_curtain', 'SILVERLÖNN', [[0,.63,0,2.2,.01,.2],[4.67,5.29,0,2.2,.01,.2],[7.0,7.17,0,2.4,2.32,2.84]]),
+  ('t_track', 'VIDGA', [[0,5.3,2.0,2.3,.03,.21],[6.99,7.17,2.0,2.4,1.42,2.84]]),
+  ('up_pendant', 'VITO', [[5.88,6.22,1.49,2.45,2.26,2.6],[5.13,5.47,1.94,2.45,1.33,1.67]]),
+  ('i_stair', None, [[5.85,7.25,-3,1.0,-.05,1.35]]),
+  ('i_window', None, [[0,7.19,.97,2.13,-.13,.035],[7.16,7.31,.97,2.33,1.41,2.84]]),
+  ('i_walls', None, [[-.2,7.4,0,2.6,-.2,4.7]]),
+  ('i_ceiling', None, [[-.2,7.4,2.05,2.6,-.2,4.7]]),
+ ], info={
+  'i_tv': ('TV', 'Your own TV (about 55"), fixed to the oak panel with anchors for AAC block; cables run inside the panel.', 'Телевизор', 'Вашият телевизор (ок. 55"), монтиран на дъбовата облицовка с анкери за газобетон; кабелите минават в облицовката.'),
+  'i_stair': ('Spiral stair', 'Ø120 cm, going down to the floor below, black railing. Done separately, not in this list.', 'Вита стълба', 'Ø120 см, към долния етаж, черен парапет. Прави се отделно, не е в този списък.'),
+  'i_window': ('Windows', 'Existing windows, brown frames, sill at about 1 m. Sheer curtains on the north and west; the ones by the stair stay bare.', 'Прозорци', 'Съществуващи прозорци, кафяви рамки, парапет на ок. 1 м. Тюлени пердета на север и запад; тези до стълбата остават без пердета.'),
+  'i_walls': ('Walls', 'Plain neutral white, matt. Skim and paint is in the labour list.', 'Стени', 'Неутрално бяло, мат. Шпакловка и боя са в труда.'),
+  'i_ceiling': ('Ceiling', 'White plasterboard, sloping from 2.40 m at the kitchen to 2.12 m at the windows, with a curtain pocket along the windows.', 'Таван', 'Бял гипскартон, скосен от 2,40 м при кухнята до 2,12 м при прозорците, с ниша за пердетата.')}),
+ 'bath': dict(board=('bath-board.html','bath-board-bg.html'), shop='bath-shopping.html', items=[
+  ('b_bath.jpg', 'SuperLux', [[.76,2.47,0,.57,-.01,.71]]),
+  ('b_bathmix.jpg', 'Roca L20', [[2.3,2.48,.7,.8,.28,.42],[2.43,2.48,.84,1.06,.49,.54]]),
+  ('b_shower.jpg', 'City Black', [[1.66,2.47,0,2.01,1.02,1.84]]),
+  ('b_showersys.jpg', 'Ceratherm', [[2.04,2.48,1.0,2.08,1.18,1.58]]),
+  ('b_wc.jpg', 'Tesi', [[.65,1.03,0,.47,1.28,1.79],[.74,.94,.94,1.12,1.77,1.81]]),
+  ('i_false', None, [[.2,1.68,0,1.15,1.77,2.02]]),
+  ('b_ceil.png', 'Rettenmeier', [[.2,1.68,1.14,1.2,1.77,2.02],[-.1,2.6,2.48,2.52,-.1,2.1]]),
+  ('b_led.jpg', 'ORLO', [[1.77,2.07,1.04,1.38,1.8,1.85],[.2,1.68,1.135,1.15,1.77,1.8]]),
+  ('b_black.jpg', 'Neutro', [[-.1,2.6,-.02,.006,-.1,2.1],[1.66,2.48,0,2.5,1.82,2.02],[2.43,2.48,0,2.5,1.02,1.84]]),
+  ('b_wood.jpg', 'Willow', [[-.1,2.6,0,2.5,-.1,2.1]]),
+  ('b_rail.png', 'Nero', [[1.16,1.66,.29,1.11,1.77,1.83]]),
+  ('b_vanity2.jpg', 'Blake', [[0,.47,.43,.87,.94,1.56]]),
+  ('b_basinmix.jpg', 'Ceralife', [[.03,.15,.85,1.03,1.21,1.29]]),
+  ('b_mirror.jpg', 'Metavak', [[0,.035,1.0,1.82,.96,1.54]]),
+  ('b_spot.jpg', 'RS071B', [[x-.07,x+.07,2.44,2.52,z-.07,z+.07] for x,z in [(.55,1.25),(1.25,1.05),(1.6,.35),(2.07,1.43)]]),
+  ('b_fan.jpg', 'Vents', [[2.14,2.36,2.47,2.52,.84,1.01]]),
+  ('i_window', None, [[.64,1.48,1.28,1.91,-.13,.04]]),
+  ('i_door', None, [[0,.71,0,2.01,.09,.15]]),
+ ], info={
+  'i_false': ('False wall', '18 cm deep along the whole bottom wall: hides the cistern and pipes, closes the slot behind the shower, and carries one long thermowood shelf with a warm LED strip.', 'Предстенна обшивка', 'Дълбока 18 см по цялата долна стена: скрива казанчето и тръбите, затваря процепа зад душа и носи един дълъг рафт от термодърво с топла LED лента.'),
+  'i_window': ('Window', 'Existing window above the bath, brown frame like the main room.', 'Прозорец', 'Съществуващ прозорец над ваната, кафява рамка като в основното помещение.'),
+  'i_door': ('Door', 'Existing 70 cm door, opens in.', 'Врата', 'Съществуваща врата 70 см, отваря навътре.')}),
+}
+
+def cards(board):
+    out = {}
+    for f in board:
+        txt = open(f, encoding='utf-8').read()
+        for m in re.finditer(r"^\['([^']*)','([^']*)','([^']*)','([^']*)','([^']*)'", txt, re.M):
+            out.setdefault(m.group(1), []).append(m.groups()[1:])
+    return out
+
+def shop_links(shop):
+    txt = open(shop, encoding='utf-8').read()
+    pre = dict(re.findall(r"([A-Z])='(https://[^']*)'", txt))
+    rows = []
+    for m in re.finditer(r"^\['([^']*)','([^']*)',[\d.]+,[\d.]+,(?:([A-Z])\+)?'([^']*)'\]", txt, re.M):
+        url = (pre.get(m.group(3), '') + m.group(4)) if m.group(4) else ''
+        if url: rows.append((m.group(1) + ' ' + m.group(2), url))
+    return rows
+
+def click_data(key):
+    c = CLICK[key]; cd = cards(c['board']); rows = shop_links(c['shop']); out = []
+    for cid, term, boxes in c['items']:
+        if cid.startswith('i_'):
+            t = c['info'][cid]; rec = dict(en=[t[0], t[1], '', ''], bg=[t[2], t[3], '', ''], photo='', url='')
+        else:
+            en, bg = cd[cid][0], cd[cid][1]
+            url = next((u for r, u in rows if term and term in r), '')
+            photo = cid if '.' in cid else cid + ('.png' if cid == 'm_switch' else '.jpg')
+            rec = dict(en=[en[0], en[1], en[2], en[3]], bg=[bg[0], bg[1], bg[2], bg[3]], photo=photo, url=url)
+        rec['boxes'] = boxes; out.append(rec)
+    return out
+
 VIEWER = r'''
 const MIRROR=__MIRROR__, BOUND=__BOUNDS__, EYE=__EYE__, VIEWS=__VIEWS__, ORBIT=__ORBIT__;
 const L=(localStorage.getItem('lang3d')||'bg');
@@ -49,14 +145,15 @@ cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const[px,p
  const k=Math.PI/cv.clientHeight*(mode==='look'?st.fov/90:1.3);
  if(mode==='look'){st.yaw+=sx*dx*k;st.pitch=Math.min(Math.max(st.pitch+dy*k,-1.45),1.45);}
  else{st.o.az-=sx*dx*k;st.o.el=Math.min(Math.max(st.o.el+dy*k,.15),1.5);}req();});
-const up=e=>{ptr.delete(e.pointerId);};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+let down=null;cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,ptr.size];});
+const up=e=>{ptr.delete(e.pointerId);if(down&&down[2]===1&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)pick(e);down=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 function zoom(d){if(mode==='look')st.fov=Math.min(Math.max(st.fov+d*.05,30),95);else st.o.r=Math.min(Math.max(st.o.r+d*.01,2.5),16);req();}
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY);},{passive:false});
 const keys=new Set();addEventListener('keydown',e=>{if(/^(Arrow|Key[WASD])/.test(e.code)){keys.add(e.code);e.preventDefault();tick();}});addEventListener('keyup',e=>keys.delete(e.code));
 let tk=0;function tick(){if(tk)return;const step=()=>{if(!keys.size||mode!=='look'){tk=0;return;}const f=new THREE.Vector3(Math.sin(st.yaw),0,Math.cos(st.yaw)),r=new THREE.Vector3(-Math.cos(st.yaw),0,Math.sin(st.yaw)).multiplyScalar(sx),m=new THREE.Vector3();
  if(keys.has('KeyW')||keys.has('ArrowUp'))m.add(f);if(keys.has('KeyS')||keys.has('ArrowDown'))m.sub(f);if(keys.has('KeyD')||keys.has('ArrowRight'))m.add(r);if(keys.has('KeyA')||keys.has('ArrowLeft'))m.sub(r);
  if(m.lengthSq())st.pos.addScaledVector(m.normalize(),.04);BOUND(st.pos);st.pos.y=EYE;draw();tk=requestAnimationFrame(step);};tk=requestAnimationFrame(step);}
-const T={en:{look:'Inside',top:'From above',help:'Drag to look around · scroll or pinch to zoom · arrows / WASD to walk',other:'Other room'},bg:{look:'Отвътре',top:'Отгоре',help:'Плъзнете, за да се огледате · колелце или два пръста за приближаване · стрелки / WASD за разходка',other:'Другата стая'}};
+const T={en:{look:'Inside',top:'From above',help:'Drag to look around · click an item for details · scroll or pinch to zoom · arrows / WASD to walk',other:'Other room'},bg:{look:'Отвътре',top:'Отгоре',help:'Плъзнете, за да се огледате · кликнете върху предмет за подробности · колелце или два пръста за приближаване · стрелки / WASD за разходка',other:'Другата стая'}};
 function ui(){const t=T[L];document.getElementById('title').textContent=__TITLE__[L];document.getElementById('help').textContent=t.help;
  const b=document.getElementById('btns');b.innerHTML='';
  const add=(txt,on,fn)=>{const e=document.createElement('button');e.textContent=txt;if(on)e.className='on';e.onclick=fn;b.appendChild(e);};
@@ -65,6 +162,17 @@ function ui(){const t=T[L];document.getElementById('title').textContent=__TITLE_
  if(__TOG__)add(__TOG__[L],opt,()=>{opt=!opt;ui();draw();});
  add(L==='bg'?'EN':'BG',false,()=>{localStorage.setItem('lang3d',L==='bg'?'en':'bg');location.reload();});
  const o=document.getElementById('other');o.textContent=t.other+' →';}
+
+const ITEMS=__ITEMS__, rc=new THREE.Raycaster();
+function pick(e){const r=cv.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*2-1;if(MIRROR)x=-x;const y=-((e.clientY-r.top)/r.height*2-1);
+ rc.setFromCamera({x,y},cam);const hit=rc.intersectObjects(scene().children,false).find(h=>h.object.isMesh&&!(h.object.material.transparent&&h.object.material.opacity<.5)&&!h.object.material.isMeshBasicMaterial||h.object.isMesh&&h.object.material.isMeshBasicMaterial&&h.distance>0);
+ if(!hit){card(null);return;}const p=hit.point;let best=null,bv=1e9;
+ ITEMS.forEach(it=>it.boxes.forEach(b=>{const e=.02;if(p.x>=b[0]-e&&p.x<=b[1]+e&&p.y>=b[2]-e&&p.y<=b[3]+e&&p.z>=b[4]-e&&p.z<=b[5]+e){const v=(b[1]-b[0]+.01)*(b[3]-b[2]+.01)*(b[5]-b[4]+.01);if(v<bv){bv=v;best=it;}}}));
+ card(best);}
+function card(it){const c=document.getElementById('card');if(!it){c.style.display='none';return;}const t=it[L];
+ const price=t[2]?(L==='bg'?t[2]+' €':'€'+t[2]):'';
+ c.innerHTML=(it.photo?`<img src="../source-files/photos/${it.photo}">`:'')+`<b>${t[0]}</b><p>${t[1]}</p>`+(price?`<div class="pr">${price}<span>${t[3]}</span></div>`:'')+(it.url?`<a href="${it.url}" target="_blank" rel="noopener">${L==='bg'?'Виж в магазина':'Open in the shop'} →</a>`:'')+`<button class="x">×</button>`;
+ c.querySelector('.x').onclick=()=>card(null);c.style.display='block';}
 addEventListener('resize',req);
 setView(VIEWS[0]);
 '''
@@ -80,7 +188,13 @@ button{background:rgba(20,20,20,.78);color:#f2f2ef;border:1px solid #555;border-
 button.on{background:#e2622f;border-color:#e2622f}
 #help{position:fixed;left:12px;bottom:10px;background:rgba(20,20,20,.7);padding:5px 10px;border-radius:8px;color:#ccc;font-size:12.5px}
 #other{position:fixed;right:12px;bottom:10px;color:#8fb8f0;text-decoration:none;background:rgba(20,20,20,.7);padding:5px 10px;border-radius:8px}
-</style></head><body><canvas id="v"></canvas>
+#card{display:none;position:fixed;right:12px;top:56px;width:290px;max-width:calc(100% - 24px);background:rgba(20,20,20,.92);border:1px solid #444;border-radius:10px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#card img{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:6px;margin-bottom:8px}
+#card b{font-size:16px}#card p{margin:4px 0 8px;color:#c9c9c4}
+#card .pr{font-size:20px;font-weight:700;color:#e2622f}#card .pr span{font-size:12.5px;color:#a3a39e;font-weight:400;margin-left:8px}
+#card a{display:inline-block;margin-top:8px;color:#8fb8f0;text-decoration:none}
+#card .x{position:absolute;right:6px;top:6px;border:0;background:none;font-size:20px;padding:0 6px}
+</style></head><body><canvas id="v"></canvas><div id="card"></div>
 <div class="bar"><span id="title"></span><span id="btns" style="display:contents"></span></div>
 <div id="help"></div><a id="other" href="__OTHER__"></a>
 <script src="../source-files/three.min.js"></script>
@@ -100,7 +214,7 @@ for key, cfg in ROOMS.items():
     for a, b in [('__MIRROR__', 'true' if cfg['mirror'] else 'false'), ('__BOUNDS__', cfg['bounds']), ('__EYE__', str(cfg['eye'])),
                  ('__VIEWS__', json.dumps(cfg['views'], ensure_ascii=False)), ('__ORBIT__', cfg['orbit']), ('__THIRD__', third),
                  ('__BG__', cfg['bg']), ('__TITLE__', json.dumps(cfg['title'], ensure_ascii=False)),
-                 ('__TOG__', json.dumps(cfg['toggles'], ensure_ascii=False))]:
+                 ('__TOG__', json.dumps(cfg['toggles'], ensure_ascii=False)), ('__ITEMS__', json.dumps(click_data(key), ensure_ascii=False))]:
         v = v.replace(a, b)
     if kimg:  # the room's worktop texture: load it, then start
         v = "const kimg=new Image();kimg.onload=()=>{const c=stoneTex.image,g=c.getContext('2d');g.drawImage(kimg,0,0,915,457,0,0,c.width,c.height);stoneTex.needsUpdate=true;scenes={};draw();};kimg.src='" + kimg.group(1) + "';\n" + v
