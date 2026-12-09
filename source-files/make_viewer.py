@@ -318,7 +318,7 @@ function build(withCeiling,cut,o){   // o: 0 inside from above, 1 ground floor o
   wall('x',HL,HL+.12,CW,HW+.12,U,U+2.5,[[3.6,5.6,U+1.0,U+2.1]],ext);
   win('x',HL+.06,3.6,5.6,U+1.0,U+2.1);
   wall('z',HW,HW+.12,4.59,HL+.12,U,U+2.5,[],ext);   // east: no windows
-  wall('z',CW,2.2,5.8,HL+.12,U,U+2.5,[],ext);wall('x',5.8,5.9,-.12,CW,U,U+2.5,[[.6,1.4,U,U+2.05]],ext);P('x',.6,1.4,U,U+2.0,5.925,5.975,brn);   // open roofed terrace at the top of the outside stair; door into the living room
+  wall('z',CW,2.2,5.8,HL+.12,U,U+2.5,[[6.5,7.9,U+.9,U+2.1]],ext);win('z',2.14,6.5,7.9,U+.9,U+2.1);wall('x',5.8,5.9,-.12,CW,U,U+2.5,[[.6,1.4,U,U+2.05]],ext);P('x',.6,1.4,U,U+2.0,5.925,5.975,brn);   // open roofed terrace at the top of the outside stair; door into the living room
   box(0,CW,U,U+.004,2.95,HL,flr,false);box(2.2,HW,U,U+.004,4.59,HL,flr,false);
   if(withCeiling){box(0,2.2,U+2.38,U+2.4,2.95,5.8,part);box(2.2,HW,U+2.38,U+2.4,4.59,HL,part);}
   if(lab)[[T('Main room: kitchen + living','Основно помещение: кухня + хол'),3.6,U+1.6,2.0],[T('Open terrace','Открита тераса'),1.05,U+1.3,7.4],
