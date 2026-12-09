@@ -71,10 +71,10 @@ CLICK = {
   ('b_bath.jpg', 'SuperLux', [[.76,2.47,0,.57,-.01,.71]]),
   ('b_bathmix.jpg', 'Roca L20', [[2.3,2.48,.7,.8,.28,.42],[2.43,2.48,.84,1.06,.49,.54]]),
   ('b_shower.jpg', 'City Black', [[1.66,2.47,0,2.01,1.02,1.84]]),
-  ('b_showersys.jpg', 'Ceratherm', [[2.04,2.48,1.0,2.08,1.18,1.58]]),
+  ('b_showersys.jpg', 'Ceratherm', [[2.04,2.48,.85,2.0,1.18,1.58]]),
   ('b_wc.jpg', 'Tesi', [[.65,1.03,0,.47,1.28,1.79],[.74,.94,.94,1.12,1.77,1.81]]),
   ('i_false', None, [[.2,1.68,0,1.15,1.77,2.02]]),
-  ('b_ceil.png', 'Rettenmeier', [[.2,1.68,1.14,1.2,1.77,2.02],[-.1,2.6,2.48,2.52,-.1,2.1]]),
+  ('b_ceil.png', 'Rettenmeier', [[.2,1.68,1.14,1.2,1.77,2.02],[-.1,2.6,2.14,2.18,-.1,2.1]]),
   ('b_led.jpg', 'ORLO', [[1.77,2.07,1.04,1.38,1.8,1.85],[.2,1.68,1.135,1.15,1.77,1.8]]),
   ('b_black.jpg', 'Neutro', [[-.1,2.6,-.02,.006,-.1,2.1],[1.66,2.48,0,2.5,1.82,2.02],[2.43,2.48,0,2.5,1.02,1.84]]),
   ('b_wood.jpg', 'Willow', [[-.1,2.6,0,2.5,-.1,2.1]]),
@@ -82,8 +82,8 @@ CLICK = {
   ('b_vanity2.jpg', 'Blake', [[0,.47,.43,.87,.94,1.56]]),
   ('b_basinmix.jpg', 'Ceralife', [[.03,.15,.85,1.03,1.21,1.29]]),
   ('b_mirror.jpg', 'Metavak', [[0,.035,1.0,1.82,.96,1.54]]),
-  ('b_spot.jpg', 'RS071B', [[x-.07,x+.07,2.44,2.52,z-.07,z+.07] for x,z in [(.55,1.25),(1.25,1.05),(1.6,.35),(2.07,1.43)]]),
-  ('b_fan.jpg', 'Vents', [[2.0,2.22,2.25,2.47,-.01,.05]]),
+  ('b_spot.jpg', 'RS071B', [[x-.07,x+.07,2.10,2.18,z-.07,z+.07] for x,z in [(.55,1.25),(1.25,1.05),(1.6,.35),(2.07,1.43)]]),
+  ('b_fan.jpg', 'Vents', [[2.0,2.22,1.9,2.12,-.01,.05]]),
   ('i_window', None, [[.64,1.48,1.28,1.91,-.13,.04]]),
   ('i_door', None, [[0,.71,0,2.01,.09,.15]]),
  ], info={
@@ -238,20 +238,20 @@ for key, cfg in ROOMS.items():
 # rooms is a grey placeholder. Floor level upstairs U = 2.70 (2.50 ceiling + slab).
 # Main room: its model is mirrored (see the CSS flip of room.html), so X = 7.19 - its x, Z = its z.
 # Bathroom: X = 2.20 + its x, Z = its z.
-U, RL, HL, BX = 2.70, 7.19, 8.4, 2.20
+U, RL, HL, BX = 2.36, 7.19, 8.4, 2.20
 def room_pt(p): return [round(RL - p[0], 3), round(p[1] + U, 3), round(p[2], 3)]
 def room_box(b): return [round(v, 3) for v in (RL - b[1], RL - b[0], b[2] + U, b[3] + U, b[4], b[5])]
 def bath_box(b): return [round(b[0] + BX, 3), round(b[1] + BX, 3), b[2], b[3], b[4], b[5]]
 
 PLACEHOLDERS = [
  ('Corridor and stair', 'Entrance hall with the spiral stair (Ø1.2 m) in the corner; there is room to walk past it to the bathroom. Placeholder: not designed yet.',
-  'Коридор и стълба', 'Входно антре с витата стълба (Ø1,2 м) в ъгъла; покрай нея се минава към банята. Засега само обем, не е проектирано.', [[0, 2.08, 0, 2.5, 0, HL]]),
+  'Коридор и стълба', 'Входно антре с витата стълба (Ø1,2 м) в ъгъла; покрай нея се минава към банята. Засега само обем, не е проектирано.', [[0, 2.08, 0, 2.16, 0, HL]]),
  ('Storage: boiler, washer, wardrobe', 'Below the bathroom on the plan: the boiler, the washing machine and the wardrobe go here (not in this budget). Placeholder; size approximate.',
-  'Склад: бойлер, пералня, гардероб', 'Под банята на плана: тук отиват бойлерът, пералнята и гардеробът (не са в бюджета). Засега само обем, размерът е приблизителен.', [[2.2, 4.67, 0, 2.5, 2.11, 4.25]]),
+  'Склад: бойлер, пералня, гардероб', 'Под банята на плана: тук отиват бойлерът, пералнята и гардеробът (не са в бюджета). Засега само обем, размерът е приблизителен.', [[2.2, 4.67, 0, 2.16, 2.11, 4.25]]),
  ('Storage', 'Placeholder, door from outside. The house plan is not to scale, so its size is approximate.',
-  'Склад', 'Засега само обем, вход отвън. Планът на къщата не е в мащаб, затова размерът е приблизителен.', [[4.77, 7.19, 0, 2.5, 0, 4.25]]),
+  'Склад', 'Засега само обем, вход отвън. Планът на къщата не е в мащаб, затова размерът е приблизителен.', [[4.77, 7.19, 0, 2.16, 0, 4.25]]),
  ('Bedroom', 'Placeholder: not designed yet. Size approximate (about 5.0 × 4.0 m).',
-  'Спалня', 'Засега само обем, не е проектирана. Размерът е приблизителен (ок. 5,0 × 4,0 м).', [[2.2, 7.19, 0, 2.5, 4.35, HL]]),
+  'Спалня', 'Засега само обем, не е проектирана. Размерът е приблизителен (ок. 5,0 × 4,0 м).', [[2.2, 7.19, 0, 2.16, 4.35, HL]]),
  ('Open terrace', 'Open, roofed space at the top of the outside stair, with a railing and no outer walls; door into the second living room. Size approximate.',
   'Открита тераса', 'Открито пространство под покрива на върха на външната стълба, с парапет и без външни стени; врата към втората всекидневна. Размерът е приблизителен.', [[-.12, 2.08, U, U + 2.5, 5.9, HL + 1.1]]),
  ('Second living room', 'Behind the main room’s door, next to the kitchen. L-shaped, reaching back to the west wall, where it has a window. About 25 m² as drawn (you estimated 20–25). Placeholder.',
@@ -278,7 +278,7 @@ const ROOMX=(function(){__RCODE__
 return {build,stoneTex:typeof stoneTex!=='undefined'?stoneTex:null};})();
 const BATHX=(function(){__BCODE__
 return {build};})();
-const U=2.70,HW=7.19,HL=8.4,HG=2.50,CW=2.08;   // house 7.19 x 8.4 (length a guess), corridor 2.08 wide on both floors
+const U=2.36,HW=7.19,HL=8.4,HG=2.16,CW=2.08;   // house 7.19 x 8.4 (length a guess), corridor 2.08 wide on both floors
 function lbl(t,x,y,z){const c=document.createElement('canvas'),g=c.getContext('2d'),f='600 40px "Segoe UI",system-ui,sans-serif';g.font=f;const w=Math.ceil(g.measureText(t).width)+48;c.width=w;c.height=72;
  if(MIRROR){g.translate(w,0);g.scale(-1,1);}g.fillStyle='rgba(20,20,20,.8)';g.beginPath();if(g.roundRect)g.roundRect(0,0,w,72,18);else g.rect(0,0,w,72);g.fill();
  g.font=f;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,38);
@@ -311,8 +311,8 @@ function build(withCeiling,cut,o){   // o: 0 inside from above, 1 ground floor o
   [T('Storage: boiler, washer, wardrobe','Склад: бойлер, пералня, гардероб'),3.45,1.5,3.2],[T('Bedroom','Спалня'),4.7,1.5,6.6]].forEach(a=>S.add(lbl(...a)));}
  // ---- slab with the stair opening, the main room (mirrored model), the upstairs corridor and the second living room
  if(upper){const sh=new THREE.Shape();sh.moveTo(-.12,-.12);sh.lineTo(HW+.12,-.12);sh.lineTo(HW+.12,HL+.12);sh.lineTo(-.12,HL+.12);sh.lineTo(-.12,-.12);
-  const h=new THREE.Path();h.absarc(.645,.65,.62,0,Math.PI*2,true);sh.holes.push(h);const sg=new THREE.ExtrudeGeometry(sh,{depth:.185,bevelEnabled:false,curveSegments:40});sg.rotateX(Math.PI/2);
-  const sl=new THREE.Mesh(sg,M(0xf2f1ee));sl.position.y=2.69;sl.receiveShadow=true;S.add(sl);
+  const h=new THREE.Path();h.absarc(.645,.65,.62,0,Math.PI*2,true);sh.holes.push(h);const sg=new THREE.ExtrudeGeometry(sh,{depth:U-.015-HG,bevelEnabled:false,curveSegments:40});sg.rotateX(Math.PI/2);
+  const sl=new THREE.Mesh(sg,M(0xf2f1ee));sl.position.y=U-.01;sl.receiveShadow=true;S.add(sl);
   const r=ROOMX.build(withCeiling,false,false),g=new THREE.Group();take(r,g);g.scale.x=-1;g.position.set(7.19,U,0);S.add(g);
   wall('z',-.12,0,2.95,5.9,U,U+2.5,[[4.2,5.4,U+.9,U+2.1]],ext);win('z',-.06,4.2,5.4,U+.9,U+2.1);   // west window of the second living room (photo), corridor window
   wall('x',HL,HL+.12,CW,HW+.12,U,U+2.5,[[3.6,5.6,U+1.0,U+2.1]],ext);

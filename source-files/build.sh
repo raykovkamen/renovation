@@ -20,9 +20,9 @@ bath-board 2100
 bath-board-bg 2100
 bath3d 4640
 bath3d-bg 4640
-bath-plan 2910
-bath-plan-bg 2860
-bath-shopping 3600
+bath-plan 2970
+bath-plan-bg 3060
+bath-shopping 3660
 bath-shopping-bg 3720
 options 1450
 options-bg 1530

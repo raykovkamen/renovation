@@ -8,7 +8,7 @@ canvas{display:block;width:1488px;height:820px;border-radius:6px}
 .opt{color:#a3a39e;font-size:17px;max-width:1300px;margin:0 0 6px}
 </style></head><body><div class="page">
 <h1>Bathroom in 3D</h1>
-<p id="lede">Your layout with a sauna feel, in dark wood and black: KAI Willow dark brown 20×120 wood-look porcelain on the walls (close to the main room's Midnight Oak, planks laid vertically), matt black Nowa Gala Neutro 60×60 on the floor and inside the shower up to the ceiling, a thermowood slat ceiling, an 18 cm false wall along the whole bottom wall that closes the slot behind the shower: 115 cm high with one long wood shelf from the toilet to the shower, full height in black tile inside the shower with a lit niche, and a warm 2700 K LED glow under the shelf and the vanity. White SuperLux 170×70 bath, Rea City Black 80×80 shower with Ideal Standard Ceratherm black rain shower, Grohe/Tesi wall-hung toilet with a matt black plate, Inter Ceramic Blake 60 matt black vanity, Metavak LED mirror, Nero 50×80 black towel rail, Roca L20 black bath mixer. Ceiling assumed flat at 2.50 m.</p>
+<p id="lede">Your layout with a sauna feel, in dark wood and black: KAI Willow dark brown 20×120 wood-look porcelain on the walls (close to the main room's Midnight Oak, planks laid vertically), matt black Nowa Gala Neutro 60×60 on the floor and inside the shower up to the ceiling, a thermowood slat ceiling, an 18 cm false wall along the whole bottom wall that closes the slot behind the shower: 115 cm high with one long wood shelf from the toilet to the shower, full height in black tile inside the shower with a lit niche, and a warm 2700 K LED glow under the shelf and the vanity. White SuperLux 170×70 bath, Rea City Black 80×80 shower with Ideal Standard Ceratherm black rain shower, Grohe/Tesi wall-hung toilet with a matt black plate, Inter Ceramic Blake 60 matt black vanity, Metavak LED mirror, Nero 50×80 black towel rail, Roca L20 black bath mixer. Low ceiling: about 2.12–2.20 m (drawn at 2.16 m; to be measured).</p>
 <h2>1 · Overview from above (walls cut at 1 m; window wall at the top, as on your plan)</h2>
 <canvas id="a" width="1488" height="820"></canvas>
 <h2>2 · From the door: bath under the window, shower in the far corner</h2>
@@ -23,7 +23,7 @@ canvas{display:block;width:1488px;height:820px;border-radius:6px}
 <script src="three.min.js"></script>
 <script>{
 // metres: x = distance from the door wall (left on your plan), z = distance from the window wall (top on your plan), y = up
-const H=2.50;
+const H=2.16;   // low ceiling: about 2.12-2.20 m (owner), to be measured
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
 // light wall tile: 60x120 portrait; texture = 1.2 m x 2.4 m (2 x 2 tiles)
@@ -99,9 +99,9 @@ function build(withCeiling,cut,fillWall){
  box(1.67,2.47,0,.04,1.03,1.83,white);box(2.06,2.10,.04,.045,1.41,1.45,blk);
  box(1.67,1.68,.04,2.0,1.03,1.83,glass,false);box(1.67,2.47,.04,2.0,1.03,1.04,glass,false);
  box(1.665,1.685,1.98,2.0,1.03,1.83,blk);box(1.67,2.47,1.98,2.0,1.025,1.045,blk);box(1.665,1.685,.04,2.0,1.025,1.045,blk);box(1.665,1.685,.04,2.0,1.81,1.83,blk);
- box(2.45,2.47,1.0,2.05,1.42,1.44,blk);box(2.18,2.47,2.05,2.07,1.42,1.44,blk);
- const rain=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.015,32),blk);rain.position.set(2.18,2.04,1.43);S.add(rain);
- box(2.43,2.47,1.03,1.09,1.30,1.56,blk);box(2.44,2.47,1.30,1.50,1.20,1.23,blk);
+ box(2.45,2.47,.9,1.97,1.42,1.44,blk);box(2.18,2.47,1.97,1.99,1.42,1.44,blk);
+ const rain=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.015,32),blk);rain.position.set(2.18,1.96,1.43);S.add(rain);
+ box(2.43,2.47,.88,.94,1.30,1.56,blk);box(2.44,2.47,1.30,1.50,1.20,1.23,blk);
  // wall-hung toilet in front of a half-height boxing (concealed cistern), black flush plate
  box(.52,1.16,0,1.15,1.81,2.01,tiled(woodV,.64,1.15,{roughness:.5}));box(.52,1.16,1.15,1.19,1.79,2.01,M(0x96683f,{roughness:.6}));
  // sauna glow: warm 2700 K LED strips under the boxing shelf, under the vanity and behind the mirror
@@ -131,7 +131,7 @@ function build(withCeiling,cut,fillWall){
  // ceiling: 4 IP65 spots; extractor fan high on the window (outside) wall
  if(withCeiling){[[.55,1.25],[1.25,1.05],[1.6,.35],[2.07,1.43]].forEach(([x,z])=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.01,24),new THREE.MeshBasicMaterial({color:0xffe0b0}));r.position.set(x,H-.005,z);S.add(r);const p=new THREE.PointLight(0xffd9a8,.22,3.2);p.position.set(x,H-.2,z);S.add(p)});
   }
- if(!cut){box(2.02,2.20,2.27,2.45,0,.025,M(0x2a1d14));box(2.05,2.17,2.30,2.42,.025,.03,M(0x3a2a1e));}
+ if(!cut){box(2.02,2.20,1.92,2.10,0,.025,M(0x2a1d14));box(2.05,2.17,1.95,2.07,.025,.03,M(0x3a2a1e));}
  // light
  S.add(new THREE.HemisphereLight(0xfbe9d6,0xb89c80,withCeiling?.55:.75));
  const sun=new THREE.DirectionalLight(0xfff6ea,.32);sun.position.set(1.2,4.5,-5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});sun.target.position.set(1.2,0,1);S.add(sun,sun.target);
