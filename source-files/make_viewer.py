@@ -252,8 +252,8 @@ PLACEHOLDERS = [
   'Склад', 'Засега само обем, вход отвън. Планът на къщата не е в мащаб, затова размерът е приблизителен.', [[4.77, 7.19, 0, 2.5, 0, 4.25]]),
  ('Bedroom', 'Placeholder: not designed yet. Size approximate (about 5.0 × 4.0 m).',
   'Спалня', 'Засега само обем, не е проектирана. Размерът е приблизителен (ок. 5,0 × 4,0 м).', [[2.2, 7.19, 0, 2.5, 4.35, HL]]),
- ('Upstairs corridor', 'Short corridor from the exit (porch) with a door into the second living room. Placeholder; length approximate.',
-  'Коридор горе', 'Къс коридор от изхода (терасата) с врата към втората всекидневна. Засега само обем; дължината е приблизителна.', [[0, 2.08, U, U + 2.4, 5.9, HL]]),
+ ('Open terrace', 'Open, roofed space at the top of the outside stair, with a railing and no outer walls; door into the second living room. Size approximate.',
+  'Открита тераса', 'Открито пространство под покрива на върха на външната стълба, с парапет и без външни стени; врата към втората всекидневна. Размерът е приблизителен.', [[-.12, 2.08, U, U + 2.5, 5.9, HL + 1.1]]),
  ('Second living room', 'Behind the main room’s door, next to the kitchen. L-shaped, reaching back to the west wall, where it has a window. About 25 m² as drawn (you estimated 20–25). Placeholder.',
   'Втора всекидневна', 'Зад вратата на основното помещение, до кухнята. Г-образна, стига до западната стена, където има прозорец. Ок. 25 м² както е начертана (по ваша преценка 20–25). Засега само обем.', [[2.2, 7.19, U, U + 2.4, 4.59, HL], [0, 2.08, U, U + 2.4, 2.95, 5.8]]),
 ]
@@ -314,19 +314,19 @@ function build(withCeiling,cut,o){   // o: 0 inside from above, 1 ground floor o
   const h=new THREE.Path();h.absarc(.645,.65,.62,0,Math.PI*2,true);sh.holes.push(h);const sg=new THREE.ExtrudeGeometry(sh,{depth:.185,bevelEnabled:false,curveSegments:40});sg.rotateX(Math.PI/2);
   const sl=new THREE.Mesh(sg,M(0xf2f1ee));sl.position.y=2.69;sl.receiveShadow=true;S.add(sl);
   const r=ROOMX.build(withCeiling,false,false),g=new THREE.Group();take(r,g);g.scale.x=-1;g.position.set(7.19,U,0);S.add(g);
-  wall('z',-.12,0,2.95,HL+.12,U,U+2.5,[[4.2,5.4,U+.9,U+2.1],[7.0,7.9,U+.9,U+2.1]],ext);win('z',-.06,4.2,5.4,U+.9,U+2.1);win('z',-.06,7.0,7.9,U+.9,U+2.1);   // west window of the second living room (photo), corridor window
-  wall('x',HL,HL+.12,-.12,HW+.12,U,U+2.5,[[.6,1.5,U,U+2.05],[3.6,5.6,U+1.0,U+2.1]],ext);P('x',.6,1.5,U,U+2.0,HL+.035,HL+.085,brn);
+  wall('z',-.12,0,2.95,5.9,U,U+2.5,[[4.2,5.4,U+.9,U+2.1]],ext);win('z',-.06,4.2,5.4,U+.9,U+2.1);   // west window of the second living room (photo), corridor window
+  wall('x',HL,HL+.12,CW,HW+.12,U,U+2.5,[[3.6,5.6,U+1.0,U+2.1]],ext);
   win('x',HL+.06,3.6,5.6,U+1.0,U+2.1);
   wall('z',HW,HW+.12,4.59,HL+.12,U,U+2.5,[],ext);   // east: no windows
-  wall('z',CW,2.2,5.9,HL,U,U+2.4,[[6.4,7.2,U,U+2.02]],part);box(0,2.2,U,U+2.4,5.8,5.9,part);   // the living room wraps behind the short corridor
+  wall('z',CW,2.2,5.8,HL+.12,U,U+2.5,[],ext);wall('x',5.8,5.9,-.12,CW,U,U+2.5,[[.6,1.4,U,U+2.05]],ext);P('x',.6,1.4,U,U+2.0,5.925,5.975,brn);   // open roofed terrace at the top of the outside stair; door into the living room
   box(0,CW,U,U+.004,2.95,HL,flr,false);box(2.2,HW,U,U+.004,4.59,HL,flr,false);
-  if(withCeiling){box(0,2.2,U+2.38,U+2.4,2.95,HL,part);box(2.2,HW,U+2.38,U+2.4,4.59,HL,part);}
-  if(lab)[[T('Main room: kitchen + living','Основно помещение: кухня + хол'),3.6,U+1.6,2.0],[T('Corridor','Коридор'),1.05,U+1.4,6.9],[T('Exit','Изход'),1.05,U+1.0,8.0],
+  if(withCeiling){box(0,2.2,U+2.38,U+2.4,2.95,5.8,part);box(2.2,HW,U+2.38,U+2.4,4.59,HL,part);}
+  if(lab)[[T('Main room: kitchen + living','Основно помещение: кухня + хол'),3.6,U+1.6,2.0],[T('Open terrace','Открита тераса'),1.05,U+1.3,7.4],
    [T('Second living room (~25 m²)','Втора всекидневна (~25 м²)'),4.7,U+1.4,6.4]].forEach(a=>S.add(lbl(...a)));}
  // ---- outside (photos): cream render with an ochre band upstairs, covered porch at the upstairs exit, outside stair along the front, roofs
  const con=M(0xc9c4bb),rl=M(0x6a5a3c,{roughness:.6,metalness:.3});
- if(upper){const och=M(0xd9a74a,{roughness:.9});box(-.13,HW+.13,U+.5,U+.85,HL+.12,HL+.13,och,false);box(HW+.12,HW+.13,U+.5,U+.85,4.59,HL+.13,och,false);box(-.13,-.12,U+.5,U+.85,4.47,HL+.13,och,false);
-  box(-.12,2.75,U-.15,U,HL+.12,HL+1.1,con);box(-.12,2.75,U+.9,U+.94,HL+1.06,HL+1.1,rl);box(-.12,-.08,U+.9,U+.94,HL+.12,HL+1.1,rl);
+ if(upper){const och=M(0xd9a74a,{roughness:.9});box(CW,HW+.13,U+.5,U+.85,HL+.12,HL+.13,och,false);box(HW+.12,HW+.13,U+.5,U+.85,4.59,HL+.13,och,false);box(-.13,-.12,U+.5,U+.85,4.47,5.8,och,false);
+  box(-.12,2.75,U-.15,U,HL+.12,HL+1.1,con);box(-.12,2.75,U+.9,U+.94,HL+1.06,HL+1.1,rl);box(-.12,-.08,U+.9,U+.94,5.9,HL+1.1,rl);for(let z=6.1;z<HL+1.05;z+=.3)box(-.11,-.09,U,U+.9,z,z+.02,rl);
   for(let x=0;x<2.7;x+=.3)box(x,x+.02,U,U+.9,HL+1.07,HL+1.09,rl);
   box(-.12,-.02,U,U+2.58,HL+1.0,HL+1.1,brn);box(2.65,2.75,U,U+2.58,HL+1.0,HL+1.1,brn);
 }
@@ -354,7 +354,7 @@ hv = [('entry', 'Entrance', 'Входът', [1.0, 1.6, 8.1], [.9, 1.3, 1.0], 64)
 for k, en, bg, p, t, f in ROOMS['room']['views']:
     if k in ('door', 'kitchen'):
         hv.append(('m' + k, 'Main room' if k == 'door' else en, 'Основно помещение' if k == 'door' else bg, room_pt(p), room_pt(t), f))
-hv.append(('ucorr', 'Upstairs corridor', 'Горният коридор', [1.0, U + 1.6, 8.1], [1.0, U + 1.3, 6.0], 64))
+hv.append(('terrace', 'Open terrace', 'Терасата', [1.6, U + 1.6, HL + .8], [.6, U + 1.1, 5.9], 70))
 hv.append(('uliving', 'Second living room', 'Втората всекидневна', [6.6, U + 1.6, 8.0], [.5, U + 1.2, 4.0], 70))
 hv.append(('street', 'From the street', 'От улицата', [10.5, 1.65, 17.0], [3.4, 2.6, 6.5], 58))
 _, rcode = scene_code('room3d.html'); _, bcode = scene_code('bath3d.html')
