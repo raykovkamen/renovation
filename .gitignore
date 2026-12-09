@@ -2,3 +2,4 @@ source-files/pdf/
 source-files/p_*.html
 Thumbs.db
 desktop.ini
+__pycache__/
