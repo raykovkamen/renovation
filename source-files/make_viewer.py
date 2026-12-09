@@ -284,8 +284,9 @@ function lbl(t,x,y,z){const c=document.createElement('canvas'),g=c.getContext('2
  g.font=f;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,38);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));sp.scale.set(.42*w/72,.42,1);sp.position.set(x,y,z);sp.renderOrder=9;sp.raycast=()=>{};return sp;}
 function take(src,g){[...src.children].forEach(c=>{if(c.isHemisphereLight||c.isDirectionalLight)return;if(c.isLight)c.castShadow=false;g.add(c);});}
-function build(withCeiling,cut,groundOnly){
- const S=new THREE.Scene(),upper=withCeiling||!groundOnly,lab=!withCeiling,T=(en,bg)=>L==='bg'?bg:en;
+function build(withCeiling,cut,o){   // o: 0 inside from above, 1 ground floor only, 2 outside with the roofs
+ const groundOnly=o===1,outside=withCeiling||o===2;
+ const S=new THREE.Scene(),upper=withCeiling||!groundOnly,lab=!withCeiling&&o!==2,T=(en,bg)=>L==='bg'?bg:en;
  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o));
  const box=(x0,x1,y0,y1,z0,z1,mat,cast=true)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.castShadow=cast;m.receiveShadow=true;S.add(m);return m;};
  const ext=M(0xebe7e0),part=M(0xd6d2cb),flr=M(0xb3ada4),brn=M(0x5a3a26,{roughness:.55}),gl=new THREE.MeshStandardMaterial({color:0xcfe0e8,transparent:true,opacity:.18,roughness:.05});
@@ -299,9 +300,9 @@ function build(withCeiling,cut,groundOnly){
  box(-.12,HW+.12,-.25,0,-.12,HL+.12,M(0x7d776f),false);
  box(0,CW,0,.004,0,HL,flr,false);box(2.2,HW,0,.004,2.11,HL,flr,false);box(4.77,HW,0,.004,0,2.11,flr,false);
  wall('x',-.12,-.005,-.12,HW+.12,0,U,[[2.85,3.67,1.30,1.90],[5.6,6.4,0,2.0]],ext);door('x',-.065,5.6,6.4);         // top: bathroom window, storage door
- wall('x',HL,HL+.12,-.12,HW+.12,0,U,[[.6,1.5,0,2.05],[3.6,5.4,.9,2.1]],ext);door('x',HL+.06,.6,1.5);win('x',HL+.06,3.6,5.4,.9,2.1);   // bottom: entrance, bedroom window
- wall('z',-.12,0,0,HL,0,U,[[4.6,5.4,1.0,1.8]],ext);win('z',-.06,4.6,5.4,1.0,1.8);
- wall('z',HW,HW+.12,0,HL,0,U,[[1.4,2.6,1.0,1.8],[5.6,7.6,.9,2.1]],ext);win('z',HW+.06,1.4,2.6,1.0,1.8);win('z',HW+.06,5.6,7.6,.9,2.1);
+ wall('x',HL,HL+.12,-.12,HW+.12,0,U,[[.6,1.5,0,2.05],[5.9,7.0,.9,2.1]],ext);door('x',HL+.06,.6,1.5);win('x',HL+.06,5.9,7.0,.9,2.1);   // bottom: entrance, bedroom window
+ {const ws=[[4.9,5.9],[6.2,7.2],[7.5,8.5]];wall('z',-.12,0,0,HL,0,U,ws.map(([a,b])=>[a,b,.9,2.0]),ext);ws.forEach(([a,b])=>win('z',-.06,a,b,.9,2.0));}
+ wall('z',HW,HW+.12,0,HL,0,U,[],ext);   // east: no windows
  wall('z',CW,2.195,0,HL,0,HG,[[.10,.80,0,2.02],[2.9,3.7,0,2.02],[5.6,6.4,0,2.02]],part);       // corridor wall: bathroom, storage, bedroom doors
  box(4.675,4.77,0,HG,-.005,4.25,part);box(2.2,4.675,0,HG,2.015,2.11,part);box(2.2,2.405,0,HG,1.685,2.015,part);box(4.375,4.675,0,HG,1.835,2.015,part);
  box(2.2,HW,0,HG,4.25,4.35,part);
@@ -313,15 +314,33 @@ function build(withCeiling,cut,groundOnly){
   const h=new THREE.Path();h.absarc(.645,.65,.62,0,Math.PI*2,true);sh.holes.push(h);const sg=new THREE.ExtrudeGeometry(sh,{depth:.185,bevelEnabled:false,curveSegments:40});sg.rotateX(Math.PI/2);
   const sl=new THREE.Mesh(sg,M(0xf2f1ee));sl.position.y=2.69;sl.receiveShadow=true;S.add(sl);
   const r=ROOMX.build(withCeiling,false,false),g=new THREE.Group();take(r,g);g.scale.x=-1;g.position.set(7.19,U,0);S.add(g);
-  wall('z',-.12,0,2.95,HL+.12,U,U+2.4,[[5.2,6.2,U+1.0,U+2.0]],ext);win('z',-.06,5.2,6.2,U+1.0,U+2.0);
-  wall('x',HL,HL+.12,-.12,HW+.12,U,U+2.4,[[.6,1.5,U,U+2.05],[3.6,5.6,U+1.0,U+2.1]],ext);P('x',.6,1.5,U,U+2.0,HL+.035,HL+.085,brn);
+  wall('z',-.12,0,2.95,HL+.12,U,U+2.5,[[6.6,8.0,U+.9,U+2.1]],ext);win('z',-.06,6.6,8.0,U+.9,U+2.1);
+  wall('x',HL,HL+.12,-.12,HW+.12,U,U+2.5,[[.6,1.5,U,U+2.05],[3.6,5.6,U+1.0,U+2.1]],ext);P('x',.6,1.5,U,U+2.0,HL+.035,HL+.085,brn);
   win('x',HL+.06,3.6,5.6,U+1.0,U+2.1);
-  wall('z',HW,HW+.12,4.59,HL+.12,U,U+2.4,[[6.0,7.6,U+1.0,U+2.1]],ext);win('z',HW+.06,6.0,7.6,U+1.0,U+2.1);
+  wall('z',HW,HW+.12,4.59,HL+.12,U,U+2.5,[],ext);   // east: no windows
   wall('z',CW,2.2,4.59,HL,U,U+2.4,[[5.0,5.8,U,U+2.02]],part);
   box(0,CW,U,U+.004,2.95,HL,flr,false);box(2.2,HW,U,U+.004,4.59,HL,flr,false);
   if(withCeiling){box(0,CW,U+2.28,U+2.3,2.95,HL,part);box(2.2,HW,U+2.38,U+2.4,4.59,HL,part);}
   if(lab)[[T('Main room: kitchen + living','Основно помещение: кухня + хол'),3.6,U+1.6,2.0],[T('Corridor','Коридор'),1.05,U+1.4,6.0],[T('Exit','Изход'),1.05,U+1.0,8.6],
    [T('Second living room (~20–25 m²)','Втора всекидневна (~20–25 м²)'),4.7,U+1.4,6.8]].forEach(a=>S.add(lbl(...a)));}
+ // ---- outside (photos): cream render with an ochre band upstairs, covered porch at the upstairs exit, outside stair along the front, roofs
+ const con=M(0xc9c4bb),rl=M(0x6a5a3c,{roughness:.6,metalness:.3});
+ if(upper){const och=M(0xd9a74a,{roughness:.9});box(-.13,HW+.13,U+.5,U+.85,HL+.12,HL+.13,och,false);box(HW+.12,HW+.13,U+.5,U+.85,4.59,HL+.13,och,false);box(-.13,-.12,U+.5,U+.85,4.47,HL+.13,och,false);
+  box(-.12,2.75,U-.15,U,HL+.12,HL+1.1,con);box(-.12,2.75,U+.9,U+.94,HL+1.06,HL+1.1,rl);box(-.12,-.08,U+.9,U+.94,HL+.12,HL+1.1,rl);
+  for(let x=0;x<2.7;x+=.3)box(x,x+.02,U,U+.9,HL+1.07,HL+1.09,rl);
+  box(-.12,-.02,U,U+2.58,HL+1.0,HL+1.1,brn);box(2.65,2.75,U,U+2.58,HL+1.0,HL+1.1,brn);
+}
+ {const n=15,x0=5.7,run=(x0-2.75)/n,rise=U/n;for(let i=1;i<=n;i++)box(x0-i*run,x0-(i-1)*run,0,i*rise,HL+.12,HL+1.0,con);
+  const r=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(x0-2.75,U),.04,.04),rl);r.position.set((x0+2.75)/2,U/2+.95,HL+.98);r.rotation.z=Math.atan2(U,-(x0-2.75));S.add(r);}
+ if(outside){const rf=new THREE.MeshStandardMaterial({color:0x6b3a2c,roughness:.8,side:THREE.DoubleSide});
+  const tri=(pts)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts.flat(),3));g.computeVertexNormals();const m=new THREE.Mesh(g,rf);m.castShadow=true;m.receiveShadow=true;S.add(m);};
+  // hipped roof over the old house (front part, porch included); ridge along the front
+  const x0=-.6,x1=HW+.6,z0=4.45,z1=HL+1.35,y=U+2.58,d=(z1-z0)/2,zc=(z0+z1)/2,yr=y+d*.47;
+  const A=[x0,y,z0],B=[x1,y,z0],C=[x1,y,z1],D=[x0,y,z1],E=[x0+d,yr,zc],F=[x1-d,yr,zc];
+  tri([A,B,F,A,F,E,D,E,F,D,F,C,A,E,D,B,C,F]);
+  // low mono-pitch roof over the main room, falling to the north (2.40 -> 2.12 m inside)
+  const yz=z=>U+2.27+.0626*z;tri([[-.5,yz(-.5),-.5],[HW+.5,yz(-.5),-.5],[HW+.5,yz(4.6),4.6],[-.5,yz(-.5),-.5],[HW+.5,yz(4.6),4.6],[-.5,yz(4.6),4.6]]);
+  box(-12,20,-.32,-.27,-10,22,M(0x7f9a5a,{roughness:1}),false);}
  S.add(new THREE.HemisphereLight(0xf3f1ec,0xd8cfc4,.72));
  const sun=new THREE.DirectionalLight(0xfff1dc,.55);sun.position.set(12,14,-4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;
  Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:45});sun.target.position.set(3.6,0,4.5);S.add(sun,sun.target);
@@ -336,19 +355,20 @@ for k, en, bg, p, t, f in ROOMS['room']['views']:
     if k in ('door', 'kitchen'):
         hv.append(('m' + k, 'Main room' if k == 'door' else en, 'Основно помещение' if k == 'door' else bg, room_pt(p), room_pt(t), f))
 hv.append(('ucorr', 'Upstairs corridor', 'Горният коридор', [1.0, U + 1.6, 8.7], [1.0, U + 1.3, 3.0], 64))
+hv.append(('street', 'From the street', 'От улицата', [10.5, 1.65, 17.0], [3.4, 2.6, 6.5], 58))
 _, rcode = scene_code('room3d.html'); _, bcode = scene_code('bath3d.html')
 rtail = open('room3d.html', encoding='utf-8').read()
 kimg = re.search(r"const kimg=new Image\(\);.*?kimg\.src='(data:[^']*)';", rtail[rtail.index('function render('):], re.S)
 v = VIEWER
 for a, b in [('__MIRROR__', 'false'), ('__EYE__', '1.6'), ('__VIEWS__', json.dumps(hv, ensure_ascii=False)),
-             ('__BOUNDS__', 'p=>{p.x=Math.min(Math.max(p.x,.2),6.99);p.z=Math.min(Math.max(p.z,.2),8.8);}'),
+             ('__BOUNDS__', 'p=>{p.x=Math.min(Math.max(p.x,-8),15);p.z=Math.min(Math.max(p.z,-6),20);}'),
+             ('const k=mode+(opt?1:0);', 'const k=mode+(+opt);'),
+             ("if(__TOG__)add(__TOG__[L],opt,()=>{opt=!opt;ui();draw();});", "add(L==='bg'?'Само долният етаж':'Ground floor only',opt===1,()=>{opt=opt===1?0:1;mode='orbit';st.o=Object.assign({},ORBIT);ui();draw();});add(L==='bg'?'Отвън':'Outside',opt===2,()=>{opt=opt===2?0:2;mode='orbit';st.o=Object.assign({},opt===2?{t:[3.6,2.4,5.5],r:21,az:.45,el:.35}:ORBIT);ui();draw();});"),
              ('__ORBIT__', '{t:[3.6,1.3,4.5],r:17,az:.55,el:.9}'), ('__THIRD__', 'opt'), ('__BG__', '0xdde5ea'),
              ('__TITLE__', json.dumps({'en': 'Whole house in 3D (other rooms are placeholders)', 'bg': 'Цялата къща в 3D (другите стаи са условни)'}, ensure_ascii=False)),
-             ('__TOG__', json.dumps({'en': 'Ground floor only', 'bg': 'Само долният етаж'}, ensure_ascii=False)),
              ('__ITEMS__', json.dumps(house_items(), ensure_ascii=False)),
              ('st.pos.y=EYE;', 'st.pos.y=st.pos.y>2.2?U+1.6:1.6;'),
-             ('intersectObjects(scene().children,false)', 'intersectObjects(scene().children,true)'),
-             ('()=>{opt=!opt;ui();draw();}', "()=>{opt=!opt;mode='orbit';ui();draw();}")]:
+             ('intersectObjects(scene().children,false)', 'intersectObjects(scene().children,true)')]:
     assert a in v, a
     v = v.replace(a, b)
 if kimg:
