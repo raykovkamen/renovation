@@ -161,7 +161,7 @@ function ui(){const t=T[L];document.getElementById('title').textContent=__TITLE_
  add(t.top,mode==='orbit',()=>{mode='orbit';ui();draw();});
  if(__TOG__)add(__TOG__[L],opt,()=>{opt=!opt;ui();draw();});
  add(L==='bg'?'EN':'BG',false,()=>{localStorage.setItem('lang3d',L==='bg'?'en':'bg');location.reload();});
- const o=document.getElementById('other');o.textContent=t.other+' →';}
+ document.querySelectorAll('#links a').forEach(a=>a.textContent=a.dataset[L]+' →');}
 
 const ITEMS=__ITEMS__, rc=new THREE.Raycaster();
 function pick(e){const r=cv.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*2-1;if(MIRROR)x=-x;const y=-((e.clientY-r.top)/r.height*2-1);
@@ -187,7 +187,7 @@ html,body{margin:0;height:100%;background:#141414;color:#f2f2ef;font:14px/1.4 "S
 button{background:rgba(20,20,20,.78);color:#f2f2ef;border:1px solid #555;border-radius:16px;padding:6px 12px;font:inherit;cursor:pointer}
 button.on{background:#e2622f;border-color:#e2622f}
 #help{position:fixed;left:12px;bottom:10px;background:rgba(20,20,20,.7);padding:5px 10px;border-radius:8px;color:#ccc;font-size:12.5px}
-#other{position:fixed;right:12px;bottom:10px;color:#8fb8f0;text-decoration:none;background:rgba(20,20,20,.7);padding:5px 10px;border-radius:8px}
+#links{position:fixed;right:12px;bottom:10px;display:flex;gap:6px}#links a{color:#8fb8f0;text-decoration:none;background:rgba(20,20,20,.7);padding:5px 10px;border-radius:8px}
 #card{display:none;position:fixed;right:12px;top:56px;width:290px;max-width:calc(100% - 24px);background:rgba(20,20,20,.92);border:1px solid #444;border-radius:10px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 #card img{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:6px;margin-bottom:8px}
 #card b{font-size:16px}#card p{margin:4px 0 8px;color:#c9c9c4}
@@ -196,13 +196,17 @@ button.on{background:#e2622f;border-color:#e2622f}
 #card .x{position:absolute;right:6px;top:6px;border:0;background:none;font-size:20px;padding:0 6px}
 </style></head><body><canvas id="v"></canvas><div id="card"></div>
 <div class="bar"><span id="title"></span><span id="btns" style="display:contents"></span></div>
-<div id="help"></div><a id="other" href="__OTHER__"></a>
+<div id="help"></div><div id="links">__LINKS__</div>
 <script src="../source-files/three.min.js"></script>
 <script>{
 __CODE__
 }</script></body></html>'''
 
 import json
+NAMES = {'room': ('Main room', 'Основно помещение'), 'bath': ('Bathroom', 'Баня'), 'house': ('Whole house', 'Цялата къща')}
+def links(key):
+    return ''.join(f'<a href="{k}.html" data-en="{NAMES[k][0]}" data-bg="{NAMES[k][1]}"></a>' for k in NAMES if k != key)
+
 for key, cfg in ROOMS.items():
     s = open(cfg['src'], encoding='utf-8').read()
     code = s[s.index('<script>{') + len('<script>{'):]
@@ -218,7 +222,130 @@ for key, cfg in ROOMS.items():
         v = v.replace(a, b)
     if kimg:  # the room's worktop texture: load it, then start
         v = "const kimg=new Image();kimg.onload=()=>{const c=stoneTex.image,g=c.getContext('2d');g.drawImage(kimg,0,0,915,457,0,0,c.width,c.height);stoneTex.needsUpdate=true;scenes={};draw();};kimg.src='" + kimg.group(1) + "';\n" + v
-    page = PAGE.replace('__FLIP__', 'transform:scaleX(-1)' if cfg['mirror'] else '').replace('__OTHER__', 'bath.html' if key == 'room' else 'room.html')
+    page = PAGE.replace('__FLIP__', 'transform:scaleX(-1)' if cfg['mirror'] else '').replace('__LINKS__', links(key))
     page = page.replace('__CODE__', code + v)
     open(os.path.join(out_dir, key + '.html'), 'w', encoding='utf-8').write(page)
     print('wrote', key)
+
+
+# ---------------------------------------------------------------------------
+# Whole house (../3d-view/house.html): the measured main room upstairs and the measured bathroom
+# downstairs, placed on the owner's Floor I / Floor II plans (not to scale); every other room is a
+# grey placeholder. House coordinates: X across the house (0..4.47, corridor side = 0),
+# Z along it (0..7.19, stair end = 0), y up. Upper floor level U = 2.70 (2.50 ceiling + slab).
+# Main room: X = its z, Z = 7.19 - its x (a rotation). Bathroom: X = 1.30 + its x, Z = its z.
+U, HL, BX = 2.70, 7.19, 1.30
+def room_pt(p): return [round(p[2], 3), round(p[1] + U, 3), round(HL - p[0], 3)]
+def room_box(b): return [round(v, 3) for v in (b[4], b[5], b[2] + U, b[3] + U, HL - b[1], HL - b[0])]
+def bath_box(b): return [round(b[0] + BX, 3), round(b[1] + BX, 3), b[2], b[3], b[4], b[5]]
+
+PLACEHOLDERS = [
+ ('Corridor and stair', 'Entrance hall with the spiral stair up to the main room. Placeholder: not designed yet.',
+  'Коридор и стълба', 'Входно антре с витата стълба към основното помещение. Засега само обем, не е проектирано.', [[0, 1.2, 0, 2.5, 0, HL]]),
+ ('Storage: boiler, washer, wardrobe', 'Next to the bathroom: the boiler, the washing machine and the wardrobe go here (not in this budget). Placeholder; size approximate.',
+  'Склад: бойлер, пералня, гардероб', 'До банята: тук отиват бойлерът, пералнята и гардеробът (не са в бюджета). Засега само обем, размерът е приблизителен.', [[1.3, 3.77, 0, 2.5, 2.11, 3.3]]),
+ ('Storage', 'Placeholder. The house plan is not to scale, so its size is approximate.',
+  'Склад', 'Засега само обем. Планът на къщата не е в мащаб, затова размерът е приблизителен.', [[3.87, 7.69, 0, 2.5, 0, 3.3]]),
+ ('Bedroom', 'Placeholder: not designed yet. Size approximate (about 6.4 × 3.8 m).',
+  'Спалня', 'Засега само обем, не е проектирана. Размерът е приблизителен (ок. 6,4 × 3,8 м).', [[1.3, 7.69, 0, 2.5, 3.4, HL]]),
+ ('Second living room', 'Next to the main room, through its door. About 20–25 m² (your estimate); drawn 3.1 × 7.2 m. Placeholder.',
+  'Втора всекидневна', 'До основното помещение, през вратата му. Около 20–25 м² (по ваша преценка); начертана 3,1 × 7,2 м. Засега само обем.', [[4.59, 7.69, U, U + 2.4, 0, HL]]),
+ ('Corner outside the main room', 'Behind the 2.20 m wall of the main room. Not measured; placeholder.',
+  'Ъгъл извън стаята', 'Зад стената от 2,20 м на основното помещение. Не е измерен; засега само обем.', [[2.95, 4.47, U, U + 2.4, 0, 2.08]]),
+]
+
+def house_items():
+    out = []
+    for r in click_data('room'):
+        out.append(dict(r, boxes=[room_box(b) for b in r['boxes']]))
+    for r in click_data('bath'):
+        out.append(dict(r, boxes=[bath_box(b) for b in r['boxes']]))
+    for en, ed, bg, bd, boxes in PLACEHOLDERS:
+        out.append(dict(en=[en, ed, '', ''], bg=[bg, bd, '', ''], photo='', url='', boxes=boxes))
+    return out
+
+def scene_code(src):
+    s = open(src, encoding='utf-8').read()
+    code = s[s.index('<script>{') + len('<script>{'):]
+    return s, code[:code.index('function render(')]
+
+HOUSE_JS = r'''
+const ROOMX=(function(){__RCODE__
+return {build,stoneTex:typeof stoneTex!=='undefined'?stoneTex:null};})();
+const BATHX=(function(){__BCODE__
+return {build};})();
+const U=2.70,HW=4.47,HX=7.69,HL=7.19,HG=2.50;   // HX: the outer side, past the second upstairs room (~3.1 m)
+function lbl(t,x,y,z){const c=document.createElement('canvas'),g=c.getContext('2d'),f='600 40px "Segoe UI",system-ui,sans-serif';g.font=f;const w=Math.ceil(g.measureText(t).width)+48;c.width=w;c.height=72;
+ if(MIRROR){g.translate(w,0);g.scale(-1,1);}g.fillStyle='rgba(20,20,20,.8)';g.beginPath();if(g.roundRect)g.roundRect(0,0,w,72,18);else g.rect(0,0,w,72);g.fill();
+ g.font=f;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,38);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));sp.scale.set(.42*w/72,.42,1);sp.position.set(x,y,z);sp.renderOrder=9;sp.raycast=()=>{};return sp;}
+function take(src,g){[...src.children].forEach(c=>{if(c.isHemisphereLight||c.isDirectionalLight)return;if(c.isLight)c.castShadow=false;g.add(c);});}
+function build(withCeiling,cut,groundOnly){
+ const S=new THREE.Scene(),upper=withCeiling||!groundOnly,lab=!withCeiling,T=(en,bg)=>L==='bg'?bg:en;
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o));
+ const box=(x0,x1,y0,y1,z0,z1,mat,cast=true)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.castShadow=cast;m.receiveShadow=true;S.add(m);return m;};
+ const ext=M(0xebe7e0),part=M(0xd6d2cb),flr=M(0xb3ada4),brn=M(0x5a3a26,{roughness:.55}),gl=new THREE.MeshStandardMaterial({color:0xcfe0e8,transparent:true,opacity:.18,roughness:.05});
+ // a wall along x (ax 'x': u = x, thickness z c0..c1) or along z; holes [u0,u1,y0,y1]
+ const P=(ax,a,b,ya,yb,c0,c1,m,cs)=>ax==='x'?box(a,b,ya,yb,c0,c1,m,cs):box(c0,c1,ya,yb,a,b,m,cs);
+ const wall=(ax,c0,c1,u0,u1,y0,y1,holes,m)=>{const B=(a,b,ya,yb)=>{if(b-a>.001&&yb-ya>.001)P(ax,a,b,ya,yb,c0,c1,m);};let u=u0;
+  holes.slice().sort((p,q)=>p[0]-q[0]).forEach(([a,b,ya,yb])=>{B(u,a,y0,y1);B(a,b,y0,ya);B(a,b,yb,y1);u=b;});B(u,u1,y0,y1);};
+ const win=(ax,c,a,b,ya,yb)=>{const d=.04;P(ax,a,b,ya,ya+.05,c-d,c+d,brn);P(ax,a,b,yb-.05,yb,c-d,c+d,brn);P(ax,a,a+.05,ya,yb,c-d,c+d,brn);P(ax,b-.05,b,ya,yb,c-d,c+d,brn);P(ax,a,b,ya,yb,c-.004,c+.004,gl,false);};
+ // ---- ground floor: slab, placeholder floors, outer walls, partitions
+ box(-.12,HX+.12,-.25,0,-.12,HL+.12,M(0x7d776f),false);
+ box(0,1.2,0,.004,0,HL,flr,false);box(1.3,HX,0,.004,2.11,HL,flr,false);box(3.87,HX,0,.004,0,2.11,flr,false);
+ wall('x',-.12,-.005,-.12,HX+.12,0,U,[[1.95,2.77,1.30,1.90],[5.6,6.4,0,2.0]],ext);box(5.6,6.4,0,2.0,-.09,-.04,brn);
+ wall('x',HL,HL+.12,-.12,HX+.12,0,U,[[.25,1.05,0,2.05],[2.3,3.7,.9,2.1],[5.0,6.4,.9,2.1]],ext);box(.25,1.05,0,2.05,HL+.03,HL+.08,brn);win('x',HL+.06,2.3,3.7,.9,2.1);win('x',HL+.06,5.0,6.4,.9,2.1);
+ wall('z',-.12,0,0,HL,0,U,[[3.2,4.0,1.0,1.8]],ext);win('z',-.06,3.2,4.0,1.0,1.8);
+ wall('z',HX,HX+.12,0,HL,0,U,[[4.6,6.2,.9,2.1]],ext);win('z',HX+.06,4.6,6.2,.9,2.1);
+ wall('z',1.2,1.295,0,HL,0,HG,[[.10,.80,0,2.02],[2.35,3.05,0,2.02],[3.9,4.7,0,2.02]],part);
+ box(3.775,3.87,0,HG,-.005,3.3,part);box(1.3,3.775,0,HG,2.015,2.11,part);box(1.3,1.505,0,HG,1.685,2.015,part);box(3.475,3.775,0,HG,1.835,2.015,part);
+ box(1.3,HX,0,HG,3.3,3.4,part);
+ {const b=BATHX.build(withCeiling,false,true),g=new THREE.Group();take(b,g);g.position.set(1.3,0,0);S.add(g);}
+ if(lab&&groundOnly){[[T('Corridor','Коридор'),.6,1.5,5.4],[T('Entrance','Вход'),.65,1.1,6.9],[T('Stair','Стълба'),.65,1.9,.65],[T('Bathroom','Баня'),2.5,1.8,1.0],[T('Storage','Склад'),5.8,1.5,1.6],
+  [T('Storage: boiler, washer, wardrobe','Склад: бойлер, пералня, гардероб'),2.55,1.5,2.7],[T('Bedroom','Спалня'),4.5,1.5,5.3]].forEach(a=>S.add(lbl(...a)));}
+ // ---- slab with the stair opening, the main room, the unmeasured corner
+ if(upper){const sh=new THREE.Shape();sh.moveTo(-.12,-.12);sh.lineTo(HX+.12,-.12);sh.lineTo(HX+.12,HL+.12);sh.lineTo(-.12,HL+.12);sh.lineTo(-.12,-.12);
+  const h=new THREE.Path();h.absarc(.65,.645,.62,0,Math.PI*2,true);sh.holes.push(h);const sg=new THREE.ExtrudeGeometry(sh,{depth:.185,bevelEnabled:false,curveSegments:40});sg.rotateX(Math.PI/2);
+  const sl=new THREE.Mesh(sg,M(0xf2f1ee));sl.position.y=2.69;sl.receiveShadow=true;S.add(sl);
+  const r=ROOMX.build(withCeiling,false,false),g=new THREE.Group();take(r,g);g.rotation.y=Math.PI/2;g.position.set(0,U,HL);S.add(g);
+  wall('x',-.12,0,2.95,HX+.12,U,U+2.4,[[5.6,6.8,U+1.0,U+2.1]],ext);win('x',-.06,5.6,6.8,U+1.0,U+2.1);wall('z',HW,HW+.12,-.12,2.08,U,U+2.3,[],part);box(2.95,HW,U,U+.004,0,2.08,flr,false);
+  // second living room next door (~22 m2, placeholder): the main room's south door opens into it
+  wall('x',HL,HL+.12,HW+.12,HX+.12,U,U+2.4,[[5.4,6.8,U+1.0,U+2.1]],ext);win('x',HL+.06,5.4,6.8,U+1.0,U+2.1);
+  wall('z',HX,HX+.12,-.12,HL+.12,U,U+2.4,[[1.6,3.0,U+1.0,U+2.1],[4.3,5.7,U+1.0,U+2.1]],ext);win('z',HX+.06,1.6,3.0,U+1.0,U+2.1);win('z',HX+.06,4.3,5.7,U+1.0,U+2.1);
+  box(HW+.12,HX,U,U+.004,0,HL,flr,false);
+  if(withCeiling){box(2.95,HW,U+2.28,U+2.3,0,2.08,part);box(HW+.12,HX,U+2.38,U+2.4,0,HL,part);}
+  if(lab)[[T('Main room: kitchen + living','Основно помещение: кухня + хол'),2.0,U+1.6,4.6],[T('Corner outside the room (not measured)','Ъгъл извън стаята (не е измерен)'),3.7,U+1.4,1.0],[T('Second living room (~20–25 m²)','Втора всекидневна (~20–25 м²)'),6.1,U+1.4,3.6]].forEach(a=>S.add(lbl(...a)));}
+ S.add(new THREE.HemisphereLight(0xf3f1ec,0xd8cfc4,.72));
+ const sun=new THREE.DirectionalLight(0xfff1dc,.55);sun.position.set(9,14,-5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;
+ Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:40});sun.target.position.set(3.8,0,3.6);S.add(sun,sun.target);
+ const fill=new THREE.DirectionalLight(0xffffff,.25);fill.position.set(-6,8,10);S.add(fill);
+ return S;}
+'''
+
+hv = [('entry', 'Entrance', 'Входът', [.7, 1.6, 6.95], [.7, 1.3, 1.5], 64),
+      ('bedroom', 'Bedroom', 'Спалнята', [1.6, 1.6, 3.65], [6.5, 1.0, 6.8], 72),
+      ('bath', 'Bathroom', 'Банята', [BX + .3, 1.62, .48], [BX + 2.4, 1.0, 1.25], 74)]
+for k, en, bg, p, t, f in ROOMS['room']['views']:
+    if k in ('door', 'kitchen'):
+        hv.append(('m' + k, 'Main room' if k == 'door' else en, 'Основно помещение' if k == 'door' else bg, room_pt(p), room_pt(t), f))
+_, rcode = scene_code('room3d.html'); rsrc, bcode = scene_code('bath3d.html')
+rtail = open('room3d.html', encoding='utf-8').read()
+kimg = re.search(r"const kimg=new Image\(\);.*?kimg\.src='(data:[^']*)';", rtail[rtail.index('function render('):], re.S)
+v = VIEWER
+for a, b in [('__MIRROR__', 'true'), ('__EYE__', '1.6'), ('__VIEWS__', json.dumps(hv, ensure_ascii=False)),
+             ('__BOUNDS__', 'p=>{p.x=Math.min(Math.max(p.x,.2),7.49);p.z=Math.min(Math.max(p.z,.2),7.0);if(p.y>2.2&&p.x<4.5&&p.z<2.24)p.x=Math.min(p.x,2.65);}'),
+             ('__ORBIT__', '{t:[3.8,1.3,3.6],r:15,az:.75,el:.85}'), ('__THIRD__', 'opt'), ('__BG__', '0xdde5ea'),
+             ('__TITLE__', json.dumps({'en': 'Whole house in 3D (other rooms are placeholders)', 'bg': 'Цялата къща в 3D (другите стаи са условни)'}, ensure_ascii=False)),
+             ('__TOG__', json.dumps({'en': 'Ground floor only', 'bg': 'Само долният етаж'}, ensure_ascii=False)),
+             ('__ITEMS__', json.dumps(house_items(), ensure_ascii=False)),
+             ('st.pos.y=EYE;', 'st.pos.y=st.pos.y>2.2?U+1.6:1.6;'),
+             ('intersectObjects(scene().children,false)', 'intersectObjects(scene().children,true)'),
+             ('()=>{opt=!opt;ui();draw();}', "()=>{opt=!opt;mode='orbit';ui();draw();}")]:
+    assert a in v, a
+    v = v.replace(a, b)
+if kimg:
+    v = "const kimg=new Image();kimg.onload=()=>{const t=ROOMX.stoneTex;if(t){const c=t.image,g=c.getContext('2d');g.drawImage(kimg,0,0,915,457,0,0,c.width,c.height);t.needsUpdate=true;}scenes={};draw();};kimg.src='" + kimg.group(1) + "';\n" + v
+page = PAGE.replace('__FLIP__', 'transform:scaleX(-1)').replace('__LINKS__', links('house'))
+page = page.replace('__CODE__', HOUSE_JS.replace('__RCODE__', rcode).replace('__BCODE__', bcode) + v)
+open(os.path.join(out_dir, 'house.html'), 'w', encoding='utf-8').write(page)
+print('wrote house')
