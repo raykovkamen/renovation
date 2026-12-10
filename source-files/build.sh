@@ -24,7 +24,6 @@ bath-plan 2970
 bath-plan-bg 3060
 bath-shopping 3660
 bath-shopping-bg 3760
-options 1450
 options-bg 1530
 LIST
 python -I merge.py
