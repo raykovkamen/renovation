@@ -3,7 +3,7 @@
 import pypdf, pymupdf, io, os
 here = os.path.dirname(os.path.abspath(__file__)); os.chdir(here)
 order = ['board','room3d','plan-final','kitchen','electrical','walls','shopping','bath-board','bath3d','bath-plan','bath-shopping','options']
-outs = [('', '../old versions/main-room-renovation-EN.pdf'), ('-bg', '../main-room-renovation.pdf')]
+outs = [('', '../main-room-renovation-EN.pdf'), ('-bg', '../main-room-renovation.pdf')]
 for suf, out in outs:
     w = pypdf.PdfWriter()
     for n in order:

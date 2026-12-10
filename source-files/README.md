@@ -2,7 +2,7 @@
 
 Everything needed to change and rebuild the renovation PDFs.
 
-- `main-room-renovation.pdf` (Bulgarian, 12 pages) and `old versions/main-room-renovation-EN.pdf` (English, 11 pages) are built from these files.
+- `main-room-renovation.pdf` (Bulgarian, 12 pages) and `main-room-renovation-EN.pdf` (English, 11 pages) are built from these files.
 - Each page is one HTML file: `name.html` (English) and `name-bg.html` (Bulgarian). Change both, except `options-bg.html` (Bulgarian only).
 - Page order: board, room3d, plan-final, kitchen, electrical, walls, shopping, bath-board, bath3d, bath-plan, bath-shopping, options.
 - The 3D pages (`room3d`, `bath3d`) are three.js scenes (`three.min.js`); `common.js` / `common-bg.js` hold the shared plan drawing code; `photos/` holds the product pictures.
