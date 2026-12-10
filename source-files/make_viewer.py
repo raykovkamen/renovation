@@ -173,7 +173,8 @@ function pick(e){const r=cv.getBoundingClientRect();let x=(e.clientX-r.left)/r.w
 function card(it){const c=document.getElementById('card');if(!it){c.style.display='none';return;}const V=typeof VARS!=='undefined'&&VARS.find(x=>x.id===it.id);if(V)it=Object.assign({},it,varCur(V));const t=it[L];
  const price=t[2]?(L==='bg'?t[2]+' €':'€'+t[2]):'';
  c.innerHTML=(it.photo?`<img src="../source-files/photos/${it.photo}">`:'')+`<b>${t[0]}</b><p>${t[1]}</p>`+(price?`<div class="pr">${price}<span>${t[3]}</span></div>`:'')+(it.note?`<p class="nt">${it.note[L]}</p>`:'')+(it.url?`<a href="${it.url}" target="_blank" rel="noopener">${L==='bg'?'Виж в магазина':'Open in the shop'} →</a>`:'')+(V?varChips(V,true):'')+`<button class="x">×</button>`;
- c.querySelector('.x').onclick=()=>card(null);if(V)varWire(c,it);c.style.display='block';}
+ c.querySelector('.x').onclick=()=>card(null);if(V)varWire(c,it);const same=c.dataset.id===it.id&&c.style.display==='block',sc=c.scrollTop;c.dataset.id=it.id;c.style.display='block';c.scrollTop=same?sc:0;
+ if(!c.dataset.w){c.dataset.w=1;['wheel','touchmove','pointerdown'].forEach(t=>c.addEventListener(t,e=>e.stopPropagation(),{passive:true}));c.addEventListener('mouseenter',()=>overVar=true);c.addEventListener('mouseleave',()=>overVar=false);}}
 addEventListener('resize',req);
 setView(VIEWS[0]);
 '''
@@ -189,8 +190,8 @@ button{background:rgba(20,20,20,.78);color:#f2f2ef;border:1px solid #555;border-
 button.on{background:#e2622f;border-color:#e2622f}
 #help{position:fixed;left:12px;bottom:10px;background:rgba(20,20,20,.7);padding:5px 10px;border-radius:8px;color:#ccc;font-size:12.5px}
 #links{position:fixed;right:12px;bottom:10px;display:flex;gap:6px}#links a{color:#8fb8f0;text-decoration:none;background:rgba(20,20,20,.7);padding:5px 10px;border-radius:8px}
-#card{display:none;position:fixed;right:12px;top:56px;width:290px;max-width:calc(100% - 24px);background:rgba(20,20,20,.92);border:1px solid #444;border-radius:10px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
-#card img{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:6px;margin-bottom:8px}
+#card{display:none;z-index:10;max-height:calc(100% - 110px);overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;position:fixed;right:12px;top:56px;width:290px;max-width:calc(100% - 24px);background:rgba(20,20,20,.92);border:1px solid #444;border-radius:10px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#card>img{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:6px;margin-bottom:8px}
 #card b{font-size:16px}#card p{margin:4px 0 8px;color:#c9c9c4}
 #card .pr{font-size:20px;font-weight:700;color:#e2622f}#card .pr span{font-size:12.5px;color:#a3a39e;font-weight:400;margin-left:8px}
 #card a{display:inline-block;margin-top:8px;color:#8fb8f0;text-decoration:none}
