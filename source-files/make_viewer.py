@@ -584,7 +584,12 @@ const face=(S,y0,y1,c,fin,win)=>{const m=VH.M(c,Object.assign({roughness:.3},MET
 SHP.a_oven=(S,s,col)=>{if(s.front)face(S,.88,1.48,VH.c(s.front),s.fin,'low');if(s.handle)_ov(S,s,col);else if(s.display)VH.keep(VH.box(S,1.98,2.16,1.43,1.465,3.872,3.8735,new THREE.MeshBasicMaterial({color:0xffa040}),false));};
 SHP.a_micro=(S,s,col)=>{if(s.front)face(S,1.50,1.86,VH.c(s.front),s.fin,'mw');_mw(S,s,col);};
 SHP.a_hob=(S,s,col)=>{if(s.glass)VH.keep(VH.box(S,1.025,1.575,.9285,.9305,3.905,4.435,VH.M(VH.c(s.glass),{roughness:.15}),false));_hb(S,s,col);};
-SHP.a_hood=(S,s,col)=>{if(s.hood==='hidden'){VH.rm(S,o=>{const p=o.position;return VH.hx(o)===0x111111&&p.x>.95&&p.x<1.65&&p.y>1.5&&p.z>3.9});const c=0x3a3b3d;
+SHP.a_hood=(S,s,col)=>{if(s.hood==='cyl'||s.hood==='wallcyl'||s.hood==='ring'){VH.rm(S,o=>{const p=o.position;return VH.hx(o)===0x111111&&p.x>.95&&p.x<1.65&&p.y>1.5&&p.z>3.9});
+  const m=VH.M(s.col?VH.c(s.col):0x151515,Object.assign({roughness:.35,metalness:.2},METAL[s.fin]||{})),r=(s.d||.45)/2,z=s.hood==='wallcyl'?4.47-r-.01:4.15,cyl=(rt,rb,h,y,mm)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,40),mm);c.position.set(1.3,y,z);c.castShadow=true;VH.keep(c);S.add(c);return c;};
+  if(s.hood==='ring'){const t=new THREE.Mesh(new THREE.TorusGeometry(r,.035,16,48),m);t.rotation.x=Math.PI/2;t.position.set(1.3,1.78,z);VH.keep(t);S.add(t);cyl(r-.02,r-.02,.02,1.78,VH.M(0x222222,{roughness:.6}));
+   const led=cyl(r-.03,r-.03,.004,1.765,new THREE.MeshBasicMaterial({color:0xfff0d6}));cyl(.004,.004,.6,2.08,VH.M(0x111111,{}));return;}
+  const top=2.38,bot=s.hood==='wallcyl'?1.62:1.66;cyl(r,r,top-bot,(top+bot)/2,m);cyl(r-.01,r-.01,.006,bot-.003,VH.M(0x2a2a2a,{roughness:.4,metalness:.5}));return;}
+ if(s.hood==='hidden'){VH.rm(S,o=>{const p=o.position;return VH.hx(o)===0x111111&&p.x>.95&&p.x<1.65&&p.y>1.5&&p.z>3.9});const c=0x3a3b3d;
   VH.box(S,1.0,1.6,1.62,2.22,4.10,4.47,VH.M(c,{roughness:.9}));VH.keep(VH.box(S,1.0,1.6,1.58,1.62,4.10,4.47,VH.M(0x2a2a2a,{roughness:.5}),false));return;}
  if(s.hood)_hd(S,s,col);if(s.col){const m=VH.M(VH.c(s.col),Object.assign({roughness:.35},METAL[s.fin]||{}));S.children.forEach(o=>{const p=o.position;if(o.isMesh&&VH.hx(o)===0x111111&&p.x>.95&&p.x<1.65&&p.y>1.5&&p.z>3.9){o.material=m;VH.keep(o);}});}};
 SHP.up_pendant=(S,s,col)=>{_pd(S,s,col);if(!s.mat)return;S.children.forEach(o=>{if(o.isMesh&&o.geometry.type==='LatheGeometry'){const m=o.material.clone();

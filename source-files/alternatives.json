@@ -218,6 +218,74 @@
     "photo": "alt/k_front_10.jpg",
     "tex": "alt/k_front_10_t.jpg",
     "shape": {}
+   },
+   {
+    "finish": "",
+    "name_en": "Fronts: VOXTORP matt white",
+    "name_bg": "Фронтове: VOXTORP матово бяло",
+    "product_en": "IKEA METOD + VOXTORP matt white doors with integrated grip edge (60×80 €53.69), same cabinets",
+    "product_bg": "IKEA METOD + врати VOXTORP матово бяло с вградена дръжка в ръба (60×80 €53,69), същите шкафове",
+    "price_eur": 1794.97,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/voxtorp-vrata/40273183/",
+    "color_hex": "#ecebe7",
+    "style": [
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "matt white, handleless",
+    "note_en": "Estimate from the 60×80 door: +€9.72 per door vs NICKEBO, ≈ +€90 for the set. Truly handleless matt white. Shown as not available online, so order in store or through the kitchen planner.",
+    "note_bg": "Ориентировъчно по врата 60×80: +€9,72 на врата спрямо NICKEBO, ≈ +€90 за комплекта. Изцяло без дръжки, матово бяло. Показано като неналично онлайн, поръчва се в магазина или през планера за кухни.",
+    "photo": "alt/k_front_11.jpg",
+    "tex": "alt/k_front_11_t.jpg",
+    "shape": {
+     "grip": 1
+    }
+   },
+   {
+    "finish": "",
+    "name_en": "Fronts: STENSUND light green",
+    "name_bg": "Фронтове: STENSUND светлозелено",
+    "product_en": "IKEA METOD + STENSUND light green doors with vertical grooves (60×80 €43.97), same cabinets",
+    "product_bg": "IKEA METOD + врати STENSUND светлозелено с вертикални канали (60×80 €43,97), същите шкафове",
+    "price_eur": 1705.0,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/stensund-vrata-60x80-sm/30524002/",
+    "color_hex": "#b9c8b0",
+    "style": [
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "sage green, framed grooved panel",
+    "note_en": "Same door price as NICKEBO, so the set costs the same. Sage colour with vertical grooves (a soft fluted look). Needs handles or knobs (not included). Shown as not available online; order in store.",
+    "note_bg": "Същата цена на врата като NICKEBO, затова и комплектът струва толкова. Цвят градински чай с вертикални канали (мек ребрен вид). Трябват дръжки (не са включени). Показано като неналично онлайн; поръчва се в магазина.",
+    "photo": "alt/k_front_12.jpg",
+    "tex": "alt/k_front_12_t.jpg",
+    "shape": {
+     "framed": 1
+    }
+   },
+   {
+    "finish": "",
+    "name_en": "Fronts: HAVSTORP dark green",
+    "name_bg": "Фронтове: HAVSTORP тъмнозелено",
+    "product_en": "IKEA METOD + HAVSTORP dark green doors (60×80 €43.97), same cabinets",
+    "product_bg": "IKEA METOD + врати HAVSTORP тъмнозелено (60×80 €43,97), същите шкафове",
+    "price_eur": 1705.0,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/havstorp-vrata/80568381/",
+    "color_hex": "#2f4136",
+    "style": [
+     "cozy",
+     "sauna"
+    ],
+    "tier": "budget",
+    "look": "deep forest green, smooth",
+    "note_en": "Same door price as NICKEBO, so the set costs the same. Deep green rather than sage; pairs with oak and brass. Needs handles (not included). Shown as not available online; order in store.",
+    "note_bg": "Същата цена на врата като NICKEBO, затова и комплектът струва толкова. Наситено тъмнозелено, не градински чай; върви с дъб и месинг. Трябват дръжки (не са включени). Показано като неналично онлайн; поръчва се в магазина.",
+    "photo": "alt/k_front_13.jpg",
+    "tex": "alt/k_front_13_t.jpg",
+    "shape": {}
    }
   ],
   "k_F235": [
@@ -960,6 +1028,117 @@
     "shape": {
      "tap": "swivel"
     }
+   },
+   {
+    "finish": "brass",
+    "name_en": "Tap: Inter Ceramic Sahara, gold",
+    "name_bg": "Смесител: Inter Ceramic Сахара, злато",
+    "product_en": "Inter Ceramic ICF 7107018G Sahara tall kitchen tap, stainless steel, gold",
+    "product_bg": "Inter Ceramic ICF 7107018G Сахара висок кухненски смесител, неръждаема стомана, злато",
+    "price_eur": 98.42,
+    "shop": "Forma Bania",
+    "url": "https://formabania.bg/%D0%B7%D0%BB%D0%B0%D1%82%D0%BD%D0%B8-%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D0%B8-%D0%B7%D0%B0-%D0%BA%D1%83%D1%85%D0%BD%D1%8F/inter-ceramic-icf-7107018g-saxara-visok-kuxnenski-smesitel-ot-ner-zhdaema-stomana-zlato",
+    "color_hex": "#c9a45c",
+    "style": [
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "tall gold swivel spout",
+    "note_en": "In stock. The cheapest gold kitchen tap found; about €24 less than IKEA GLITTRAN. Single hole, fits the KILSVIKEN sink.",
+    "note_bg": "Наличен. Най-евтиният златен кухненски смесител, който намерих; около €24 по-евтин от IKEA GLITTRAN. Монтаж в един отвор, пасва на мивката KILSVIKEN.",
+    "photo": "alt/k_tap_11.jpg",
+    "shape": {
+     "tap": "swivel"
+    }
+   },
+   {
+    "finish": "brass",
+    "name_en": "Tap: Grohe Essence, brushed gold",
+    "name_bg": "Смесител: Grohe Essence, матово злато",
+    "product_en": "Grohe Essence 30269GN0 kitchen tap, high swivel spout, brushed Cool Sunrise (matt gold)",
+    "product_bg": "Grohe Essence 30269GN0 кухненски смесител, висок въртящ се чучур, Cool Sunrise матово злато",
+    "price_eur": 412.0,
+    "shop": "Forma Bania",
+    "url": "https://formabania.bg/%D0%B7%D0%BB%D0%B0%D1%82%D0%BD%D0%B8-%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D0%B8-%D0%B7%D0%B0-%D0%BA%D1%83%D1%85%D0%BD%D1%8F/grohe-30269gn0-essence-%D0%BA%D1%83%D1%85%D0%BD%D0%B5%D0%BD%D1%81%D0%BA%D0%B8-%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB,-%D0%B7%D0%BB%D0%B0%D1%82%D0%BE-%D0%BC%D0%B0%D1%82",
+    "color_hex": "#c4a46a",
+    "style": [
+     "cozy"
+    ],
+    "tier": "premium",
+    "look": "slim brushed-gold arc",
+    "note_en": "In stock. Hard PVD brushed gold, branded cartridge. The rose-gold version (30269DL0) is the same price.",
+    "note_bg": "Наличен. Твърдо PVD покритие матово злато, марков картуш. Версията в розово злато (30269DL0) е на същата цена.",
+    "photo": "alt/k_tap_12.jpg",
+    "shape": {
+     "tap": "swivel"
+    }
+   },
+   {
+    "finish": "steel",
+    "name_en": "Tap: Grohe Essence, brushed steel",
+    "name_bg": "Смесител: Grohe Essence, четкана стомана",
+    "product_en": "Grohe Essence 30269DC0 kitchen tap, high swivel spout, SuperSteel (brushed stainless look)",
+    "product_bg": "Grohe Essence 30269DC0 кухненски смесител, висок въртящ се чучур, SuperSteel (четкана стомана)",
+    "price_eur": 357.0,
+    "shop": "Forma Bania",
+    "url": "https://formabania.bg/%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D0%B8-%D0%B7%D0%B0-%D0%BA%D1%83%D1%85%D0%BD%D1%8F/grohe-30269dc0-essence-%D0%BA%D1%83%D1%85%D0%BD%D0%B5%D0%BD%D1%81%D0%BA%D0%B8-%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB,-%D0%B8%D0%BD%D0%BE%D0%BA%D1%81",
+    "color_hex": "#a9aaa8",
+    "style": [
+     "minimal"
+    ],
+    "tier": "premium",
+    "look": "brushed steel arc",
+    "note_en": "In stock. Real brushed finish that hides water spots, a step up from the Albatros matt stainless. Same body as the gold Essence above.",
+    "note_bg": "Наличен. Истинско четкано покритие, което скрива петната от вода; класа над Albatros матова стомана. Същият корпус като златния Essence.",
+    "photo": "alt/k_tap_13.jpg",
+    "shape": {
+     "tap": "swivel"
+    }
+   },
+   {
+    "finish": "white",
+    "name_en": "Tap: Blanco Linus, white",
+    "name_bg": "Смесител: Blanco Linus, бял",
+    "product_en": "Blanco Linus 516702 kitchen tap, high 360° swivel spout, white/chrome",
+    "product_bg": "Blanco Linus 516702 кухненски смесител, висок въртящ се чучур 360°, бял/хром",
+    "price_eur": 282.23,
+    "shop": "Forma Bania",
+    "url": "https://formabania.bg/%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D0%B8-%D0%B7%D0%B0-%D0%BA%D1%83%D1%85%D0%BD%D1%8F/blanco-516702-linus-smesitel-za-kuxnia-s-visok-v-rtiash-se-chuchur-360-bial-xrom",
+    "color_hex": "#f2f2f0",
+    "style": [
+     "minimal"
+    ],
+    "tier": "premium",
+    "look": "white lacquered spout, chrome trim",
+    "note_en": "In stock. The premium white option (the listed whites are budget and mid). The white has chrome details. The pull-out Linus-S has no price on the page, so it is not used.",
+    "note_bg": "Наличен. Скъпият бял вариант (досегашните бели са бюджетни и средни). Белият е с хромирани детайли. Linus-S с изтеглящ се чучур е без цена на страницата и не е използван.",
+    "photo": "alt/k_tap_14.jpg",
+    "shape": {
+     "tap": "swivel"
+    }
+   },
+   {
+    "finish": "black",
+    "name_en": "Tap: Hansgrohe Zesis pull-out, black",
+    "name_bg": "Смесител: Hansgrohe Zesis изтеглящ се, черен",
+    "product_en": "Hansgrohe Zesis M33 74800670 kitchen tap with pull-out spray, matt black",
+    "product_bg": "Hansgrohe Zesis M33 74800670 кухненски смесител с издърпващ се чучур, черен мат",
+    "price_eur": 248.4,
+    "shop": "Forma Bania",
+    "url": "https://formabania.bg/%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB%D0%B8-%D0%B7%D0%B0-%D0%BA%D1%83%D1%85%D0%BD%D1%8F/hansgrohe-74800670-zesis-m33-%D1%81%D0%BC%D0%B5%D1%81%D0%B8%D1%82%D0%B5%D0%BB-%D0%B7%D0%B0-%D0%BA%D1%83%D1%85%D0%BD%D1%8F-%D1%81-%D0%B8%D0%B7%D0%B4%D1%8A%D1%80%D0%BF%D0%B2%D0%B0%D1%89-%D1%81%D0%B5-%D1%87%D1%83%D1%87%D1%83%D1%80,-%D1%87%D0%B5%D1%80%D0%B5%D0%BD-%D0%BC%D0%B0%D1%82",
+    "color_hex": "#1c1c1c",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "compact black, pull-out spray",
+    "note_en": "In stock. Branded pull-out spray in matt black; low (214 mm), so it fits under a window sill. I found no pull-out black tap under ~€140 in the listed shops.",
+    "note_bg": "Наличен. Марков смесител с издърпващ се душ, черен мат; нисък (214 мм), минава под подоконник. В изброените магазини не намерих черен смесител с изтеглящ се душ под ~€140.",
+    "photo": "alt/k_tap_15.jpg",
+    "shape": {
+     "tap": "pull"
+    }
    }
   ],
   "a_hob": [
@@ -1462,6 +1641,106 @@
     "shape": {
      "display": 1,
      "handle": "#1a1a1a"
+    }
+   },
+   {
+    "finish": "steel",
+    "name_en": "Oven: Neo, stainless",
+    "name_bg": "Фурна: Neo, инокс",
+    "product_en": "Neo BO-73MT8 IX built-in oven, 60 cm, 73 L, 8 functions, stainless steel",
+    "product_bg": "Neo BO-73MT8 IX фурна за вграждане, 60 см, 73 л, 8 функции, инокс",
+    "price_eur": 179.0,
+    "shop": "Technomarket",
+    "url": "https://www.technomarket.bg/furni/neo-bo-73mt8-ix-09240527",
+    "color_hex": "#a7a9ab",
+    "style": [
+     "minimal"
+    ],
+    "tier": "budget",
+    "look": "steel fascia, black glass door",
+    "note_en": "In stores. The cheapest steel built-in oven found; basic brand, no self-clean. Standard 60 cm niche, fits the METOD oven cabinet.",
+    "note_bg": "Налична в магазините. Най-евтината фурна за вграждане в инокс; обикновена марка, без самопочистване. Стандартна ниша 60 см, пасва в шкафа METOD за фурна.",
+    "photo": "alt/a_oven_11.jpg",
+    "shape": {
+     "display": 1,
+     "handle": "#9a9a9a",
+     "front": "#a7a9ab",
+     "fin": "steel"
+    }
+   },
+   {
+    "finish": "steel",
+    "name_en": "Oven: Gorenje pyrolytic, stainless",
+    "name_bg": "Фурна: Gorenje с пиролиза, инокс",
+    "product_en": "Gorenje BPS6737E14X built-in oven, 77 L, pyrolytic self-clean, steam assist, stainless steel",
+    "product_bg": "Gorenje BPS6737E14X фурна за вграждане, 77 л, пиролитично самопочистване, пара, инокс",
+    "price_eur": 365.0,
+    "shop": "Technomarket",
+    "url": "https://www.technomarket.bg/furni/gorenje-bps6737e14x-09213573",
+    "color_hex": "#a3a5a7",
+    "style": [
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "steel and black glass, big window",
+    "note_en": "In stores. Mid-price steel oven with pyrolytic self-cleaning, so it fills the gap between the budget steel ovens and IKEA STENABY.",
+    "note_bg": "Налична в магазините. Фурна от среден клас в инокс с пиролиза; запълва празнината между евтините фурни в инокс и IKEA STENABY.",
+    "photo": "alt/a_oven_12.jpg",
+    "shape": {
+     "display": 1,
+     "handle": "#9a9a9a",
+     "front": "#a3a5a7",
+     "fin": "steel"
+    }
+   },
+   {
+    "finish": "white",
+    "name_en": "Oven: Whirlpool, white",
+    "name_bg": "Фурна: Whirlpool, бяла",
+    "product_en": "Whirlpool WOI4S8PM1SWA built-in oven, 73 L, pyrolytic self-clean, white glass",
+    "product_bg": "Whirlpool WOI4S8PM1SWA фурна за вграждане, 73 л, пиролитично самопочистване, бяло стъкло",
+    "price_eur": 509.0,
+    "shop": "Technomarket",
+    "url": "https://www.technomarket.bg/furni/whirlpool-woi4s8pm1swa-09226658",
+    "color_hex": "#f1f1ef",
+    "style": [
+     "minimal"
+    ],
+    "tier": "premium",
+    "look": "all-white glass door",
+    "note_en": "In some stores (Varna, Veliko Tarnovo, Plovdiv…). White glass oven with pyrolytic self-cleaning, a step up from the Gorenje white.",
+    "note_bg": "Налична в някои магазини (Варна, Велико Търново, Пловдив…). Фурна с бяло стъкло и пиролиза, клас над белия Gorenje.",
+    "photo": "alt/a_oven_13.jpg",
+    "shape": {
+     "display": 1,
+     "handle": "#9a9a9a",
+     "front": "#f1f1ef",
+     "fin": "white"
+    }
+   },
+   {
+    "finish": "white",
+    "name_en": "Oven: Bosch Serie 8, white",
+    "name_bg": "Фурна: Bosch Serie 8, бяла",
+    "product_en": "Bosch Serie 8 HBG7741W1 built-in oven, 71 L, TFT touch display, white glass",
+    "product_bg": "Bosch Serie 8 HBG7741W1 фурна за вграждане, 71 л, TFT сензорен дисплей, бяло стъкло",
+    "price_eur": 1049.0,
+    "shop": "Technomarket",
+    "url": "https://www.technomarket.bg/furni/bosch-hbg7741w1-09221656",
+    "color_hex": "#f3f3f1",
+    "style": [
+     "minimal"
+    ],
+    "tier": "premium",
+    "look": "white glass, no visible knobs",
+    "note_en": "In 2 stores (Plovdiv, Sofia). Top white option, handle-free look matching the black Serie 8 already listed. Expensive.",
+    "note_bg": "Налична в 2 магазина (Пловдив, София). Най-добрият бял вариант, без видими копчета, като вече показаната черна Serie 8. Скъпа.",
+    "photo": "alt/a_oven_14.jpg",
+    "shape": {
+     "display": 1,
+     "handle": "#9a9a9a",
+     "front": "#f3f3f1",
+     "fin": "white"
     }
    }
   ],
@@ -2334,6 +2613,133 @@
     "shape": {
      "hood": "angled"
     }
+   },
+   {
+    "finish": "black",
+    "name_en": "Hood: Elica Juno cylinder, black",
+    "name_bg": "Аспиратор: Elica Juno цилиндър, черен",
+    "product_en": "Elica Juno BL 50 island (ceiling-hung) cylinder hood, Ø50 cm, matt black, ~620 m³/h",
+    "product_bg": "Elica Juno BL 50 островен (окачен на тавана) цилиндричен аспиратор, Ø50 см, черен мат, ~620 m³/h",
+    "price_eur": 499.0,
+    "shop": "Aspirator.bg",
+    "url": "https://aspirator.bg/ostroven-aspirator-elica-juno-bjal-cheren-inoks",
+    "color_hex": "#1d1d1d",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "black drum hanging over the hob",
+    "note_en": "In stock. No wall cabinet or chimney; hangs from the ceiling, so it needs a sloped-ceiling mount and recirculation (carbon filter) unless ducted up through the roof. Ø50 is a bit narrower than the 60 cm hob.",
+    "note_bg": "Наличен. Без стенен шкаф и комин; виси от тавана, затова трябва стойка за наклонен таван и рециркулация (въгленов филтър), освен ако не се изведе през покрива. Ø50 е малко по-тесен от плота 60 см.",
+    "photo": "alt/a_hood_11.jpg",
+    "shape": {
+     "hood": "cyl",
+     "d": 0.5,
+     "col": "#1d1d1d",
+     "fin": "black"
+    }
+   },
+   {
+    "finish": "white",
+    "name_en": "Hood: Faber Beat cylinder, white",
+    "name_bg": "Аспиратор: Faber Beat цилиндър, бял",
+    "product_en": "Faber BEAT WH Matt F45 suspended island cylinder hood, Ø43 cm, matt white, 740 m³/h",
+    "product_bg": "Faber BEAT WH Matt F45 висящ островен цилиндричен аспиратор, Ø43 см, бял мат, 740 m³/h",
+    "price_eur": 545.0,
+    "shop": "Aspirator.bg",
+    "url": "https://aspirator.bg/ostroven-aspirator-faber-beat-wh",
+    "color_hex": "#ecebe8",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "matt white drum pendant",
+    "note_en": "Stock not shown, orderable. Hangs on a ceiling plate, works in recirculation with carbon filters, so no duct needed under the slope. Also sold in matt black and dark grey at the same price.",
+    "note_bg": "Наличността не е показана, може да се поръча. Виси на таванна планка, работи с рециркулация и въгленови филтри, така че под наклона не трябва въздуховод. Има и в черен мат и тъмносив на същата цена.",
+    "photo": "alt/a_hood_12.jpg",
+    "shape": {
+     "hood": "cyl",
+     "d": 0.43,
+     "col": "#ecebe8",
+     "fin": "white"
+    }
+   },
+   {
+    "finish": "black",
+    "name_en": "Hood: Elica Ikona Light pendant, black",
+    "name_bg": "Аспиратор: Elica Ikona Light висящ, черен",
+    "product_en": "Elica Ikona Light BL MAT 60 suspended island hood, 60 cm, matt black",
+    "product_bg": "Elica Ikona Light BL MAT 60 висящ островен аспиратор, 60 см, черен мат",
+    "price_eur": 599.0,
+    "shop": "Aspirator.bg",
+    "url": "https://aspirator.bg/absorbator-elica-ikona-light-bl-mat-60",
+    "color_hex": "#1b1b1b",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "black lamp-like pendant hood",
+    "note_en": "In stock (was €649). Full 60 cm width over the hob; hangs from the ceiling like a lamp, recirculation only unless a ceiling duct is added. Check the cable length for a 2.40 m ceiling.",
+    "note_bg": "Наличен (беше €649). Пълни 60 см над плота; виси от тавана като лампа, само рециркулация, освен ако не се направи таванен въздуховод. Проверете дължината на окачването за таван 2,40 м.",
+    "photo": "alt/a_hood_13.jpg",
+    "shape": {
+     "hood": "ring",
+     "d": 0.6,
+     "col": "#1a1a1a",
+     "fin": "black"
+    }
+   },
+   {
+    "finish": "black",
+    "name_en": "Hood: Elica Tube Pro wall cylinder, black",
+    "name_bg": "Аспиратор: Elica Tube Pro стенен цилиндър, черен",
+    "product_en": "Elica Tube Pro BL MAT 43 wall-mounted cylinder hood, Ø43 cm, matt black, 603 m³/h",
+    "product_bg": "Elica Tube Pro BL MAT 43 цилиндричен аспиратор за стена, Ø43 см, черен мат, 603 m³/h",
+    "price_eur": 659.0,
+    "shop": "Aspirator.bg",
+    "url": "https://aspirator.bg/cilindricen-aspirator-za-stena-elica-tube-pro-bl-mat-43",
+    "color_hex": "#1c1c1c",
+    "style": [
+     "modern"
+    ],
+    "tier": "premium",
+    "look": "slim black tube on the wall",
+    "note_en": "In stock. Mounts on the solid south wall with no cabinet; duct out or recirculate with a carbon filter. Another shop lists it 886 mm tall, and only 85 cm is free from 155 cm to the 240 cm ceiling, so hang it ~4 cm lower or check the chimney can be cut. Ø43 is narrower than the hob.",
+    "note_bg": "Наличен. Монтира се на плътната южна стена без шкаф; извежда навън или рециркулира с въгленов филтър. Друг магазин дава височина 886 мм, а от 155 до тавана 240 см има 85 см, затова го монтирайте ~4 см по-ниско или проверете дали коминът може да се скъси. Ø43 е по-тесен от плота.",
+    "photo": "alt/a_hood_14.jpg",
+    "shape": {
+     "hood": "wallcyl",
+     "d": 0.43,
+     "col": "#1c1c1c",
+     "fin": "black"
+    }
+   },
+   {
+    "finish": "",
+    "name_en": "Hood: Franke Smart Deco, dusty green",
+    "name_bg": "Аспиратор: Franke Smart Deco, прашно зелено",
+    "product_en": "Franke Smart Deco FSMD 508 GN wall hood, 50 cm, matt dusty green, 630 m³/h",
+    "product_bg": "Franke Smart Deco FSMD 508 GN стенен аспиратор, 50 см, прашно зелено мат, 630 m³/h",
+    "price_eur": 669.0,
+    "shop": "Aspirator.bg",
+    "url": "https://aspirator.bg/aspirator-franke-fsmd-508-gn",
+    "color_hex": "#8a9a85",
+    "style": [
+     "cozy"
+    ],
+    "tier": "premium",
+    "look": "rounded sage-green wall hood",
+    "note_en": "Was €759; stock not shown, orderable. No chimney needed in recirculation (carbon filter); for ducting a telescopic chimney is sold separately. 50 cm wide, so 5 cm narrower each side than the hob. Also in white, grey, black, blue, yellow.",
+    "note_bg": "Беше €759; наличността не е показана, може да се поръча. В режим рециркулация (въгленов филтър) не трябва комин; за извеждане навън телескопичният комин се купува отделно. Широк 50 см, по 5 см по-тесен от плота от всяка страна. Има и бял, сив, черен, син, жълт.",
+    "photo": "alt/a_hood_15.jpg",
+    "shape": {
+     "hood": "slim",
+     "col": "#8a9a85",
+     "fin": ""
+    }
    }
   ],
   "up_floor": [
@@ -2657,6 +3063,182 @@
      "bevel": 1,
      "rough": 0.6
     }
+   },
+   {
+    "name_en": "Engineered oak herringbone",
+    "name_bg": "Трислоен дъб рибена кост",
+    "product_en": "Engineered oak Herringbone 22/6 × 120 × 840 mm (6 mm oak top), 43.5 m² + 5 × 10 kg parquet adhesive",
+    "product_bg": "Трислоен дъб Herringbone 22/6 × 120 × 840 мм (6 мм дъб), 43,5 м² + 5 × 10 кг лепило за паркет",
+    "price_eur": 3335.5,
+    "shop": "ПаркетБГ (parket.bg)",
+    "url": "https://parket.bg/trisloen.php",
+    "color_hex": "#cdb898",
+    "finish": "",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "premium",
+    "look": "pale raw oak, herringbone blocks",
+    "note_en": "Real herringbone, glued down (not floating); 22 mm thick, so doors/thresholds sit ~10 mm higher than with laminate. €73/m² + glue €32/10 kg, +10% cutting waste. Stock and factory finish not shown on the page – call the shop (Sofia).",
+    "note_bg": "Истинска рибена кост, лепи се към замазката (не е плаваща); 22 мм – вратите/праговете остават ~10 мм по-високо от ламинат. €73/м² + лепило €32/10 кг, +10% фира. Наличност и фабрично покритие не са посочени – да се уточни по телефона (София).",
+    "photo": "alt/up_floor_12.jpg",
+    "tex": "alt/up_floor_12_t.jpg",
+    "shape": {
+     "pw": 0.84,
+     "Lmin": 0.12,
+     "Lmax": 0.12,
+     "grain": 14,
+     "knots": 0,
+     "bevel": 1,
+     "rough": 0.6
+    }
+   },
+   {
+    "name_en": "Solid oak herringbone, Natural",
+    "name_bg": "Масивен дъб рибена кост, Natural",
+    "product_en": "Solid Bulgarian oak parquet NATURAL grade 70 × 350 × 20 mm, laid herringbone, 43.5 m² + 5 × 10 kg adhesive",
+    "product_bg": "Масивен български дъбов паркет NATURAL 70 × 350 × 20 мм, редене рибена кост, 43,5 м² + 5 × 10 кг лепило",
+    "price_eur": 2160.57,
+    "shop": "ПаркетБГ (parket.bg)",
+    "url": "https://parket.bg/masiven_parket.php",
+    "color_hex": "#c4a274",
+    "finish": "",
+    "style": [
+     "cozy",
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "classic natural oak herringbone, lacquered or oiled",
+    "note_en": "Unfinished staves: glued, sanded and lacquered/oiled on site (the shop lists laying + sanding + 3 coats at €30.10/m² for straight laying; herringbone costs more). 20 mm thick. €45.99/m². Stock not shown – call.",
+    "note_bg": "Необработен паркет: лепи се, цикли се и се лакира/омаслява на място (магазинът дава €30,10/м² за успоредно редене с циклене и 3 ръце лак; рибената кост е по-скъпа). 20 мм. €45,99/м². Наличността не е посочена – обаждане.",
+    "photo": "alt/up_floor_13.jpg",
+    "shape": {
+     "pw": 0.02,
+     "Lmin": 0.35,
+     "Lmax": 0.35,
+     "grain": 14,
+     "knots": 0,
+     "bevel": 1,
+     "rough": 0.6
+    }
+   },
+   {
+    "name_en": "Solid oak herringbone, Rustic",
+    "name_bg": "Масивен дъб рибена кост, Rustic",
+    "product_en": "Solid Bulgarian oak parquet RUSTIC grade 70 × 350 × 20 mm, laid herringbone, 43.5 m² + 5 × 10 kg adhesive",
+    "product_bg": "Масивен български дъбов паркет RUSTIC 70 × 350 × 20 мм, редене рибена кост, 43,5 м² + 5 × 10 кг лепило",
+    "price_eur": 1899.57,
+    "shop": "ПаркетБГ (parket.bg)",
+    "url": "https://parket.bg/masiven_parket.php",
+    "color_hex": "#a9845a",
+    "finish": "",
+    "style": [
+     "cozy",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "knotty rustic oak herringbone, can be oiled dark",
+    "note_en": "Cheapest real herringbone: filled knots, sapwood, darker streaks. Same on-site sanding/finishing as Natural; a tinted (e.g. smoked) oil is a +€25/m² service at the same shop. €39.99/m². Stock not shown – call.",
+    "note_bg": "Най-евтината истинска рибена кост: фугирани чепове, беловина, тъмни ивици. Цикли се и се обработва на място; цветно (напр. опушено) масло е +€25/м² услуга в същия магазин. €39,99/м². Наличността не е посочена.",
+    "photo": "alt/up_floor_14.jpg",
+    "shape": {
+     "pw": 0.02,
+     "Lmin": 0.35,
+     "Lmax": 0.35,
+     "grain": 14,
+     "knots": 2,
+     "bevel": 1,
+     "rough": 0.6
+    }
+   },
+   {
+    "name_en": "Engineered oak Saddle (dark brown)",
+    "name_bg": "Трислоен дъб Saddle (тъмнокафяв)",
+    "product_en": "Engineered oak Saddle 22/6 × 145 × 1820 mm (6 mm oak top), 41.5 m² + 5 × 10 kg adhesive",
+    "product_bg": "Трислоен дъб Saddle 22/6 × 145 × 1820 мм (6 мм дъб), 41,5 м² + 5 × 10 кг лепило",
+    "price_eur": 2608.5,
+    "shop": "ПаркетБГ (parket.bg)",
+    "url": "https://parket.bg/trisloen.php",
+    "color_hex": "#4e3b2c",
+    "finish": "",
+    "style": [
+     "modern",
+     "cozy",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "deep brown real oak planks",
+    "note_en": "Real-wood dark floor at a mid price (the dark options so far are laminate/vinyl or the €3.9k Haro). Prefinished; best glued. 22 mm thick. €59/m². Stock not shown – call.",
+    "note_bg": "Тъмен под от истинско дърво на средна цена (досегашните тъмни са ламинат/винил или Haro за €3,9 хил.). Фабрично обработен; препоръчва се лепене. 22 мм. €59/м². Наличността не е посочена.",
+    "photo": "alt/up_floor_15.jpg",
+    "tex": "alt/up_floor_15_t.jpg",
+    "shape": {
+     "pw": 1.82,
+     "Lmin": 0.145,
+     "Lmax": 0.145,
+     "grain": 14,
+     "knots": 0,
+     "bevel": 1,
+     "rough": 0.6
+    }
+   },
+   {
+    "name_en": "Engineered oak Black Moon",
+    "name_bg": "Трислоен дъб Black Moon",
+    "product_en": "Engineered oak Black Moon 22/6 × 145 × 1820 mm (6 mm oak top), 41.5 m² + 5 × 10 kg adhesive",
+    "product_bg": "Трислоен дъб Black Moon 22/6 × 145 × 1820 мм (6 мм дъб), 41,5 м² + 5 × 10 кг лепило",
+    "price_eur": 2608.5,
+    "shop": "ПаркетБГ (parket.bg)",
+    "url": "https://parket.bg/trisloen.php",
+    "color_hex": "#262321",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "near-black real oak, visible grain",
+    "note_en": "Real-wood version of the black floor (instead of black laminate). Prefinished; best glued. 22 mm thick. €59/m². Stock not shown – call.",
+    "note_bg": "Черен под от истинско дърво (вместо черен ламинат). Фабрично обработен; препоръчва се лепене. 22 мм. €59/м². Наличността не е посочена.",
+    "photo": "alt/up_floor_16.jpg",
+    "shape": {
+     "pw": 1.82,
+     "Lmin": 0.145,
+     "Lmax": 0.145,
+     "grain": 14,
+     "knots": 0,
+     "bevel": 1,
+     "rough": 0.6
+    }
+   },
+   {
+    "name_en": "Tarkett Salsa Nordic White oak",
+    "name_bg": "Tarkett Salsa избелен дъб",
+    "product_en": "Tarkett Salsa engineered oak Nordic White, click, 41.5 m² + same Superior Sound underlay (€237.12)",
+    "product_bg": "Трислоен паркет Tarkett Salsa Дъб Nordic White (избелен), клик, 41,5 м² + същата подложка Superior Sound (€237,12)",
+    "price_eur": 1807.07,
+    "shop": "ПаркетБГ (parket.bg)",
+    "url": "https://parket.bg/trisloen.php",
+    "color_hex": "#d8cbbb",
+    "finish": "",
+    "style": [
+     "minimal"
+    ],
+    "tier": "budget",
+    "look": "whitewashed light real oak",
+    "note_en": "Cheapest real-wood light floor; floating click like the current laminate. €37.83/m². Stock not shown on the page – call.",
+    "note_bg": "Най-евтиният светъл под от истинско дърво; плаващ, клик, като сегашния ламинат. €37,83/м². Наличността не е посочена – обаждане.",
+    "photo": "alt/up_floor_17.jpg",
+    "shape": {
+     "pw": 0.2,
+     "Lmin": 1.4,
+     "Lmax": 1.4,
+     "grain": 14,
+     "knots": 0,
+     "bevel": 1,
+     "rough": 0.6
+    }
    }
   ],
   "m_skirting": [
@@ -2901,6 +3483,129 @@
      "h": 0.07,
      "top": 1
     }
+   },
+   {
+    "name_en": "Tall primed MDF, painted wall colour",
+    "name_bg": "Висок грундиран MDF перваз в цвета на стената",
+    "product_en": "Profiles and more FU140L primed MDF skirting 2400 × 19 × 140 mm, 11 pcs = 26.4 m",
+    "product_bg": "MDF перваз Profiles and more FU140L, грундиран, 2400 × 19 × 140 мм, 11 бр. = 26,4 м",
+    "price_eur": 219.45,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/mdf-pervaz-profiles-and-more-fu140l/p/7495",
+    "color_hex": "#f2f1ec",
+    "finish": "",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "tall flat skirting painted like the wall",
+    "note_en": "14 cm tall, primed for painting in the wall colour so it disappears. Clip-fixed. 18 in stock.",
+    "note_bg": "Висок 14 см, грундиран за боядисване в цвета на стената – „изчезва“. Монтаж с клипси. 18 бр. в наличност.",
+    "photo": "alt/m_skirting_11.jpg",
+    "shape": {
+     "thick": 0.016,
+     "h": 0.14,
+     "top": 0
+    }
+   },
+   {
+    "name_en": "Brushed-steel look skirting",
+    "name_bg": "Перваз инокс визия",
+    "product_en": "Logoclic K58D INOX MDF skirting 2600 × 19 × 58 mm, 11 pcs = 28.6 m",
+    "product_bg": "MDF перваз Logoclic K58D INOX, 2600 × 19 × 58 мм, 11 бр. = 28,6 м",
+    "price_eur": 142.45,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/mdf-pervaz-logoclic-k58d-inox/p/31436",
+    "color_hex": "#a7a9aa",
+    "finish": "",
+    "style": [
+     "minimal",
+     "modern"
+    ],
+    "tier": "budget",
+    "look": "slim brushed-metal line",
+    "note_en": "Aluminium look (foil on MDF, not real metal); cable channel behind. 23 in stock. No other real flush/shadow-gap aluminium skirting found in BG shops beyond the vrati-yukka one already listed.",
+    "note_bg": "Визия алуминий (фолио върху MDF, не е метал); има канал за кабели. 23 бр. в наличност. Друг истински скрит алуминиев перваз освен вече описания от vrati-yukka не намерих.",
+    "photo": "alt/m_skirting_12.jpg",
+    "shape": {
+     "thick": 0.016,
+     "h": 0.058,
+     "top": 0
+    }
+   },
+   {
+    "name_en": "Wood skirting, natural oak",
+    "name_bg": "Дървен перваз, натурален дъб",
+    "product_en": "Tarkett wooden skirting, natural oak, 27 m (sold per metre)",
+    "product_bg": "Дървен перваз Tarkett, дъб натурален, 27 м (продава се на метър)",
+    "price_eur": 164.16,
+    "shop": "ПаркетБГ (parket.bg)",
+    "url": "https://parket.bg/pervazi.php",
+    "color_hex": "#c9a06c",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "real wood oak skirting",
+    "note_en": "Real wood skirting to match an oak floor; €6.08/m. Height not stated on the page (ask); stock not shown – call.",
+    "note_bg": "Истински дървен перваз към дъбов под; €6,08/м. Височината не е посочена (да се пита); наличността не е посочена.",
+    "photo": "alt/m_skirting_13.jpg",
+    "shape": {
+     "thick": 0.016,
+     "h": 0.07,
+     "top": 0
+    }
+   },
+   {
+    "name_en": "Wood skirting, Nordic oak",
+    "name_bg": "Дървен перваз, дъб Нордик",
+    "product_en": "Tarkett wooden skirting, Nordic (whitewashed) oak, 27 m (sold per metre)",
+    "product_bg": "Дървен перваз Tarkett, дъб Нордик (избелен), 27 м (продава се на метър)",
+    "price_eur": 164.16,
+    "shop": "ПаркетБГ (parket.bg)",
+    "url": "https://parket.bg/pervazi.php",
+    "color_hex": "#ddd2c2",
+    "finish": "",
+    "style": [
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "pale whitewashed wood",
+    "note_en": "Pairs with a light/whitewashed floor; €6.08/m. Height not stated (ask); stock not shown – call.",
+    "note_bg": "Към светъл/избелен под; €6,08/м. Височината не е посочена; наличността не е посочена.",
+    "photo": "alt/m_skirting_14.jpg",
+    "shape": {
+     "thick": 0.016,
+     "h": 0.07,
+     "top": 0
+    }
+   },
+   {
+    "name_en": "Wood skirting, wenge",
+    "name_bg": "Дървен перваз, венге",
+    "product_en": "Tarkett wooden skirting, wenge, 27 m (sold per metre)",
+    "product_bg": "Дървен перваз Tarkett, венге, 27 м (продава се на метър)",
+    "price_eur": 164.16,
+    "shop": "ПаркетБГ (parket.bg)",
+    "url": "https://parket.bg/pervazi.php",
+    "color_hex": "#3a2a22",
+    "finish": "",
+    "style": [
+     "sauna",
+     "modern"
+    ],
+    "tier": "mid",
+    "look": "dark real-wood skirting",
+    "note_en": "Dark real wood for the sauna look / dark floor; €6.08/m. Height not stated (ask); stock not shown – call.",
+    "note_bg": "Тъмно истинско дърво за сауна визия / тъмен под; €6,08/м. Височината не е посочена; наличността не е посочена.",
+    "photo": "alt/m_skirting_15.jpg",
+    "shape": {
+     "thick": 0.016,
+     "h": 0.07,
+     "top": 0
+    }
    }
   ],
   "m_led": [
@@ -3100,6 +3805,83 @@
      "glow": "#ffb060",
      "wide": 1,
      "boost": 1
+    }
+   },
+   {
+    "name_en": "Dim-to-warm COB 2700→2200 K",
+    "name_bg": "COB лента dim-to-warm 2700→2200 K",
+    "product_en": "Led Labs PRO 3Y 16-2398-01 COB 24 V, 12.6 W/m, dim-to-warm 2700–2200 K, CRI90, 3 rolls + 5 × TEKKNI SKAVE black recessed profile 2.02 m + 3 drivers",
+    "product_bg": "Led Labs PRO 3Y 16-2398-01 COB 24 V, 12,6 W/м, dim-to-warm 2700–2200 K, CRI90, 3 ролки + 5 × черен профил за вграждане TEKKNI SKAVE 2,02 м + 3 захранвания",
+    "price_eur": 613.76,
+    "shop": "LED-Zona",
+    "url": "https://www.led-zona.bg/p/profesionalna-cob-led-lenta-24vdc-12-6w-m-2800-led-m-1080lm-cri90-ip20-dim-to-warm-2700-2200k-led-labs-16-2398-01/",
+    "color_hex": "#f3b877",
+    "finish": "",
+    "style": [
+     "cozy",
+     "sauna",
+     "modern"
+    ],
+    "tier": "premium",
+    "look": "candle-warm when dimmed, dotless line",
+    "note_en": "Premium line (5-year warranty): turns warmer as it dims, like halogen. €162.58 per roll – the page does not state the roll length (assumed 5 m, check). 63 W per 5 m exceeds the 60 W drivers – use 75–100 W ones (+ a few €). In stock.",
+    "note_bg": "Професионална серия (5 г. гаранция): при намаляване светлината става по-топла, като халоген. €162,58 за ролка – дължината не е посочена (приемам 5 м, да се провери). 63 W на 5 м надвишава 60 W захранване – нужни 75–100 W (+ няколко €). В наличност.",
+    "photo": "alt/m_led_9.jpg",
+    "shape": {
+     "glow": "#ffd9a8",
+     "wide": 1,
+     "boost": 1.2
+    }
+   },
+   {
+    "name_en": "2700 K strip in aluminium profiles",
+    "name_bg": "Лента 2700 K в алуминиеви профили",
+    "product_en": "Ledvance LS V-1000/827 24 V 9 W/m 2700 K, 3 × 5 m + 5 × TEKKNI SKAVE 38-4690-20 silver anodised recessed profile 2.02 m, frozen opal + 3 drivers",
+    "product_bg": "Ledvance LS V-1000/827 24 V 9 W/м 2700 K, 3 × 5 м + 5 × сребрист анодиран профил за вграждане TEKKNI SKAVE 38-4690-20, 2,02 м, опал + 3 захранвания",
+    "price_eur": 241.04,
+    "shop": "LED-Zona",
+    "url": "https://www.led-zona.bg/p/aluminiev-led-profil-za-vgrazhdane-tekkni-skave-38-4690-20-srebrist-anodiziran-2-02-m-opal-kapak-frozen/",
+    "color_hex": "#f3c98e",
+    "finish": "",
+    "style": [
+     "minimal",
+     "modern"
+    ],
+    "tier": "mid",
+    "look": "warm line in plain aluminium frames",
+    "note_en": "Same Ledvance 2700 K strip as an existing option but in natural (silver) aluminium recessed profiles instead of black – suits white ceilings. Profile €15.85 each, in stock.",
+    "note_bg": "Същата лента Ledvance 2700 K, но в естествени (сребристи) алуминиеви профили за вграждане вместо черни – подхожда на бял таван. Профил €15,85/бр., в наличност.",
+    "photo": "alt/m_led_10.jpg",
+    "shape": {
+     "glow": "#ffd9a8",
+     "wide": 1,
+     "boost": 1
+    }
+   },
+   {
+    "name_en": "Budget 2700 K COB, black surface profiles",
+    "name_bg": "Евтина COB 2700 K, черни профили",
+    "product_en": "Optonica 4974 COB 12 V, 12 W/m, 2700 K, 8 mm, 3 × 5 m + 5 × TEKKNI HELSE 38-0441-20 black anodised surface profile 2 m, frozen + 3 drivers",
+    "product_bg": "Optonica 4974 COB 12 V, 12 W/м, 2700 K, 8 мм, 3 × 5 м + 5 × черен анодиран профил за открит монтаж TEKKNI HELSE 38-0441-20, 2 м, матиран + 3 захранвания",
+    "price_eur": 174.46,
+    "shop": "LED-Zona",
+    "url": "https://www.led-zona.bg/p/cob-led-lenta-12vdc-optonica-4974-12w-m-2700k-ip20-1200lm-m-8mm/",
+    "color_hex": "#f2c07c",
+    "finish": "",
+    "style": [
+     "cozy",
+     "sauna",
+     "modern"
+    ],
+    "tier": "budget",
+    "look": "warm dotless line, black frames",
+    "note_en": "Cheapest true 2700 K COB found. It is 12 V, so it needs 12 V drivers (priced here like the 24 V ones, ~€14 each – check) and runs should stay ≤ 5 m. Surface profiles – no plasterboard groove needed. In stock.",
+    "note_bg": "Най-евтината COB 2700 K. Лентата е 12 V – нужни са 12 V захранвания (тук сметнати като 24 V, ~€14/бр. – да се провери), участъци ≤ 5 м. Профили за открит монтаж – без канал в гипсокартона. В наличност.",
+    "photo": "alt/m_led_11.jpg",
+    "shape": {
+     "glow": "#ffd9a8",
+     "wide": 1,
+     "boost": 1.2
     }
    }
   ],
@@ -3361,6 +4143,86 @@
     "shape": {
      "frame": "#1c1c1c",
      "insert": "#1c1c1c",
+     "size": 0.086,
+     "border": 0.012,
+     "gloss": 0
+    }
+   },
+   {
+    "finish": "black",
+    "name_en": "Lux-on glass touch, black",
+    "name_bg": "Lux-on стъклени сензорни, черни",
+    "product_en": "Lux-on touch range, black crystal glass: 2 × touch dimmer 500 (€23.45) + 2-gang touch switch 1000-2 (€23.45), each with black glass panel (€4.55) and 1-gang crystal frame (€5.55); rest of ~30 points estimated",
+    "product_bg": "Lux-on сензорна серия, черно кристално стъкло: 2 × сензорен димер 500 (€23,45) + двоен сензорен ключ 1000-2 (€23,45), всеки с черен стъклен панел (€4,55) и единична кристална рамка (€5,55); останалите ~30 точки по оценка",
+    "price_eur": 270.65,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/kristalna-ramka-za-senzoren-klyuch-lux-on-black-1/p/173625",
+    "color_hex": "#141414",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "black glass touch plates",
+    "note_en": "In stock. Dimmers and 2-gang €100.65; the €90 for sockets/frames is kept, plus ≈ €80 for crystal frames on the other ~20 boxes (€5.55–24.95 each). Touch modules: check they suit the LED drivers (Lux-on sells an LED adapter, €3.05).",
+    "note_bg": "Налично. Димери и двоен ключ €100,65; €90 за контакти/рамки остават, плюс ≈ €80 за кристални рамки на другите ~20 кутии (€5,55–24,95 бр.). Сензорни модули: проверете дали вървят с LED захранванията (Lux-on има LED адаптер, €3,05).",
+    "photo": "alt/m_switch_11.jpg",
+    "shape": {
+     "frame": "#141414",
+     "insert": "#141414",
+     "size": 0.086,
+     "border": 0.012,
+     "gloss": 0
+    }
+   },
+   {
+    "finish": "white",
+    "name_en": "Lux-on glass touch, white",
+    "name_bg": "Lux-on стъклени сензорни, бели",
+    "product_en": "Lux-on touch range, white crystal glass: 2 × touch dimmer 500 (€23.45) + 2-gang touch switch 1000-2 (€23.45), each with white glass panel (€4.55) and 1-gang crystal frame (€5.55); rest of ~30 points estimated",
+    "product_bg": "Lux-on сензорна серия, бяло кристално стъкло: 2 × сензорен димер 500 (€23,45) + двоен сензорен ключ 1000-2 (€23,45), всеки с бял стъклен панел (€4,55) и единична кристална рамка (€5,55); останалите ~30 точки по оценка",
+    "price_eur": 270.65,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/kristalna-ramka-za-senzoren-klyuch-lux-on-white-1/p/173622",
+    "color_hex": "#f4f4f2",
+    "style": [
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "white glass touch plates",
+    "note_en": "In stock. Same build-up as the black set: €100.65 + €90 estimate + ≈ €80 for crystal frames. White glass shows fingerprints less than black.",
+    "note_bg": "Налично. Същото като черния комплект: €100,65 + €90 оценка + ≈ €80 за кристални рамки. Бялото стъкло показва по-малко отпечатъци от черното.",
+    "photo": "alt/m_switch_12.jpg",
+    "shape": {
+     "frame": "#f4f4f2",
+     "insert": "#f4f4f2",
+     "size": 0.086,
+     "border": 0.012,
+     "gloss": 0
+    }
+   },
+   {
+    "finish": "black",
+    "name_en": "Schneider Sedna, dark glass",
+    "name_bg": "Schneider Sedna, тъмно стъкло",
+    "product_en": "Schneider Sedna Design anthracite mechanisms (Bauhaus: 2 × LED rotary dimmer SDD114501 €71, 2-gang SDD114105 €7.35) + Sedna Elements dark-glass frames SDD361801 (Solislux, €8.80 each); rest of ~30 points estimated",
+    "product_bg": "Schneider Sedna Design механизми антрацит (Bauhaus: 2 × LED ротационен димер SDD114501 €71, сериен ключ SDD114105 €7,35) + рамки Sedna Elements тъмно стъкло SDD361801 (Solislux, €8,80 бр.); останалите ~30 точки по оценка",
+    "price_eur": 384.35,
+    "shop": "Bauhaus + Solislux",
+    "url": "https://bauhaus.bg/led-rotacionen-dimer-schneider-electric-sedna-design-elements-sdd114501/p/136133",
+    "color_hex": "#202224",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "real dark-glass frames, anthracite inserts",
+    "note_en": "Mechanisms in stock at Bauhaus; glass frames from solislux.eu (stock not shown, -10% now). €149.35 + €90 estimate + ≈ €145 for dark-glass frames on ~20 boxes. Two shops; the same frames come in clear glass, smoked glass and stone.",
+    "note_bg": "Механизмите са налични в Bauhaus; стъклените рамки са от solislux.eu (наличността не е показана, сега -10%). €149,35 + €90 оценка + ≈ €145 за рамки от тъмно стъкло на ~20 кутии. Два магазина; същите рамки има и в прозрачно, опушено стъкло и камък.",
+    "photo": "alt/m_switch_13.jpg",
+    "shape": {
+     "frame": "#202224",
+     "insert": "#202224",
      "size": 0.086,
      "border": 0.012,
      "gloss": 0
@@ -4485,6 +5347,227 @@
      "leg": "#c8a77e",
      "legH": 0.1
     }
+   },
+   {
+    "name_en": "Sofa, cognac faux leather, compact",
+    "name_bg": "Диван, коняк еко кожа, компактен",
+    "product_en": "Scandic Copenhagen 2.5-seat, light-brown (cognac) faux leather, 164 × 88 cm, black legs",
+    "product_bg": "Scandic Copenhagen 2,5-местен, светлокафява (коняк) изкуствена кожа, 164 × 88 см, черни крака",
+    "price_eur": 765.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/svetlokafav-divan-ot-izkustvena-koza-164-cm-copenhagen-scandic",
+    "color_hex": "#9a5a30",
+    "finish": "",
+    "style": [
+     "cozy",
+     "modern"
+    ],
+    "tier": "premium",
+    "look": "cognac vintage-look faux leather, square arms",
+    "note_en": "The cognac gap: 36 cm shorter than the current 200 cm sofa, so it fits easily (seats 2–3); in stock (>5)",
+    "note_bg": "Коняк вариантът: с 36 см по-къс от сегашния 200 см диван, събира се лесно (2–3 места); наличен (>5 бр.)",
+    "photo": "alt/up_sofa_12.jpg",
+    "shape": {
+     "w": 1.64,
+     "d": 0.88,
+     "back": 0.85,
+     "arm": "square",
+     "leg": "#2a2018",
+     "legH": 0.1
+    }
+   },
+   {
+    "name_en": "Sofa, cognac faux leather",
+    "name_bg": "Диван, коняк еко кожа",
+    "product_en": "Scandic Rate 3-seat, brown (cognac) faux leather, 216 × 90 cm, black metal legs",
+    "product_bg": "Scandic Rate 3-местен, кафява (коняк) изкуствена кожа, 216 × 90 см, черни метални крака",
+    "price_eur": 846.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/kafav-divan-ot-izkustvena-koza-216-cm-rate-scandic",
+    "color_hex": "#a5643c",
+    "finish": "",
+    "style": [
+     "cozy",
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "cognac leather-look, slim arms, black legs",
+    "note_en": "Full 3-seat cognac look, but 16 cm wider and 10 cm deeper than the current sofa – check the wall length; last pieces",
+    "note_bg": "Истински 3-местен в коняк, но с 16 см по-широк и 10 см по-дълбок от сегашния – проверете стената; последни бройки",
+    "photo": "alt/up_sofa_13.jpg",
+    "shape": {
+     "w": 2.15,
+     "d": 0.9,
+     "back": 0.85,
+     "arm": "square",
+     "leg": "#2a2018",
+     "legH": 0.1
+    }
+   },
+   {
+    "name_en": "Sofa bed, cognac faux leather",
+    "name_bg": "Разтегателен диван, коняк еко кожа",
+    "product_en": "Støraa Tyne click-clack sofa bed, cognac-brown faux leather, 222 × 83 cm",
+    "product_bg": "Støraa Tyne разтегателен диван (клик-клак), кафяв коняк изкуствена кожа, 222 × 83 см",
+    "price_eur": 769.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/pozichionirane-sgavaem-divan-ot-izkustvena-kozha-v-chvyat-kafyav-konyak-222-chm-tyne-storaa",
+    "color_hex": "#a8683a",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "premium",
+    "look": "buttoned chesterfield-style back, turned legs",
+    "note_en": "Cognac and doubles as a guest bed, but 22 cm wider than now (depth 83 fits); delivery after 19 Jan 2027",
+    "note_bg": "Коняк и става на легло за гости, но е с 22 см по-широк (дълбочина 83 се побира); доставка след 19.01.2027",
+    "photo": "alt/up_sofa_14.jpg",
+    "shape": {
+     "w": 2.15,
+     "d": 0.83,
+     "back": 0.85,
+     "arm": "flared",
+     "leg": "#2a2018",
+     "legH": 0.1
+    }
+   },
+   {
+    "name_en": "Sofa, white, budget",
+    "name_bg": "Диван, бял, бюджетен",
+    "product_en": "IKEA KLIPPAN 2-seat sofa, white cover, 180 × 88 cm",
+    "product_bg": "IKEA KLIPPAN 2-местен диван, бял калъф, 180 × 88 см",
+    "price_eur": 272.67,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/klippan-2-mesten-divan/89625202/",
+    "color_hex": "#eeece6",
+    "finish": "",
+    "style": [
+     "minimal"
+    ],
+    "tier": "budget",
+    "look": "boxy white, low back, washable cover",
+    "note_en": "Cheapest cream/white option; 20 cm shorter than now, low 66 cm back; cover comes off for washing",
+    "note_bg": "Най-евтиният бял/кремав вариант; с 20 см по-къс, ниска облегалка 66 см; калъфът се сваля за пране",
+    "photo": "alt/up_sofa_15.jpg",
+    "shape": {
+     "w": 1.8,
+     "d": 0.88,
+     "back": 0.78,
+     "arm": "flared",
+     "leg": "#2a2018",
+     "legH": 0.04
+    }
+   },
+   {
+    "name_en": "Sofa, cream bouclé",
+    "name_bg": "Диван, кремаво букле",
+    "product_en": "Bonami Selection Patti 3-seat, beige bouclé, 215 cm wide",
+    "product_bg": "Bonami Selection Patti 3-местен, бежово букле, 215 см",
+    "price_eur": 1461.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/bezov-divan-ot-plat-boucle-215-cm-patti-bonami-selection",
+    "color_hex": "#e3dccd",
+    "finish": "",
+    "style": [
+     "cozy",
+     "minimal"
+    ],
+    "tier": "premium",
+    "look": "soft cream bouclé, rounded arms, oak legs",
+    "note_en": "The bouclé option; 15 cm wider and ~100 cm deep (the same model in grey is 103 cm) – needs more room than the current one; in stock",
+    "note_bg": "Вариантът с букле; с 15 см по-широк и ~100 см дълбок (същият модел в сиво е 103 см) – иска повече място; наличен",
+    "photo": "alt/up_sofa_16.jpg",
+    "shape": {
+     "w": 2.0,
+     "d": 0.88,
+     "back": 0.85,
+     "arm": "soft",
+     "leg": "#2a2018",
+     "legH": 0.1
+    }
+   },
+   {
+    "name_en": "Sofa bed, forest green",
+    "name_bg": "Разтегателен диван, тъмнозелен",
+    "product_en": "Miuform Simon 3-seat sofa bed, green fabric, 207 × 90 cm",
+    "product_bg": "Miuform Simon 3-местен разтегателен диван, зелен текстил, 207 × 90 см",
+    "price_eur": 1169.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/zelen-raztegatelen-divan-207-chm-simon-miuform",
+    "color_hex": "#3e4a38",
+    "finish": "",
+    "style": [
+     "cozy",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "deep green, folded-blanket arms, wood legs",
+    "note_en": "Nearly the same footprint as now (+7 cm wide, +10 cm deep) and opens into a bed; delivery after 5 Feb 2027",
+    "note_bg": "Почти същите размери (+7 см ширина, +10 см дълбочина) и става на легло; доставка след 05.02.2027",
+    "photo": "alt/up_sofa_17.jpg",
+    "shape": {
+     "w": 2.07,
+     "d": 0.9,
+     "back": 0.85,
+     "arm": "flared",
+     "leg": "#2a2018",
+     "legH": 0.1
+    }
+   },
+   {
+    "name_en": "Sofa, olive green, compact",
+    "name_bg": "Диван, маслиненозелен, компактен",
+    "product_en": "JYSK BREDAL 2.5-seat, olive flat-weave / oak legs, 169 × 81 cm",
+    "product_bg": "JYSK BREDAL 2,5-местен, маслиненозелена плоска тъкан / дъбови крака, 169 × 81 см",
+    "price_eur": 369.0,
+    "shop": "JYSK",
+    "url": "https://jysk.bg/dnevna/divani/divan-bredal-25-mesten-cvyat-maslina-db",
+    "color_hex": "#5a5e45",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "olive high-back settee on oak legs",
+    "note_en": "Mid-price green; smaller (169 cm) and more upright than a lounge sofa – a 2.5-seat settee, not a 3-seat",
+    "note_bg": "Зелен в средна цена; по-малък (169 см) и по-изправен – 2,5-местен, не 3-местен",
+    "photo": "alt/up_sofa_18.jpg",
+    "shape": {
+     "w": 1.69,
+     "d": 0.81,
+     "back": 0.85,
+     "arm": "flared",
+     "leg": "#2a2018",
+     "legH": 0.1
+    }
+   },
+   {
+    "name_en": "Sofa bed, rust velvet",
+    "name_bg": "Разтегателен диван, ръждив велур",
+    "product_en": "Bonami Selection Tori 3-seat sofa bed, orange-rust velour, 218 × 102 cm",
+    "product_bg": "Bonami Selection Tori 3-местен разтегателен диван, оранжево-ръждив велур, 218 × 102 см",
+    "price_eur": 1190.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/oranzev-veluren-raztegatelen-divan-218-cm-tori-bonami-selection",
+    "color_hex": "#a4552c",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "premium",
+    "look": "rust/terracotta velour, oak legs",
+    "note_en": "The rust/terracotta option; 18 cm wider and 102 cm deep (22 cm deeper than now); last pieces",
+    "note_bg": "Ръждив/теракота вариант; с 18 см по-широк и 102 см дълбок (+22 см); последни бройки",
+    "photo": "alt/up_sofa_19.jpg",
+    "shape": {
+     "w": 2.15,
+     "d": 1.0,
+     "back": 0.85,
+     "arm": "flared",
+     "leg": "#2a2018",
+     "legH": 0.1
+    }
    }
   ],
   "f_bench": [
@@ -4726,6 +5809,180 @@
      "w": 1.6,
      "doors": 1,
      "float": 1
+    }
+   },
+   {
+    "name_en": "Low TV bench, walnut",
+    "name_bg": "Нисък ТВ шкаф, орех",
+    "product_en": "Kalune Design Paris TV bench, dark walnut décor, 160 × 40 × 25 cm, 2 drawers",
+    "product_bg": "Kalune Design Paris ТВ шкаф, декор тъмен орех, 160 × 40 × 25 см, 2 чекмеджета",
+    "price_eur": 127.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/masa-za-televizor-ot-dekor-ot-oreh-v-tamno-estestven-chvyat-160x40x25-chm-paris-kalune-design",
+    "color_hex": "#5c3a24",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "budget",
+    "look": "very low walnut box on splayed legs",
+    "note_en": "Floor-standing, same 160 × 40 footprint, very low (25 cm) – TV sits low; delivery after 18 Jan 2027",
+    "note_bg": "Стои на пода, същите 160 × 40, много нисък (25 см) – телевизорът е ниско; доставка след 18.01.2027",
+    "photo": "alt/f_bench_11.jpg",
+    "shape": {
+     "w": 1.6,
+     "doors": 1,
+     "leg": "#222222"
+    }
+   },
+   {
+    "name_en": "TV bench, walnut + black legs",
+    "name_bg": "ТВ шкаф, орех + черни крака",
+    "product_en": "Bonami Essentials Auri TV bench, dark walnut décor, 160 × 40 × 55 cm, black legs",
+    "product_bg": "Bonami Essentials Auri ТВ шкаф, декор тъмен орех, 160 × 40 × 55 см, черни крака",
+    "price_eur": 320.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/masa-za-televizor-ot-dekor-ot-oreh-v-tamno-estestven-chvyat-160x55x40-chm-auri-bonami-essentials",
+    "color_hex": "#5a3a25",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna",
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "walnut doors, open middle, black steel base",
+    "note_en": "Same width and depth as the current JÄTTESTA, floor-standing; delivery after 26 Jan 2027",
+    "note_bg": "Същата ширина и дълбочина като сегашния JÄTTESTA, стои на пода; доставка след 26.01.2027",
+    "photo": "alt/f_bench_12.jpg",
+    "shape": {
+     "w": 1.6,
+     "doors": 1,
+     "leg": "#222222"
+    }
+   },
+   {
+    "name_en": "TV bench, fluted oak",
+    "name_bg": "ТВ шкаф, дъб с релефни врати",
+    "product_en": "Bonami Essentials Monica TV bench, oak décor with fluted doors, 160 × 40 × 55 cm, black legs",
+    "product_bg": "Bonami Essentials Monica ТВ шкаф, дъбов декор с релефни (рифелни) врати, 160 × 40 × 55 см, черни крака",
+    "price_eur": 298.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/masa-za-televizor-ot-dekor-ot-dab-v-estestven-chvyat-160x55x40-chm-monicha-bonami-essentials",
+    "color_hex": "#c49a62",
+    "finish": "",
+    "style": [
+     "cozy",
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "light oak, vertical ribbed doors, black frame",
+    "note_en": "Ribbed fronts in light oak; same 160 × 40 footprint, floor-standing; delivery after 26 Jan 2027",
+    "note_bg": "Рифелни врати в светъл дъб; същите 160 × 40, стои на пода; доставка след 26.01.2027",
+    "photo": "alt/f_bench_13.jpg",
+    "shape": {
+     "w": 1.6,
+     "doors": 1,
+     "fluted": 1,
+     "leg": "#222222"
+    }
+   },
+   {
+    "name_en": "TV bench, oak slats + black",
+    "name_bg": "ТВ шкаф, дъбови ламели + черно",
+    "product_en": "Woodman Stripe TV bench, oak slatted doors / black body, 150 × 40 × 52 cm",
+    "product_bg": "Woodman Stripe ТВ шкаф, врати с дъбови ламели / черен корпус, 150 × 40 × 52 см",
+    "price_eur": 619.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/masicka-za-televizor-stripe-woodman",
+    "color_hex": "#2a2622",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "black cabinet, horizontal oak slats",
+    "note_en": "Sauna-like slatted fronts on black; 10 cm narrower than now; delivery after 26 Jan 2027",
+    "note_bg": "Ламелни врати като в сауна върху черно; с 10 см по-тесен; доставка след 26.01.2027",
+    "photo": "alt/f_bench_14.jpg",
+    "shape": {
+     "w": 1.5,
+     "doors": 1
+    }
+   },
+   {
+    "name_en": "TV bench, fluted mango wood",
+    "name_bg": "ТВ шкаф, рифелно манго",
+    "product_en": "MOME Curve TV bench, solid mango, fluted drawers, rounded ends, 160 × 40 × 45 cm, black frame",
+    "product_bg": "MOME Curve ТВ шкаф, масивно манго, рифелни чекмеджета, заоблени краища, 160 × 40 × 45 см, черна рамка",
+    "price_eur": 734.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/masa-za-televizor-ot-masivno-mango-v-estestven-chvyat-160x45x40-chm-curve-mome",
+    "color_hex": "#8a5a36",
+    "finish": "",
+    "style": [
+     "cozy",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "warm fluted solid wood on thin black frame",
+    "note_en": "Solid wood, fluted fronts, same footprint, low 45 cm; delivery after 26 Jan 2027",
+    "note_bg": "Масивно дърво, рифелни чела, същите размери, нисък 45 см; доставка след 26.01.2027",
+    "photo": "alt/f_bench_15.jpg",
+    "shape": {
+     "w": 1.6,
+     "doors": 1,
+     "fluted": 1
+    }
+   },
+   {
+    "name_en": "TV bench, white gloss",
+    "name_bg": "ТВ шкаф, бял гланц",
+    "product_en": "IKEA BYÅS TV bench, high-gloss white, 160 × 42 × 45 cm",
+    "product_bg": "IKEA BYÅS ТВ шкаф, бял гланц, 160 × 42 × 45 см",
+    "price_eur": 104.29,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/byas-tv-shkaf-160x42x45-sm-glants-byalo/80227797/",
+    "color_hex": "#f4f4f2",
+    "finish": "",
+    "style": [
+     "minimal"
+    ],
+    "tier": "budget",
+    "look": "plain white gloss, 2 drawers, steel legs",
+    "note_en": "Budget white, same width; floor-standing on legs; in stock",
+    "note_bg": "Бюджетен бял, същата ширина; стои на крака на пода; наличен",
+    "photo": "alt/f_bench_16.jpg",
+    "shape": {
+     "w": 1.6,
+     "doors": 1,
+     "leg": "#222222"
+    }
+   },
+   {
+    "name_en": "Low TV bench, natural oak, oval",
+    "name_bg": "Нисък ТВ шкаф, натурален дъб, овал",
+    "product_en": "JYSK SNESLEV TV bench, natural oak look, 1 shelf, 144 × 44 × 41 cm",
+    "product_bg": "JYSK SNESLEV ТВ шкаф, натурален дъб, 1 рафт, 144 × 44 × 41 см",
+    "price_eur": 109.0,
+    "shop": "JYSK",
+    "url": "https://jysk.bg/dnevna/tv-shkafove/tv-shkaf-sneslev-1-raft-cvyat-naturalen-db-0",
+    "color_hex": "#cfa978",
+    "finish": "",
+    "style": [
+     "cozy",
+     "minimal"
+    ],
+    "tier": "budget",
+    "look": "oval light oak, open shelf, rod sides",
+    "note_en": "Low (41 cm) open oak bench, 16 cm narrower than now; no doors, so cables show",
+    "note_bg": "Нисък (41 см) отворен шкаф в дъб, с 16 см по-тесен; без врати – кабелите се виждат",
+    "photo": "alt/f_bench_17.jpg",
+    "shape": {
+     "w": 1.44,
+     "doors": 1
     }
    }
   ],
@@ -4974,6 +6231,117 @@
      "style": "x",
      "top": "#8a6a48",
      "frame": "#151515"
+    }
+   },
+   {
+    "name_en": "Round coffee table, travertine look",
+    "name_bg": "Кръгла маса за кафе, травертин",
+    "product_en": "JYSK NIELSHAVE coffee table Ø 70 cm, travertine-look melamine, 45 cm high",
+    "product_bg": "JYSK NIELSHAVE маса за кафе Ø 70 см, меламин с вид травертин, височина 45 см",
+    "price_eur": 37.5,
+    "shop": "JYSK",
+    "url": "https://jysk.bg/dnevna/masichki-za-kafe/masa-za-kafe-nielshave-o70-cvyat-travertin",
+    "color_hex": "#d8c8b0",
+    "finish": "",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "round, beige travertine look, low",
+    "note_en": "Does NOT lift – fixed at 45 cm, so no eating at the sofa; round Ø 70 is smaller than the current 100 × 50",
+    "note_bg": "НЕ се повдига – фиксирана на 45 см, не става за хранене; кръгла Ø 70, по-малка от сегашната 100 × 50",
+    "photo": "alt/up_table_10.jpg",
+    "shape": {
+     "L": 1.1,
+     "W": 0.6,
+     "H": 0.5,
+     "style": "box",
+     "top": "#d8c8b0",
+     "frame": "#d8c8b0"
+    }
+   },
+   {
+    "name_en": "Round coffee table, dark oak",
+    "name_bg": "Кръгла маса за кафе, тъмен дъб",
+    "product_en": "JYSK SPODSBJERG coffee table Ø 67 cm, dark oak look, 42 cm high",
+    "product_bg": "JYSK SPODSBJERG маса за кафе Ø 67 см, тъмен дъб, височина 42 см",
+    "price_eur": 65.0,
+    "shop": "JYSK",
+    "url": "https://jysk.bg/dnevna/masichki-za-kafe/masa-za-kafe-spodsbjerg-o67-cvyat-tmen-db",
+    "color_hex": "#4a3426",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "budget",
+    "look": "round dark oak drum",
+    "note_en": "Does NOT lift (42 cm fixed); round, dark wood, soft edges",
+    "note_bg": "НЕ се повдига (42 см); кръгла, тъмно дърво, меки ръбове",
+    "photo": "alt/up_table_11.jpg",
+    "shape": {
+     "L": 1.1,
+     "W": 0.6,
+     "H": 0.5,
+     "style": "box",
+     "top": "#4a3426",
+     "frame": "#4a3426"
+    }
+   },
+   {
+    "name_en": "Coffee table, walnut",
+    "name_bg": "Маса за кафе, орех",
+    "product_en": "Teulat Arrel coffee table, dark walnut décor, 50 × 120 cm, 40 cm high",
+    "product_bg": "Teulat Arrel маса за кафе, декор тъмен орех, 50 × 120 см, височина 40 см",
+    "price_eur": 494.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/masika-za-kafe-ot-dekor-ot-oreh-v-tamno-estestven-chvyat-50x120-chm-arrel-teulat",
+    "color_hex": "#5a3b26",
+    "finish": "",
+    "style": [
+     "sauna",
+     "modern"
+    ],
+    "tier": "premium",
+    "look": "long low walnut slab",
+    "note_en": "Does NOT lift (40 cm); same depth as now, 20 cm longer; delivery after 26 Jan 2027",
+    "note_bg": "НЕ се повдига (40 см); същата дълбочина, с 20 см по-дълга; доставка след 26.01.2027",
+    "photo": "alt/up_table_12.jpg",
+    "shape": {
+     "L": 0.5,
+     "W": 0.12,
+     "H": 0.5,
+     "style": "box",
+     "top": "#5a3b26",
+     "frame": "#5a3b26"
+    }
+   },
+   {
+    "name_en": "Teddy ottoman + tray",
+    "name_bg": "Табуретка от теди плат + поднос",
+    "product_en": "JYSK OREBO ottoman 84 × 45 cm, light cream teddy (€60) + IKEA ROMANTISK tray 52 × 39 cm (€9.20)",
+    "product_bg": "JYSK OREBO табуретка 84 × 45 см, светлокремав теди плат (€60) + IKEA ROMANTISK поднос 52 × 39 см (€9,20)",
+    "price_eur": 69.2,
+    "shop": "JYSK + IKEA",
+    "url": "https://jysk.bg/dnevna/taburetki/taburetka-orebo-84x45-svetlo-kremava-plyushena",
+    "color_hex": "#ece4d6",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "soft cream bouclé-like bench with a tray on top",
+    "note_en": "Does NOT lift; soft ottoman (40 cm) doubles as extra seat – drinks go on the tray; teddy fabric shows marks",
+    "note_bg": "НЕ се повдига; мека табуретка (40 см), служи и за сядане – чашите на подноса; теди платът се цапа",
+    "photo": "alt/up_table_13.jpg",
+    "shape": {
+     "L": 0.84,
+     "W": 0.45,
+     "H": 0.5,
+     "style": "box",
+     "top": "#ece4d6",
+     "frame": "#ece4d6"
     }
    }
   ],
@@ -5475,6 +6843,100 @@
      "frame": "#d8bf94",
      "soft": 0
     }
+   },
+   {
+    "name_en": "Folding chairs, solid wood",
+    "name_bg": "Сгъваеми столове, масивно дърво",
+    "product_en": "4 × JYSK VRAADAL folding chair, solid eucalyptus hardwood, 40 × 53 × 84 cm",
+    "product_bg": "4 × JYSK VRAADAL сгъваем стол, масивен евкалипт, 40 × 53 × 84 см",
+    "price_eur": 86.0,
+    "shop": "JYSK",
+    "url": "https://jysk.bg/gradina/gradinski-mebeli/gradinski-stolove/drveni-gradinski-stolove/gradinski-sgvaem-stol-vraadal",
+    "color_hex": "#a07850",
+    "finish": "",
+    "style": [
+     "sauna",
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "slatted natural hardwood",
+    "note_en": "The 'oak' gap: warm solid wood (eucalyptus, close to oak in colour); sold as garden chair – stock may be low in winter",
+    "note_bg": "Дървеният вариант: топло масивно дърво (евкалипт, близо до дъб); градински стол – през зимата може да липсва",
+    "photo": "alt/f_chair_12.jpg",
+    "shape": {
+     "frame": "#a07850",
+     "soft": 0
+    }
+   },
+   {
+    "name_en": "Folding chairs, white",
+    "name_bg": "Сгъваеми столове, бели",
+    "product_en": "4 × IKEA VIHALS folding chair, white",
+    "product_bg": "4 × IKEA VIHALS сгъваем стол, бял",
+    "price_eur": 61.16,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/vihals-sgavaem-stol/30569104/",
+    "color_hex": "#f0f0ee",
+    "finish": "",
+    "style": [
+     "minimal"
+    ],
+    "tier": "budget",
+    "look": "plain white",
+    "note_en": "Same chair as the current black VIHALS in white",
+    "note_bg": "Същият стол като сегашния черен VIHALS, в бяло",
+    "photo": "alt/f_chair_13.jpg",
+    "shape": {
+     "frame": "#111111",
+     "soft": 0
+    }
+   },
+   {
+    "name_en": "Folding chairs, white/light grey",
+    "name_bg": "Сгъваеми столове, бяло/светлосиво",
+    "product_en": "4 × IKEA FRÖSVI folding chair, white / light grey",
+    "product_bg": "4 × IKEA FRÖSVI сгъваем стол, бяло / светлосиво",
+    "price_eur": 128.84,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/frosvi-sgavaem-stol/20534332/",
+    "color_hex": "#e8e8e6",
+    "finish": "",
+    "style": [
+     "minimal"
+    ],
+    "tier": "premium",
+    "look": "light two-tone, comfier seat",
+    "note_en": "Sturdier, more comfortable FRÖSVI in light colours",
+    "note_bg": "По-стабилен и удобен FRÖSVI в светли цветове",
+    "photo": "alt/f_chair_14.jpg",
+    "shape": {
+     "frame": "#111111",
+     "soft": 0
+    }
+   },
+   {
+    "name_en": "Folding chairs, grey",
+    "name_bg": "Сгъваеми столове, сиви",
+    "product_en": "4 × JYSK VIUF folding chair, grey, padded seat",
+    "product_bg": "4 × JYSK VIUF сгъваем стол, сив, тапицирана седалка",
+    "price_eur": 40.0,
+    "shop": "JYSK",
+    "url": "https://jysk.bg/trapezariya/sgvaemi-stolove-i-taburetki/sgvaem-stol-viuf-siv",
+    "color_hex": "#8a8a88",
+    "finish": "",
+    "style": [
+     "minimal",
+     "modern"
+    ],
+    "tier": "budget",
+    "look": "light grey metal, padded seat",
+    "note_en": "Grey version of the black VIUF already listed; cheapest light option",
+    "note_bg": "Сивата версия на вече дадения черен VIUF; най-евтиният светъл вариант",
+    "photo": "alt/f_chair_15.jpg",
+    "shape": {
+     "frame": "#111111",
+     "soft": 1
+    }
    }
   ],
   "f_frame": [
@@ -5724,6 +7186,160 @@
      "fh": 0.8,
      "art": "mirror",
      "round": 1
+    }
+   },
+   {
+    "name_en": "Large abstract, terracotta",
+    "name_bg": "Голяма абстракция, теракота",
+    "product_en": "Premier Housewares Astratto framed print on canvas, 83 × 123 cm",
+    "product_bg": "Premier Housewares Astratto картина върху платно с рамка, 83 × 123 см",
+    "price_eur": 111.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/kartina-s-vklyuena-ramka-varhu-platno-83x123-chm-astratto-premier-housewares-2",
+    "color_hex": "#c2643e",
+    "finish": "",
+    "style": [
+     "cozy",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "warm terracotta/cream abstract, black frame",
+    "note_en": "Warm abstract, bigger than the current 61 × 91; in stock (>5)",
+    "note_bg": "Топла абстракция, по-голяма от сегашната 61 × 91; налична (>5 бр.)",
+    "photo": "alt/f_frame_11.jpg",
+    "shape": {
+     "fw": 0.83,
+     "fh": 0.12,
+     "art": "print",
+     "col": "#c2643e"
+    }
+   },
+   {
+    "name_en": "Line art, hand-painted",
+    "name_bg": "Линии, ръчно рисувана",
+    "product_en": "Malerifabrikken Track The Line hand-painted textured canvas, 88 × 118 cm",
+    "product_bg": "Malerifabrikken Track The Line ръчно рисувана релефна картина, 88 × 118 см",
+    "price_eur": 459.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/rano-risuvana-kartina-88x118-chm-trachk-the-line-malerifabrikken",
+    "color_hex": "#e6dccb",
+    "finish": "",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "premium",
+    "look": "cream canvas with one raised flowing line",
+    "note_en": "Line-art look in real relief paint; delivery after 5 Feb 2027",
+    "note_bg": "Линия в истинска релефна боя; доставка след 05.02.2027",
+    "photo": "alt/f_frame_12.jpg",
+    "shape": {
+     "fw": 0.88,
+     "fh": 0.11,
+     "art": "print",
+     "col": "#e6dccb"
+    }
+   },
+   {
+    "name_en": "Large textured canvas, white",
+    "name_bg": "Голямо релефно платно, бяло",
+    "product_en": "Bizzotto Texture hand-painted canvas, 90 × 120 cm",
+    "product_bg": "Bizzotto Texture ръчно рисувано платно, 90 × 120 см",
+    "price_eur": 113.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/rano-risuvana-varhu-platno-kartina-90x120-chm-texture-bizzotto",
+    "color_hex": "#eeece8",
+    "finish": "",
+    "style": [
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "white-on-white plaster-like relief",
+    "note_en": "Quiet white relief, unframed canvas; delivery after 26 Jan 2027",
+    "note_bg": "Спокоен бял релеф, платно без рамка; доставка след 26.01.2027",
+    "photo": "alt/f_frame_13.jpg",
+    "shape": {
+     "fw": 0.9,
+     "fh": 0.12,
+     "art": "print",
+     "col": "#eeece8"
+    }
+   },
+   {
+    "name_en": "Botanical print, olive branch",
+    "name_bg": "Ботаническа картина, маслинова клонка",
+    "product_en": "Styler Olive Bunch II framed print, 40 × 50 cm, oak-look frame",
+    "product_bg": "Styler Olive Bunch II картина с рамка, 40 × 50 см, рамка с вид дъб",
+    "price_eur": 27.4,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/peatna-kartina-s-vklyuena-ramka-40x50-chm-olive-bunchh-ii-styler",
+    "color_hex": "#8a9a6a",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "olive branch in striped vase, light frame",
+    "note_en": "Small (40 × 50) – reads best as a pair; in stock",
+    "note_bg": "Малка (40 × 50) – по-добре по две; налична",
+    "photo": "alt/f_frame_14.jpg",
+    "shape": {
+     "fw": 0.4,
+     "fh": 0.5,
+     "art": "print",
+     "col": "#8a9a6a"
+    }
+   },
+   {
+    "name_en": "Black-and-white city map, large",
+    "name_bg": "Черно-бяла карта на град, голяма",
+    "product_en": "IKEA BJÖRKSTA picture 'Manhattan from above', 140 × 100 cm",
+    "product_bg": "IKEA BJÖRKSTA картина „Манхатън отгоре“, 140 × 100 см",
+    "price_eur": 30.63,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/bjorksta-kartina-manhatan-otgore-140x100-sm/00500494/",
+    "color_hex": "#2a2a2a",
+    "finish": "",
+    "style": [
+     "modern",
+     "minimal"
+    ],
+    "tier": "budget",
+    "look": "graphic black/white street map",
+    "note_en": "Very large for the price, stretched canvas with no frame; shown in stock online, store stock may vary",
+    "note_bg": "Много голяма за цената (опъната, без рамка); онлайн е наличност, в магазина може да липсва",
+    "photo": "alt/f_frame_15.jpg",
+    "shape": {
+     "fw": 0.4,
+     "fh": 0.1,
+     "art": "print",
+     "col": "#2a2a2a"
+    }
+   },
+   {
+    "name_en": "Botanical, black leaves",
+    "name_bg": "Ботаническа, черни листа",
+    "product_en": "IKEA BLODFLÄDER picture 'Black leaves', 40 × 50 cm",
+    "product_bg": "IKEA BLODFLÄDER картина „Черни листа“, 40 × 50 см",
+    "price_eur": 40.96,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/blodflader-kartina-cherni-lista-40x50-sm/00623857/",
+    "color_hex": "#5a5650",
+    "finish": "",
+    "style": [
+     "sauna",
+     "modern"
+    ],
+    "tier": "budget",
+    "look": "dark leaf print in oak-tone frame",
+    "note_en": "Dark botanical; the shop photo shows two motifs – check on the page whether one or two pictures come in the box",
+    "note_bg": "Тъмна ботаническа; на снимката има два мотива – проверете дали са една или две картини",
+    "photo": "alt/f_frame_16.jpg",
+    "shape": {
+     "fw": 0.4,
+     "fh": 0.5,
+     "art": "print",
+     "col": "#5a5650"
     }
    }
   ],
@@ -6172,6 +7788,88 @@
     "shape": {
      "double": 1
     }
+   },
+   {
+    "name_en": "Curtain rods, black, ball ends",
+    "name_bg": "Корнизи, черни, с топки",
+    "product_en": "5 × JYSK BALL curtain rod 120–210 cm, black metal, Ø 19/16 mm",
+    "product_bg": "5 × JYSK BALL корниз 120–210 см, черен метал, Ø 19/16 мм",
+    "price_eur": 125.0,
+    "shop": "JYSK",
+    "url": "https://jysk.bg/za-prozoreca/kornizi-i-aksesoari/kornizi-za-perdeta/korniz-ball-120-210-sm-cheren",
+    "color_hex": "#1e1e1e",
+    "finish": "black",
+    "style": [
+     "modern"
+    ],
+    "tier": "mid",
+    "look": "black rod with ball finials",
+    "note_en": "Wall-mounted rod, not a ceiling track: needs wall above each window (sloped ceiling) – check brackets fit",
+    "note_bg": "Стенен корниз, не таванна релса: монтира се на стената над прозореца (скосен таван) – проверете скобите",
+    "photo": "alt/t_track_10.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Slim curtain rods, white",
+    "name_bg": "Тънки корнизи, бели",
+    "product_en": "5 × JYSK MADRID slim rod Ø 12/10 mm, 120–225 cm, white",
+    "product_bg": "5 × JYSK MADRID тънък корниз Ø 12/10 мм, 120–225 см, бял",
+    "price_eur": 25.0,
+    "shop": "JYSK",
+    "url": "https://jysk.bg/za-prozoreca/kornizi-i-aksesoari/kornizi-za-perdeta/korniz-madrid-o12-10mm-120-225sm-byal",
+    "color_hex": "#f2f2f2",
+    "finish": "white",
+    "style": [
+     "minimal"
+    ],
+    "tier": "budget",
+    "look": "near-invisible thin white rod",
+    "note_en": "Cheapest; only for light sheers, wall-mounted (not ceiling)",
+    "note_bg": "Най-евтин; само за леки пердета, на стена (не на тавана)",
+    "photo": "alt/t_track_11.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Curtain rods, antique brass",
+    "name_bg": "Корнизи, антично злато",
+    "product_en": "5 × Gardinia Mira telescopic metal rod 160–300 cm with fittings, brown-gold",
+    "product_bg": "5 × Gardinia Mira телескопичен метален корниз 160–300 см с аксесоари, кафяво-златист",
+    "price_eur": 76.65,
+    "shop": "Masterhaus",
+    "url": "https://www.masterhaus.bg/bg/product/217798-telescopic-metal-cornice-160-300-cm-set-of-accessories-brown-gold-mira",
+    "color_hex": "#8a6a3a",
+    "finish": "brass",
+    "style": [
+     "cozy",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "warm brass-bronze rod",
+    "note_en": "The brass option; shortest length 160 cm (window 140 – rod runs past it); wall brackets included, ceiling brackets sold separately",
+    "note_bg": "Месинговият вариант; най-малка дължина 160 см (прозорец 140 – излиза встрани); стенни скоби включени, таванни се купуват отделно",
+    "photo": "alt/t_track_12.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Curtain rod sets, black, budget",
+    "name_bg": "Комплекти корнизи, черни, бюджетни",
+    "product_en": "5 × IKEA BEKRÄFTA curtain rod set, black, Ø 19 mm",
+    "product_bg": "5 × IKEA BEKRÄFTA комплект корниз, черен, Ø 19 мм",
+    "price_eur": 66.2,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/bekrafta-k-t-korniz-za-zavesi/10489537/",
+    "color_hex": "#1e1e1e",
+    "finish": "black",
+    "style": [
+     "modern",
+     "minimal"
+    ],
+    "tier": "budget",
+    "look": "plain black rod and brackets",
+    "note_en": "Cheapest black; wall-mounted set (check length on the IKEA page), not a ceiling track",
+    "note_bg": "Най-евтиният черен; стенен комплект (дължина – на страницата на IKEA), не таванна релса",
+    "photo": "alt/t_track_13.jpg",
+    "shape": {}
    }
   ],
   "up_gateleg": [
@@ -6254,6 +7952,108 @@
     "note_en": "Legs fold flat (9 cm) to lean against a wall; seats 4; €179 more",
     "note_bg": "Краката се сгъват на плоско (9 см) и се подпира на стена; за 4 души; с €179 по-скъпа",
     "photo": "alt/up_gateleg_4.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Wall-mounted drop-leaf table, white",
+    "name_bg": "Стенна маса с падащ плот, бяла",
+    "product_en": "IKEA NORBERG wall-mounted drop-leaf table, white, 74 × 60 cm",
+    "product_bg": "IKEA NORBERG стенна маса с падащ плот, бяла, 74 × 60 см",
+    "price_eur": 27.5,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/norberg-masa-s-padasht-plot/30180504/",
+    "color_hex": "#f2f2f0",
+    "finish": "",
+    "style": [
+     "minimal"
+    ],
+    "tier": "budget",
+    "look": "flat white top folding against the wall",
+    "note_en": "Folds almost flat to the wall (smaller than the current 23 cm), seats 2; needs a solid wall – not the AAC east wall",
+    "note_bg": "Сгъва се почти плоско до стената (по-малко от сегашните 23 см), за 2-ма; иска здрава стена – не източната от газобетон",
+    "photo": "alt/up_gateleg_5.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Gateleg table, warm oak",
+    "name_bg": "Сгъваема маса, топъл дъб",
+    "product_en": "JYSK FOLDINGBRO drop-leaf table, warm oak / black, 75 × 38/84/130 cm",
+    "product_bg": "JYSK FOLDINGBRO маса с 2 падащи крила, топъл дъб / черно, 75 × 38/84/130 см",
+    "price_eur": 129.0,
+    "shop": "JYSK",
+    "url": "https://jysk.bg/trapezariya/kukhnenski-masi/kukhnenska-masa-foldingbro-75x38-84-130-cvyat-topl-db",
+    "color_hex": "#b88a5a",
+    "finish": "",
+    "style": [
+     "cozy",
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "oak-look top, black legs, two leaves",
+    "note_en": "Opens to 130 cm for 4–6; closed it is 75 × 38 cm, 15 cm deeper than the current 23 cm",
+    "note_bg": "Разгъва се до 130 см за 4–6 души; сгъната е 75 × 38 см – с 15 см по-дълбока от сегашните 23 см",
+    "photo": "alt/up_gateleg_6.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Drop-leaf table, black",
+    "name_bg": "Маса с падащ плот, черна",
+    "product_en": "IKEA NORDVIKEN drop-leaf table, black, 74 cm wide",
+    "product_bg": "IKEA NORDVIKEN маса с падащ плот, черна, ширина 74 см",
+    "price_eur": 157.51,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/nordviken-masa-s-padasht-plot/70368716/",
+    "color_hex": "#1f1f1f",
+    "finish": "",
+    "style": [
+     "modern"
+    ],
+    "tier": "mid",
+    "look": "solid black, classic spindle legs",
+    "note_en": "Sturdier black table; folded it is wider than the current 23 cm (check the size on the IKEA page) and has no wheels",
+    "note_bg": "По-стабилна черна маса; сгъната е по-широка от сегашните 23 см (размерът – на страницата на IKEA) и няма колелца",
+    "photo": "alt/up_gateleg_7.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Half-moon folding table, white",
+    "name_bg": "Сгъваема маса полумесец, бяла",
+    "product_en": "Ragaba Jubi half-moon folding table, white top / ash legs, 45 × 90 cm → Ø 90 cm",
+    "product_bg": "Ragaba Jubi сгъваема маса полумесец, бял плот / ясенови крака, 45 × 90 см → Ø 90 см",
+    "price_eur": 534.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/kragla-sgavaema-trapezna-masa-45x90-chm-jubi-ragaba",
+    "color_hex": "#f0efeb",
+    "finish": "",
+    "style": [
+     "minimal"
+    ],
+    "tier": "premium",
+    "look": "white half-moon console, crossed ash legs",
+    "note_en": "Stands as a 45 cm deep console and opens to a round Ø 90 table for 4; 22 cm deeper than now when closed; 1 in stock",
+    "note_bg": "Стои като конзола 45 см и се разгъва в кръгла маса Ø 90 за 4-ма; сгъната е с 22 см по-дълбока; 1 бр. наличен",
+    "photo": "alt/up_gateleg_8.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Half-moon folding table, walnut tone",
+    "name_bg": "Сгъваема маса полумесец, тон орех",
+    "product_en": "Ragaba Jubi half-moon folding table, dark-stained ash, 45 × 90 cm → Ø 90 cm",
+    "product_bg": "Ragaba Jubi сгъваема маса полумесец, тъмно байцван ясен, 45 × 90 см → Ø 90 см",
+    "price_eur": 534.0,
+    "shop": "Bonami",
+    "url": "https://www.bonami.bg/p/kragla-sgavaema-trapezna-masa-s-yasenov-plot-45x90-chm-jubi-ragaba-1",
+    "color_hex": "#6e4428",
+    "finish": "",
+    "style": [
+     "sauna",
+     "cozy"
+    ],
+    "tier": "premium",
+    "look": "dark ash half-moon, sculptural legs",
+    "note_en": "Same as the white Jubi in dark ash veneer; 45 cm deep closed; 1 in stock",
+    "note_bg": "Като бялата Jubi, в тъмен ясен; сгъната 45 см; 1 бр. наличен",
+    "photo": "alt/up_gateleg_9.jpg",
     "shape": {}
    }
   ],
@@ -6421,6 +8221,153 @@
     "note_en": "Priced for all walls; as an accent on one wall one 2.5 L tin (€23.95) is enough. 7 tins in stock.",
     "note_bg": "Цената е за всички стени; само за акцентна стена стига една кутия 2.5 л (€23.95). 7 кутии в наличност.",
     "photo": "alt/v_paint_8.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Greige (budget)",
+    "name_bg": "Сиво-бежово (евтина)",
+    "product_en": "Pastelo In Color interior paint “Сиво бежов” E 6-37, 4 × 2.5 L = 10 L (13 m²/L)",
+    "product_bg": "Интериорна боя Pastelo In Color „Сиво бежов“ Е 6-37, 4 × 2,5 л = 10 л (13 м²/л)",
+    "price_eur": 35.8,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/interiorna-boya-pastelo-in-color/p/149361",
+    "color_hex": "#c4bca7",
+    "finish": "",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "warm grey-beige",
+    "note_en": "Factory-tinted, ready to use. 10 L covers ~130 m² = 50 m² × 2 coats with spare. 8 in stock.",
+    "note_bg": "Фабрично оцветена, готова за работа. 10 л ≈ 130 м² = 50 м² × 2 ръце с резерв. 8 бр. в наличност.",
+    "photo": "alt/v_paint_9.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Greige (Dulux)",
+    "name_bg": "Сиво-бежово (Dulux)",
+    "product_en": "Dulux interior matt “Egyptian Cotton”, 4 × 2.5 L = 10 L",
+    "product_bg": "Интериорна боя Dulux мат „Egyptian Cotton“, 4 × 2,5 л = 10 л",
+    "price_eur": 179.8,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/interiorna-boya-dulux/p/62728",
+    "color_hex": "#d0cabe",
+    "finish": "",
+    "style": [
+     "minimal",
+     "modern",
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "soft stone greige",
+    "note_en": "Washable Dulux matt; slightly cooler than Natural Hessian. 10 L should do 2 coats on 50 m² (coverage not stated on the page). 6 in stock.",
+    "note_bg": "Миеща се матова Dulux; малко по-студена от Natural Hessian. 10 л би трябвало да стигнат за 2 ръце на 50 м² (разходът не е посочен). 6 бр. в наличност.",
+    "photo": "alt/v_paint_10.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Clay (light terracotta)",
+    "name_bg": "Глина (светла теракота)",
+    "product_en": "Pastelo In Color interior paint “Теракота” E 3-52, 4 × 2.5 L = 10 L",
+    "product_bg": "Интериорна боя Pastelo In Color „Теракота“ Е 3-52, 4 × 2,5 л = 10 л",
+    "price_eur": 35.8,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/interiorna-boya-pastelo-in-color/p/149360",
+    "color_hex": "#d5a786",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "soft clay pink-beige",
+    "note_en": "Gentle clay tone that works on all walls. 13 m²/L. 9 in stock.",
+    "note_bg": "Мек глинен тон, подходящ за всички стени. 13 м²/л. 9 бр. в наличност.",
+    "photo": "alt/v_paint_11.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Terracotta (deeper)",
+    "name_bg": "Теракота (по-наситена)",
+    "product_en": "Leko antibacterial interior paint with silver ions “Тропически полъх”, 3 × 2.5 L = 7.5 L (14–16 m²/L)",
+    "product_bg": "Антибактериална боя Леко със сребърни йони „Тропически полъх“, 3 × 2,5 л = 7,5 л (14–16 м²/л)",
+    "price_eur": 46.35,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/antibakterialna-boya-leko-tropicheski-polah/p/149284",
+    "color_hex": "#dc8a65",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "warm terracotta orange",
+    "note_en": "Stronger terracotta – best on one accent wall; 7.5 L ≈ 105–120 m², just enough for 2 coats on 50 m². 6 in stock.",
+    "note_bg": "По-наситена теракота – най-добре на една акцентна стена; 7,5 л ≈ 105–120 м², точно за 2 ръце на 50 м². 6 бр. в наличност.",
+    "photo": "alt/v_paint_12.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Sage / olive green",
+    "name_bg": "Градински чай / маслинено",
+    "product_en": "Pastelo In Color interior paint “Опалово зелен” E 11-32, 4 × 2.5 L = 10 L",
+    "product_bg": "Интериорна боя Pastelo In Color „Опалово зелен“ Е 11-32, 4 × 2,5 л = 10 л",
+    "price_eur": 35.8,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/interiorna-boya-pastelo-in-color/p/149374",
+    "color_hex": "#88976e",
+    "finish": "",
+    "style": [
+     "cozy",
+     "sauna"
+    ],
+    "tier": "budget",
+    "look": "muted olive-sage",
+    "note_en": "Deeper, greyer sage than Dulux Willow Tree; good with oak. 8 in stock.",
+    "note_bg": "По-тъмен и сивкав зелен от Dulux Willow Tree; подхожда на дъб. 8 бр. в наличност.",
+    "photo": "alt/v_paint_13.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Deep petrol green (accent)",
+    "name_bg": "Тъмно петролно (акцент)",
+    "product_en": "Pastelo In Color interior paint “Петролно син” E 13-30, 4 × 2.5 L = 10 L",
+    "product_bg": "Интериорна боя Pastelo In Color „Петролно син“ Е 13-30, 4 × 2,5 л = 10 л",
+    "price_eur": 35.8,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/interiorna-boya-pastelo-in-color/p/149362",
+    "color_hex": "#22606b",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna",
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "deep teal-green",
+    "note_en": "Dark accent – realistically one wall; a dark colour may need a 3rd coat. Exactly 4 in stock.",
+    "note_bg": "Тъмен акцент – реално за една стена; тъмният цвят може да иска 3-та ръка. Точно 4 бр. в наличност.",
+    "photo": "alt/v_paint_14.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Charcoal grey (accent)",
+    "name_bg": "Графитено сиво (акцент)",
+    "product_en": "Pastelo interior paint “Сив” E15-1, 4 × 2.5 L = 10 L",
+    "product_bg": "Интериорна боя Pastelo „Сив“ E15-1, 4 × 2,5 л = 10 л",
+    "price_eur": 35.8,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/interiorna-boya-pastelo/p/37878",
+    "color_hex": "#575757",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "budget",
+    "look": "mid-dark charcoal",
+    "note_en": "Neutral charcoal for the modern-dark look. Premium paints (Tikkurila/Caparol) are not sold ready-mixed in colours online in BG – they are tinted in store. 8 in stock.",
+    "note_bg": "Неутрално графитено за модерна тъмна визия. Премиум бои (Tikkurila/Caparol) в цвят не се продават готови онлайн – тонират се в магазина. 8 бр. в наличност.",
+    "photo": "alt/v_paint_15.jpg",
     "shape": {}
    }
   ],
@@ -6605,6 +8552,184 @@
     "shape": {
      "slats": 0.12
     }
+   },
+   {
+    "name_en": "Fluted MDF panels, black",
+    "name_bg": "Релефни MDF ламели, черни",
+    "product_en": "AGT LB-5052 fluted MDF wall panel 723 soft-touch black, 2800 × 162 × 18 mm × 19 (3.08 m)",
+    "product_bg": "Стенен MDF панел AGT LB-5052, декор 723 soft-touch black, 2800 × 162 × 18 мм × 19 бр. (3,08 м)",
+    "price_eur": 368.22,
+    "shop": "Паркет Лазур (parketilazur.com)",
+    "url": "https://parketilazur.com/dekorativen-panel-za-stena-5052-723-soft-touch-black",
+    "color_hex": "#1f1f1f",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "deep black flutes, soft matt",
+    "note_en": "Solid fluted MDF (no felt) – a crisper rib than the acoustic slats; 2.8 m long, cut to the sloped ceiling. €19.38 each, in stock; end profiles extra (€7–14).",
+    "note_bg": "Плътни релефни MDF ламели (без филц) – по-изчистен ребрист релеф от акустичните; 2,8 м, режат се по наклона. €19,38/бр., в наличност; завършващи профили отделно (€7–14).",
+    "photo": "alt/v_tvwall_9.jpg",
+    "tex": "alt/v_tvwall_9_t.jpg",
+    "shape": {
+     "slats": 0.12
+    }
+   },
+   {
+    "name_en": "Fluted MDF panels, sage",
+    "name_bg": "Релефни MDF ламели, зелени",
+    "product_en": "AGT LB-5052 fluted MDF wall panel 735 relax green, 2800 × 162 × 18 mm × 19 (3.08 m)",
+    "product_bg": "Стенен MDF панел AGT LB-5052, декор 735 relax green, 2800 × 162 × 18 мм × 19 бр. (3,08 м)",
+    "price_eur": 368.22,
+    "shop": "Паркет Лазур (parketilazur.com)",
+    "url": "https://parketilazur.com/dekorativen-panel-za-stena-5052-735-relax-green",
+    "color_hex": "#a9c1b6",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "pale sage-mint flutes",
+    "note_en": "Same panel in a soft sage green; only a room photo exists (no flat swatch). €19.38 each, in stock.",
+    "note_bg": "Същият панел в мек зелен цвят; има само снимка в интериор. €19,38/бр., в наличност.",
+    "photo": "alt/v_tvwall_10.jpg",
+    "shape": {
+     "slats": 0.12
+    }
+   },
+   {
+    "name_en": "Acoustic slats, light oak",
+    "name_bg": "Акустични ламели, светъл дъб",
+    "product_en": "Kronospan acoustic panel K543 Sand Barbera Oak, MDF slats on PET felt, 2600 × 600 mm × 5 (3.0 m)",
+    "product_bg": "Акустичен панел Kronospan K543 Sand Barbera Oak, MDF ламели върху PET филц, 2600 × 600 мм × 5 бр. (3,0 м)",
+    "price_eur": 250.55,
+    "shop": "Паркет Лазур (parketilazur.com)",
+    "url": "https://parketilazur.com/acustichen-panel-k543-sand-barbera-oak",
+    "color_hex": "#c7a477",
+    "finish": "",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "light sandy oak slats on black felt",
+    "note_en": "Wood-décor (foil) slats, cheaper per metre than the Fog veneer panels and covers the full 3 m. €50.11 each (the text also says €50.96); pre-order, ~5 working days.",
+    "note_bg": "Ламели с дървесен декор (фолио), по-евтини на метър от Fog фурнир и покриват целите 3 м. €50,11/бр. (в текста €50,96); по предварителна поръчка, ~5 работни дни.",
+    "photo": "alt/v_tvwall_11.jpg",
+    "tex": "alt/v_tvwall_11_t.jpg",
+    "shape": {
+     "slats": 0.045
+    }
+   },
+   {
+    "name_en": "Concrete-look SPC slabs",
+    "name_bg": "SPC плоскости визия бетон",
+    "product_en": "Kronospan Rocko SPC wall panel Concrete, 2800 × 1230 × 4 mm × 3 (3.69 m)",
+    "product_bg": "SPC стенен панел Kronospan Rocko Concrete, 2800 × 1230 × 4 мм × 3 бр. (3,69 м)",
+    "price_eur": 360.0,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/spc-stenen-panel-kronospan-rocko-concrete/p/179885",
+    "color_hex": "#bdbcb7",
+    "finish": "",
+    "style": [
+     "modern",
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "pale grey cloudy concrete",
+    "note_en": "Large slabs with few joints, glued; 3 panels cover 3 m with one cut, 2.8 m tall cut to the slope. €120 each, in stock.",
+    "note_bg": "Големи плоскости с малко фуги, лепят се; 3 бр. покриват 3 м с едно рязане, 2,8 м височина се реже по наклона. €120/бр., в наличност.",
+    "photo": "alt/v_tvwall_12.jpg",
+    "tex": "alt/v_tvwall_12_t.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Black marble SPC slabs",
+    "name_bg": "SPC плоскости черен мрамор",
+    "product_en": "Kronospan Rocko SPC wall panel 106 Marquina, 2800 × 1230 × 4 mm × 3 (3.69 m)",
+    "product_bg": "SPC стенен панел Kronospan Rocko 106 Marquina, 2800 × 1230 × 4 мм × 3 бр. (3,69 м)",
+    "price_eur": 469.38,
+    "shop": "Паркет Лазур (parketilazur.com)",
+    "url": "https://parketilazur.com/dekorativen-panel-za-stena-106-marquina",
+    "color_hex": "#161616",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "black marble with white veins",
+    "note_en": "Dramatic black-marble TV wall without stone weight (4 mm, glued). €156.46 each, in stock.",
+    "note_bg": "Ефектна стена „черен мрамор“ без тежестта на камък (4 мм, лепи се). €156,46/бр., в наличност.",
+    "photo": "alt/v_tvwall_13.jpg",
+    "tex": "alt/v_tvwall_13_t.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Concrete-effect plaster",
+    "name_bg": "Мазилка ефект бетон",
+    "product_en": "Spirit Urbano concrete-effect decorative plaster, 2 × 8 kg = 16 kg (1.5 kg/m² for 2 layers)",
+    "product_bg": "Декоративна мазилка Spirit Urbano ефект бетон, 2 × 8 кг = 16 кг (1,5 кг/м² за 2 слоя)",
+    "price_eur": 159.9,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/dekorativna-mazilka-spirit-urbano/p/144445",
+    "color_hex": "#9c9c97",
+    "finish": "",
+    "style": [
+     "modern",
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "trowelled grey concrete, microcement-like",
+    "note_en": "Ready-mixed, trowelled straight on the plaster; ~11 kg needed for 7.2 m². 3 in stock. The shop has only room photos (no flat swatch).",
+    "note_bg": "Готова паста, нанася се с маламашка върху мазилката; нужни ~11 кг за 7,2 м². 3 бр. в наличност. Има само снимки в интериор.",
+    "photo": "alt/v_tvwall_14.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Travertine lime plaster",
+    "name_bg": "Варова мазилка травертин",
+    "product_en": "Spirit Travertino Creative Effect lime-based plaster, 2 × 8 kg = 16 kg (1.2–1.5 kg/m²)",
+    "product_bg": "Декоративна мазилка Spirit Travertino Creative Effect на варова основа, 2 × 8 кг = 16 кг (1,2–1,5 кг/м²)",
+    "price_eur": 129.9,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/dekorativna-mazilka-spirit-travertino-creative-effect-8-kg/p/173563",
+    "color_hex": "#e4ddd0",
+    "finish": "",
+    "style": [
+     "cozy",
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "soft chalky limewash / travertine",
+    "note_en": "Lime content gives the soft, cloudy limewash look (smooth to textured). 9–11 kg needed. 5 in stock. No flat swatch photo.",
+    "note_bg": "Варата дава мек, облачен ефект като варова боя (от гладък до релефен). Нужни 9–11 кг. 5 бр. в наличност. Няма снимка на мостра.",
+    "photo": "alt/v_tvwall_15.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Dark pearl effect finish",
+    "name_bg": "Тъмен перлен ефект",
+    "product_en": "Spirit Manhattan Creative Effect decorative coating, dark base, 2.5 L",
+    "product_bg": "Декоративно покритие Spirit Manhattan Creative Effect, тъмна база, 2,5 л",
+    "price_eur": 69.95,
+    "shop": "Bauhaus",
+    "url": "https://bauhaus.bg/dekorativna-mazilka-spirit-manhattan-creative-effect-dark/p/157701",
+    "color_hex": "#6d6052",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna",
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "velvety dark bronze with pearl sheen",
+    "note_en": "Velvet-pearl dark effect; coverage “depends on the wall” – one 2.5 L tin is probably enough for 7.2 m², buy a 2nd if needed. 6 in stock.",
+    "note_bg": "Тъмен кадифено-перлен ефект; разходът „зависи от основата“ – една кутия 2,5 л вероятно стига за 7,2 м², при нужда втора. 6 бр. в наличност.",
+    "photo": "alt/v_tvwall_16.jpg",
+    "shape": {}
    }
   ],
   "v_wallunits": [
@@ -6802,6 +8927,154 @@
     "shape": {
      "kind": "rail",
      "w": 0.8
+    }
+   },
+   {
+    "finish": "",
+    "name_en": "Wall: 2 glass cabinets, black",
+    "name_bg": "Стена: 2 стъклени шкафа, черни",
+    "product_en": "2× IKEA METOD wall cabinet with shelves/glass door 40×80, black/HEJSTA anthracite glass (€105.33 each) + METOD rail (€12.78)",
+    "product_bg": "2× IKEA METOD стенен шкаф с рафтове/стъклена врата 40×80, черно/HEJSTA стъкло антрацит (€105,33 бр.) + релса METOD (€12,78)",
+    "price_eur": 223.44,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/metod-stenen-shkaf-s-raftove-staklena-vrata/49490728/",
+    "color_hex": "#2a2a2a",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "black frames, smoked glass",
+    "note_en": "Solid south wall only (anchors into brick/concrete). Smoked glass hides clutter. Shown as not available online; order in store.",
+    "note_bg": "Само на плътната южна стена (дюбели в тухла/бетон). Опушеното стъкло скрива безпорядъка. Показано като неналично онлайн; поръчва се в магазина.",
+    "photo": "alt/v_wallunits_9.jpg",
+    "shape": {
+     "kind": "rail",
+     "w": 0.8
+    }
+   },
+   {
+    "finish": "",
+    "name_en": "Wall: 2 glass cabinets, white",
+    "name_bg": "Стена: 2 стъклени шкафа, бели",
+    "product_en": "2× IKEA METOD wall cabinet with shelves/glass door 40×80, white/HEJSTA clear glass (€102.77 each) + METOD rail (€12.78)",
+    "product_bg": "2× IKEA METOD стенен шкаф с рафтове/стъклена врата 40×80, бяло/HEJSTA прозрачно стъкло (€102,77 бр.) + релса METOD (€12,78)",
+    "price_eur": 218.32,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/metod-stenen-shkaf-s-raftove-stakl-vrata/89490547/",
+    "color_hex": "#efefed",
+    "style": [
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "white frames, clear glass",
+    "note_en": "Solid south wall only. Clear glass shows the contents, so keep them tidy. Shown as not available online; order in store.",
+    "note_bg": "Само на плътната южна стена. Прозрачното стъкло показва съдържанието, трябва ред. Показано като неналично онлайн; поръчва се в магазина.",
+    "photo": "alt/v_wallunits_10.jpg",
+    "shape": {
+     "kind": "rail",
+     "w": 0.8
+    }
+   },
+   {
+    "finish": "",
+    "name_en": "Wall: 2 oak glass cabinets",
+    "name_bg": "Стена: 2 дъбови стъклени шкафа",
+    "product_en": "2× IKEA METOD wall cabinet with shelves/glass door 40×80, white/FORSBACKA oak-veneer glass door (€143.67 each) + METOD rail (€12.78)",
+    "product_bg": "2× IKEA METOD стенен шкаф с рафтове/стъклена врата 40×80, бяло/FORSBACKA стъклена врата фурнир дъб (€143,67 бр.) + релса METOD (€12,78)",
+    "price_eur": 300.12,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/metod-stenen-shkaf-s-raftove-stakl-vrata/49509351/",
+    "color_hex": "#b88b5a",
+    "style": [
+     "cozy",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "real oak frames, glass",
+    "note_en": "Solid south wall only. Real oak veneer frames; the cabinet body inside is white. Shown as not available online; order in store.",
+    "note_bg": "Само на плътната южна стена. Рамки от естествен дъбов фурнир; корпусът отвътре е бял. Показано като неналично онлайн; поръчва се в магазина.",
+    "photo": "alt/v_wallunits_11.jpg",
+    "shape": {
+     "kind": "rail",
+     "w": 0.8
+    }
+   },
+   {
+    "finish": "steel",
+    "name_en": "Wall: steel rail, shelf and plate rack",
+    "name_bg": "Стена: стоманена релса, рафт и сушилник",
+    "product_en": "IKEA KUNGSFORS rail 56 cm (€5.11) + shelf 60×30 (€25.51) + wall dish/plate drainer 60 cm (€35.74), stainless steel",
+    "product_bg": "IKEA KUNGSFORS релса 56 см (€5,11) + рафт 60×30 (€25,51) + стенен сушилник за чинии 60 см (€35,74), неръждаема стомана",
+    "price_eur": 66.36,
+    "shop": "IKEA",
+    "url": "https://www.ikea.bg/products/kungsfors-sushilnik-za-sadove-nerazhdaema-stomana/40371225/",
+    "color_hex": "#b5b7b8",
+    "style": [
+     "minimal",
+     "modern"
+    ],
+    "tier": "mid",
+    "look": "restaurant-style steel shelf and plate rack",
+    "note_en": "In stock online. Plates stand upright in the drainer over the sink area; the shelf holds 22 kg. Steel, not black: IKEA BG has no black version.",
+    "note_bg": "Налично онлайн. Чиниите стоят изправени в сушилника; рафтът носи 22 кг. Стомана, не черно: IKEA България няма черен вариант.",
+    "photo": "alt/v_wallunits_12.jpg",
+    "shape": {
+     "kind": "rail",
+     "w": 0.8
+    }
+   },
+   {
+    "finish": "black",
+    "name_en": "Wall: black metal shelves",
+    "name_bg": "Стена: черни метални рафтове",
+    "product_en": "2× JYSK HEJSAGER wall shelf, 3 shelves, 65×20×80 cm, black steel frame/natural MDF (€22.50 each)",
+    "product_bg": "2× JYSK HEJSAGER рафт за стена, 3 рафта, 65×20×80 см, черна стоманена рамка/натурално MDF (€22,50 бр.)",
+    "price_eur": 45.0,
+    "shop": "JYSK",
+    "url": "https://jysk.bg/skhranenie/raftove/raft-za-stena-hejsager-3-rafta-cherno-natural",
+    "color_hex": "#1e1e1e",
+    "style": [
+     "modern",
+     "sauna",
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "black ladder frame, light wood shelves",
+    "note_en": "Black steel frame with three light-wood shelves; only 20 cm deep, for jars and cups, not plates. MDF shelves, light load. Stock not shown; can be delivered or collected.",
+    "note_bg": "Черна стоманена рамка с три светли рафта; само 20 см дълбочина, за буркани и чаши, не за чинии. Рафтове от MDF за лек товар. Наличността не е показана; доставка или вземане от магазин.",
+    "photo": "alt/v_wallunits_13.jpg",
+    "shape": {
+     "kind": "shelf",
+     "w": 0.8,
+     "brackets": 0,
+     "d": 0.24
+    }
+   },
+   {
+    "finish": "",
+    "name_en": "Wall: long light-oak shelves",
+    "name_bg": "Стена: дълги рафтове светъл дъб",
+    "product_en": "2× JYSK ABILD wall shelf 120×24 cm, light-oak colour, hidden steel bracket (€15 each)",
+    "product_bg": "2× JYSK ABILD рафт за стена 120×24 см, цвят светъл дъб, скрита стоманена конзола (€15 бр.)",
+    "price_eur": 30.0,
+    "shop": "JYSK",
+    "url": "https://jysk.bg/skhranenie/raftove/raft-za-stena-abild-120x24-cvyat-svetl-db",
+    "color_hex": "#cdb08a",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "long floating light-oak boards",
+    "note_en": "Oak-look MDF, not solid oak. 120 cm is longer than the TERP 80 already listed; check the free width beside the hood. Stock not shown.",
+    "note_bg": "MDF с вид на дъб, не масив. 120 см е по-дълъг от вече показания TERP 80; проверете свободната ширина до аспиратора. Наличността не е показана.",
+    "photo": "alt/v_wallunits_14.jpg",
+    "shape": {
+     "kind": "shelf",
+     "w": 0.8,
+     "brackets": 1,
+     "d": 0.24
     }
    }
   ]
@@ -7234,6 +9507,30 @@
      "mix": "round",
      "slim": 0
     }
+   },
+   {
+    "name_en": "Bath mixer: graphite",
+    "name_bg": "Смесител вана: графит",
+    "product_en": "Grohe Essence 25250AL1 wall bath/shower mixer, brushed hard graphite",
+    "product_bg": "Grohe Essence 25250AL1 стенен смесител за вана/душ, графит мат",
+    "price_eur": 360.0,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/grohe-25250al1-essence-стенен-смесител-с-чучур-за-душ-и-вана,-графит-мат",
+    "color_hex": "#4a4a4c",
+    "finish": "steel",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "brushed graphite, round spout",
+    "note_en": "Gunmetal version of the listed Essence (steel/gold); in stock; mixer only – hand shower set bought separately as for the other Essence options.",
+    "note_bg": "Графитна версия на дадения Essence (инокс/злато); наличен; само смесител – ръчният душ се купува отделно, както при другите Essence.",
+    "photo": "alt/b_bathmix_12.jpg",
+    "shape": {
+     "mix": "round",
+     "slim": 1
+    }
    }
   ],
   "b_shower.jpg": [
@@ -7475,6 +9772,30 @@
      "tray": "tiled",
      "glassH": 1.96
     }
+   },
+   {
+    "name_en": "Shower: gold walk-in panel",
+    "name_bg": "Душ: златен walk-in параван",
+    "product_en": "Inter Ceramic ICS-116-80 fixed panel 80×200, clear glass, gold profile (€194.06) + Rea Neox Slim Pro Gold 80 cm linear drain (€58.03), tiled floor",
+    "product_bg": "Inter Ceramic ICS-116-80 фиксиран параван 80×200, прозрачно стъкло, златен профил (194,06 €) + линеен сифон Rea Neox Slim Pro Gold 80 см (58,03 €), плочки на пода",
+    "price_eur": 252.09,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/evtini-paravani-za-bania/inter-ceramic-ics-116-80-stacionaren-paravan-za-bania-s-prozrachno-st-klo-profil-zlato-80x200-sm",
+    "color_hex": "#c8a55a",
+    "finish": "brass",
+    "style": [
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "clear glass, thin gold frame",
+    "note_en": "Budget brass option (cheapest gold so far was €288); both in stock; tiled walk-in needs a sloped screed to the drain; drain is polished, profile matt-ish gold.",
+    "note_bg": "Евтин вариант в злато (досега най-евтиният беше 288 €); и двете налични; walk-in с плочки иска замазка с наклон към сифона; сифонът е гланц, профилът по-матов.",
+    "photo": "alt/b_shower_11.jpg",
+    "shape": {
+     "walkin": 1,
+     "tray": "tiled",
+     "glassH": 1.96
+    }
    }
   ],
   "b_showersys.jpg": [
@@ -7701,6 +10022,97 @@
     "photo": "alt/b_showersys_10.jpg",
     "shape": {
      "d": 0.31
+    }
+   },
+   {
+    "name_en": "Shower set: gold thermostat",
+    "name_bg": "Душ система: злато, термостат",
+    "product_en": "Rea Bliss Gold P8806 thermostatic shower system, Ø200 head, 1000 mm rail, polished gold",
+    "product_bg": "Rea Bliss Gold P8806 душ система с термостат, пита Ø200, тръба 1000 мм, гланцово злато",
+    "price_eur": 231.86,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/rea-p8806-bliss-gold-dush-sistema-s-termostaten-smesitel-zlato-glanc",
+    "color_hex": "#d4b25e",
+    "finish": "brass",
+    "style": [
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "shiny gold, round head",
+    "note_en": "Budget brass with a thermostat and a 1000 mm rail (fits the ≤ 115 cm column limit); polished not brushed; 'on request' at formabania.",
+    "note_bg": "Евтин месинг с термостат и тръба 1000 мм (влиза в лимита ≤ 115 см); гланцово, не четкано злато; „при запитване“ във formabania.",
+    "photo": "alt/b_showersys_11.jpg",
+    "shape": {
+     "round": 1
+    }
+   },
+   {
+    "name_en": "Shower set: matt white",
+    "name_bg": "Душ система: бял мат",
+    "product_en": "Inter Ceramic Bianca 6394W shower system with mixer, column 1050 mm, matt white",
+    "product_bg": "Inter Ceramic Bianca 6394W душ система със смесител, колона 1050 мм, бял мат",
+    "price_eur": 333.83,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/inter-ceramic-6394w-dush-sistema-bianca-bial-mat",
+    "color_hex": "#f2f2f0",
+    "finish": "white",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "all matt white column",
+    "note_en": "Fills the white gap; 1050 mm fits the low ceiling; in stock; the shop does not say whether the mixer is thermostatic – assume a single-lever mixer.",
+    "note_bg": "Запълва липсата на бяло; 1050 мм влиза под ниския таван; налична; магазинът не пише дали смесителят е термостатен – приемете едноръкохватков.",
+    "photo": "alt/b_showersys_12.jpg",
+    "shape": {
+     "round": 1
+    }
+   },
+   {
+    "name_en": "Shower set: brushed steel",
+    "name_bg": "Душ система: четкан инокс",
+    "product_en": "Karag Eternity S16058 shower system with single-lever mixer, Ø250 head, stainless 316, brushed steel",
+    "product_bg": "Karag Eternity S16058 душ система с едноръкохватков смесител, пита Ø250, неръждаема стомана 316, четкан инокс",
+    "price_eur": 329.0,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/karag-s16058-eternity-brushed-steel-душ-система-със-смесител,-неръждаема-стомана,-инокс",
+    "color_hex": "#a8a8a6",
+    "finish": "steel",
+    "style": [
+     "minimal",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "solid brushed stainless",
+    "note_en": "Mid-price brushed steel (matches the Karag Eternity basin mixers already listed); in stock; not thermostatic and column height not stated – check ≤ 115 cm.",
+    "note_bg": "Четкан инокс в средна цена (в тон с вече дадените смесители Karag Eternity); наличен; без термостат, височината не е посочена – проверете ≤ 115 см.",
+    "photo": "alt/b_showersys_13.jpg",
+    "shape": {
+     "round": 1
+    }
+   },
+   {
+    "name_en": "Shower set: graphite",
+    "name_bg": "Душ система: графит",
+    "product_en": "Grohe Euphoria System 310 26075AL0 thermostatic shower system, Ø310 head, 1016 mm, brushed hard graphite",
+    "product_bg": "Grohe Euphoria System 310 26075AL0 душ система с термостат, пита Ø310, 1016 мм, графит мат",
+    "price_eur": 1209.0,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/grohe-26075al0-euphoria-system-310-dush-sistema-s-termostat-grafit-mat",
+    "color_hex": "#4a4a4c",
+    "finish": "steel",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "dark brushed gunmetal",
+    "note_en": "Gunmetal premium, same system as the listed steel/gold Euphoria; in stock; 1016 mm fits; finish list has no gunmetal – render dark grey.",
+    "note_bg": "Премиум графит, същата система като дадените Euphoria в инокс/злато; налична; 1016 мм влиза; няма стойност gunmetal – показвайте тъмносиво.",
+    "photo": "alt/b_showersys_14.jpg",
+    "shape": {
+     "round": 1
     }
    }
   ],
@@ -8148,6 +10560,79 @@
      "vw": 0.6,
      "vd": 0.45
     }
+   },
+   {
+    "name_en": "Vanity: black, ceramic basin",
+    "name_bg": "Шкаф: черен с керамична мивка",
+    "product_en": "Arvipo Caserta 60 wall-hung vanity, 2 drawers, ceramic basin, 60×45×63 cm, colour to RAL (order RAL 9005 black)",
+    "product_bg": "Arvipo Caserta 60, окачен шкаф с 2 чекмеджета и керамична мивка, 60×45×63 см, цвят по RAL (поръчва се RAL 9005 черен)",
+    "price_eur": 424.54,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/шкафове-за-баня/dolen-shkaf-s-mivka-ar1060r-ral",
+    "color_hex": "#1f1f1f",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "black drawers, white basin",
+    "note_en": "Fills the black-with-basin gap at mid price; PVC body, fits 60×45; RAL colour is made to order – ask for matt black and lead time (photo shows white).",
+    "note_bg": "Запълва липсата на черен шкаф с мивка в средна цена; PVC корпус, влиза в 60×45; RAL цвят се прави по поръчка – поискайте черен мат и срок (снимката е бяла).",
+    "photo": "alt/b_vanity2_9.jpg",
+    "shape": {
+     "vw": 0.6,
+     "vd": 0.45
+    }
+   },
+   {
+    "name_en": "Vanity: black fluted + black basin",
+    "name_bg": "Шкаф: черен рифелен + черна мивка",
+    "product_en": "Karag Dress 60 Coal fluted wall-hung cabinet 59×46×40 cm (€550) + Coycama Tre countertop basin 51×35, matt black (€152.88)",
+    "product_bg": "Karag Dress 60 Coal, окачен рифелен шкаф 59×46×40 см (550 €) + Coycama Tre мивка върху плот 51×35, черен мат (152,88 €)",
+    "price_eur": 702.88,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/шкафове-за-баня/karag-dress-60-coal-shkaf-za-bania-ot-vodoustoichiv-mdf-590x455x400mm-cheren",
+    "color_hex": "#1c1b1a",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "all-black fluted, vessel basin",
+    "note_en": "Fluted black (Coal) moisture-proof MDF/plywood, both in stock; the shop also sells matching HPL/solid tops (price on request) – the bowl needs a tall or wall mixer.",
+    "note_bg": "Рифелен черен (Coal) влагоустойчив MDF/шперплат, и двете налични; магазинът предлага и плотове HPL/solid (цена при запитване) – купата иска висок или стенен смесител.",
+    "photo": "alt/b_vanity2_10.jpg",
+    "shape": {
+     "counter": 1,
+     "vw": 0.59,
+     "vd": 0.46,
+     "cab": 0
+    }
+   },
+   {
+    "name_en": "Vanity: white handleless",
+    "name_bg": "Шкаф: бял без дръжки",
+    "product_en": "Arvipo Iberis 60 wall-hung vanity, 2 soft-close handleless drawers, ceramic basin, 60×42×65 cm, white",
+    "product_bg": "Arvipo Iberis 60, окачен шкаф с 2 чекмеджета с плавно затваряне без дръжки, керамична мивка, 60×42×65 см, бял",
+    "price_eur": 361.95,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/шкафове-за-баня/iberis-shkaf-s-mivka-600x420x650mm-2-chekmedzheta-bial",
+    "color_hex": "#f2f2f0",
+    "finish": "",
+    "style": [
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "plain white, finger-pull fronts",
+    "note_en": "Plain white handleless fronts (finger pull), basin included, only 42 deep; in stock; PVC, so water-safe.",
+    "note_bg": "Гладки бели фронтове без дръжки, мивката е включена, само 42 см дълбок; наличен; PVC – не се влияе от вода.",
+    "photo": "alt/b_vanity2_11.jpg",
+    "shape": {
+     "vw": 0.6,
+     "vd": 0.42
+    }
    }
   ],
   "b_basinmix.jpg": [
@@ -8363,6 +10848,69 @@
     "note_en": "Same Essence S as the current black, in gold PVD",
     "note_bg": "Същият Essence S като сегашния черен, в злато PVD",
     "photo": "alt/b_basinmix_10.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Basin mixer: gunmetal",
+    "name_bg": "Смесител мивка: антрацит",
+    "product_en": "Karag Lea Gun Metal B05001 basin mixer, anthracite",
+    "product_bg": "Karag Lea Gun Metal B05001 смесител за мивка, антрацит",
+    "price_eur": 163.3,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/karag-lea-b05001-gun-metal-smesitel-za-mivka-antracit",
+    "color_hex": "#4a4a4c",
+    "finish": "steel",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "dark gunmetal, square",
+    "note_en": "Mid-price gunmetal, in stock; 154 mm high, fine for the basin; no 'gunmetal' in the finish list – render dark grey.",
+    "note_bg": "Антрацит в средна цена, наличен; висок 154 мм, подходящ за мивката; няма стойност gunmetal – показвайте тъмносиво.",
+    "photo": "alt/b_basinmix_11.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Basin mixer: graphite",
+    "name_bg": "Смесител мивка: графит",
+    "product_en": "Grohe Essence S-size basin mixer with waste 24171AL1, brushed hard graphite",
+    "product_bg": "Grohe Essence размер S, смесител за мивка с изпразнител 24171AL1, графит мат",
+    "price_eur": 265.0,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/grohe-24171al1-essence-смесител-за-умивалник-1-2-,-едноръкохватков,-s-размер,-графит-мат",
+    "color_hex": "#4a4a4c",
+    "finish": "steel",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "brushed graphite, slim round",
+    "note_en": "Premium gunmetal, same model as the listed black/gold Essence; in stock; matches the graphite bath mixer and accessories.",
+    "note_bg": "Премиум графит, същият модел като дадените Essence черен/злато; наличен; в тон с графитния смесител за вана и аксесоарите.",
+    "photo": "alt/b_basinmix_12.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Basin mixer: SuperSteel",
+    "name_bg": "Смесител мивка: SuperSteel",
+    "product_en": "Grohe Essence S-size basin mixer with waste 24171DC1, SuperSteel (brushed)",
+    "product_bg": "Grohe Essence размер S, смесител за мивка с изпразнител 24171DC1, SuperSteel (четкан)",
+    "price_eur": 230.0,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/grohe-24171dc1-essence-смесител-за-умивалник-1-2-,-едноръкохватков,-s-размер,-инокс",
+    "color_hex": "#a8a8a6",
+    "finish": "steel",
+    "style": [
+     "minimal",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "brushed steel, slim round",
+    "note_en": "Premium brushed steel (only budget Karag steel listed so far); in stock; pairs with the listed Essence SuperSteel bath mixer.",
+    "note_bg": "Премиум четкана стомана (досега само евтини Karag); наличен; в комплект с дадения смесител за вана Essence SuperSteel.",
+    "photo": "alt/b_basinmix_13.jpg",
     "shape": {}
    }
   ],
@@ -8796,6 +11344,91 @@
     "note_en": "Matches Grohe Essence gold mixers",
     "note_bg": "Пасва на Grohe Essence в злато",
     "photo": "alt/b_acc_9.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Accessories: satin steel",
+    "name_bg": "Аксесоари: сатиниран инокс",
+    "product_en": "Karag UNO satin inox: roll holder 140999 (€29.29), 2 × hook 120999 (€24.97 each), wall brush 170199 (€94.96)",
+    "product_bg": "Karag UNO сатиниран инокс: поставка за хартия 140999 (29,29 €), 2 × закачалка 120999 (по 24,97 €), стенна четка 170199 (94,96 €)",
+    "price_eur": 174.19,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/karag-3800201586009-uno-140999-postavka-za-toaletna-xartiia-saten",
+    "color_hex": "#a8a8a6",
+    "finish": "steel",
+    "style": [
+     "minimal",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "brushed steel, square",
+    "note_en": "Mid-price brushed steel; all three parts are 'on request' at formabania – ask for stock.",
+    "note_bg": "Сатиниран инокс в средна цена; и трите части са „при запитване“ във formabania – питайте за наличност.",
+    "photo": "alt/b_acc_10.jpg",
+    "shape": {
+     "square": 1
+    }
+   },
+   {
+    "name_en": "Accessories: brushed gold",
+    "name_bg": "Аксесоари: четкано злато",
+    "product_en": "Omnires Modern Project: roll holder MP60510GLB brushed gold (€42.30), toilet brush MP60620GLB brushed gold (€60.16), 2 × hook MP60110GL gold (€14.81 each)",
+    "product_bg": "Omnires Modern Project: поставка за хартия MP60510GLB четкано злато (42,30 €), четка MP60620GLB четкано злато (60,16 €), 2 × закачалка MP60110GL злато (по 14,81 €)",
+    "price_eur": 132.08,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/omnires-mp60510glb-modern-project-d-rzhach-za-toaletna-xartiia-chetkano-zlato",
+    "color_hex": "#c8a55a",
+    "finish": "brass",
+    "style": [
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "brushed gold, slim round",
+    "note_en": "Fills the mid-price brass slot; in stock; the hook exists only in polished gold, so it is a touch shinier than the holder and brush.",
+    "note_bg": "Запълва средната цена за месинг; налични; закачалката я има само в гланцово злато – малко по-лъскава от поставката и четката.",
+    "photo": "alt/b_acc_11.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Accessories: graphite",
+    "name_bg": "Аксесоари: графит",
+    "product_en": "Grohe Essentials Brushed Hard Graphite: roll holder 40689AL1 (€60), wall brush 40374AL1 (€57.45), 2 × hook 40364AL1 (€27 each)",
+    "product_bg": "Grohe Essentials графит мат: поставка за хартия 40689AL1 (60 €), стенна четка 40374AL1 (57,45 €), 2 × закачалка 40364AL1 (по 27 €)",
+    "price_eur": 171.45,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/grohe-40689al1-essentials-postavka-za-toaletna-xartiia-brushed-hard-graphite",
+    "color_hex": "#4a4a4c",
+    "finish": "steel",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "dark brushed gunmetal",
+    "note_en": "Gunmetal set matching the graphite Grohe mixers below; in stock; finish list has no 'gunmetal', so set as steel – render it dark grey.",
+    "note_bg": "Графитен комплект в тон с графитените смесители Grohe; налични; в списъка няма „gunmetal“, затова е steel – да се показва тъмносив.",
+    "photo": "alt/b_acc_12.jpg",
+    "shape": {}
+   },
+   {
+    "name_en": "Accessories: gunmetal basic",
+    "name_bg": "Аксесоари: антрацит, базови",
+    "product_en": "Karag Artemis Gun Metal: roll holder A0352445 (€21), 2 × towel hook A0351045 (€16 each)",
+    "product_bg": "Karag Artemis Gun Metal: държач за хартия A0352445 (21 €), 2 × закачалка A0351045 (по 16 €)",
+    "price_eur": 53.0,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/karag-artemis-gun-metal-a0352445-d-rzhach-za-toaletna-xartiia-antracit",
+    "color_hex": "#4a4a4c",
+    "finish": "steel",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "budget",
+    "look": "anthracite metal, round",
+    "note_en": "Budget gunmetal, in stock; the range has no toilet brush, so add any dark free-standing brush.",
+    "note_bg": "Евтин антрацит, наличен; в серията няма четка за тоалетна – добавете някоя тъмна свободностояща.",
+    "photo": "alt/b_acc_13.jpg",
     "shape": {}
    }
   ],
@@ -9614,6 +12247,132 @@
     "note_bg": "С ≈ 103 € по-скъпо; единственото намерено терацо – на страницата НЯМА клас на приплъзване (R) и размер на кашона (1,44 м² е от кода); да се поиска R10 от магазина преди да се избере за мокрия под.",
     "photo": "alt/b_black_16.jpg",
     "tex": "alt/b_black_16_t.jpg"
+   },
+   {
+    "name_en": "Floor: anthracite hex R10",
+    "name_bg": "Под: антрацитен шестоъгълник R10",
+    "product_en": "Equipe Hexatile Cement Black 17.5×20 matt porcelain, R10, 17 boxes (12.1 m²) – €66.05/m²",
+    "product_bg": "Equipe Hexatile Cement Black 17,5×20, матов гранитогрес, R10, 17 кашона (12,1 м²) – 66,05 €/м²",
+    "price_eur": 801.71,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/hexatile-cement-black-175x20sm",
+    "color_hex": "#4a4846",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "charcoal cement hexagons",
+    "note_en": "R10 and floor-heating approved per the shop; in stock; hex edges need careful cutting at walls and the shower; dark cement grey rather than pure black.",
+    "note_bg": "R10 и подходящ за подово отопление според магазина; наличен; ръбовете изискват внимателно рязане до стени и душа; тъмен циментов, не чисто черен.",
+    "photo": "alt/b_black_17.jpg",
+    "tex": "alt/b_black_17_t.jpg"
+   },
+   {
+    "name_en": "Shower: black penny mosaic",
+    "name_bg": "Душ: черна кръгла мозайка",
+    "product_en": "Intermatex Penny Black matt porcelain mosaic, sheet 29.4×31.5 cm, 125 sheets (≈ 11.6 m²) – €8.18/sheet",
+    "product_bg": "Intermatex Penny Black, матова порцеланова мозайка, лист 29,4×31,5 см, 125 листа (≈ 11,6 м²) – 8,18 €/лист",
+    "price_eur": 1022.5,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/29-431-5-cm-mozajka-intermatex-penny-black-matt-matirana",
+    "color_hex": "#1e1e1e",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "matt black penny rounds",
+    "note_en": "Many grout joints give grip in the shower (no R value published); shop says NOT for floor heating – use it in the shower only and keep the heating mat outside.",
+    "note_bg": "Многото фуги дават сцепление в душа (няма обявен R клас); магазинът пише, че НЕ е за подово отопление – само за душа, мата извън него.",
+    "photo": "alt/b_black_18.jpg",
+    "tex": "alt/b_black_18_t.jpg"
+   },
+   {
+    "name_en": "Floor: warm travertine-look R10",
+    "name_bg": "Под: топъл травертин R10",
+    "product_en": "Rapolano 9013E11 45.6×45.6 anti-slip porcelain, R10, 10 packs (12.5 m²) – €12.78/m²",
+    "product_bg": "Раполано 9013Е11 45,6×45,6, антислип гранитогрес, R10, 10 пакета (12,5 м²) – 12,78 €/м²",
+    "price_eur": 159.7,
+    "shop": "Masterhaus",
+    "url": "https://www.masterhaus.bg/bg/product/243309-granitogres-45-6-h-45-6sm-antislip-r10-rapolano-9013-e11-kamyk-bezh",
+    "color_hex": "#c9b28c",
+    "finish": "",
+    "style": [
+     "cozy",
+     "sauna"
+    ],
+    "tier": "budget",
+    "look": "rustic beige travertine patchwork",
+    "note_en": "Cheapest R10 option, made in Bulgaria; print imitates laid travertine pieces (busy pattern); 9 packs (11.25 m²) would be slightly short, so 10.",
+    "note_bg": "Най-евтиният R10 вариант, българско производство; рисунката имитира наредени парчета травертин (пъстро); 9 пакета (11,25 м²) не стигат, затова 10.",
+    "photo": "alt/b_black_19.jpg",
+    "tex": "alt/b_black_19_t.jpg"
+   },
+   {
+    "name_en": "Floor: sand stone R10, large",
+    "name_bg": "Под: пясъчен камък R10, голям",
+    "product_en": "Karnis Sand Matt 60×120 porcelain, R10, 8 boxes (11.52 m²) – €44.90/m²",
+    "product_bg": "Karnis Sand Matt 60×120, гранитогрес, R10, 8 кашона (11,52 м²) – 44,90 €/м²",
+    "price_eur": 517.28,
+    "shop": "Masterhaus",
+    "url": "https://www.masterhaus.bg/bg/product/247660-granitogres-karnis-sand-matt-r10-60h120-sm-pjasychen-mat-1-44m2-kashon",
+    "color_hex": "#d6c8b0",
+    "finish": "",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "premium",
+    "look": "soft sand limestone/travertine veins",
+    "note_en": "Calm travertine-like sand stone, R10, sale price (brochure €59.90/m²); 60×120 in a 2.47×2.01 room means many cuts and is hard to slope towards a drain.",
+    "note_bg": "Спокоен пясъчен камък тип травертин, R10, промо цена (по брошура 59,90 €/м²); 60×120 в баня 2,47×2,01 означава много рязане и трудни наклони към сифон.",
+    "photo": "alt/b_black_20.jpg",
+    "tex": "alt/b_black_20_t.jpg"
+   },
+   {
+    "name_en": "Floor: grey terrazzo",
+    "name_bg": "Под: сиво терацо",
+    "product_en": "Keros Galaxy Gris 60×60 matt porcelain, terrazzo look, 8 boxes (11.36 m²) – €21.93/m²",
+    "product_bg": "Keros Galaxy Gris 60×60, матов гранитогрес с вид на терацо, 8 кашона (11,36 м²) – 21,93 €/м²",
+    "price_eur": 249.12,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/granitogres-keros-galaxy-gris-mat-60x60sm-a025-142m2kashon",
+    "color_hex": "#7d7b78",
+    "finish": "",
+    "style": [
+     "modern",
+     "minimal"
+    ],
+    "tier": "budget",
+    "look": "grey terrazzo with ochre/black chips",
+    "note_en": "Real terrazzo look, in stock – but NO slip rating is published (no R10 terrazzo found in BG shops); ask Keros for the R value before using it as the bathroom floor.",
+    "note_bg": "Истински вид терацо, налично – но НЯМА обявен клас на плъзгане (не открих терацо с R10 в БГ магазини); поискайте R стойност от Keros преди да го ползвате за под.",
+    "photo": "alt/b_black_21.jpg",
+    "tex": "alt/b_black_21_t.jpg"
+   },
+   {
+    "name_en": "Floor: light terrazzo",
+    "name_bg": "Под: светло терацо",
+    "product_en": "Terrazzo Mix 60×60 matt porcelain, 11 boxes (11.88 m²) – €22.45/m²",
+    "product_bg": "Terrazzo Mix 60×60, матов гранитогрес, 11 кашона (11,88 м²) – 22,45 €/м²",
+    "price_eur": 266.71,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/teratso-miks-mat-60x60sm-1k-granitogres-108-kash",
+    "color_hex": "#d9d6d0",
+    "finish": "",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "off-white base, large dark chips",
+    "note_en": "Light terrazzo with big brown/black chips, in stock; matt but slip rating not stated – check before ordering, or use it only outside the shower tray.",
+    "note_bg": "Светло терацо с едри кафяви/черни зърна, налично; матово, но без обявен клас на плъзгане – проверете преди поръчка или го ползвайте само извън душ корито.",
+    "photo": "alt/b_black_22.jpg",
+    "tex": "alt/b_black_22_t.jpg"
    }
   ],
   "b_wood.jpg": [
@@ -10011,6 +12770,128 @@
     "note_bg": "Скулптурен релеф с леки мраморни жилки; може да се комбинира с гладкия Kalate White (същата цена) по обикновените стени.",
     "photo": "alt/b_wood_19.jpg",
     "tex": "alt/b_wood_19_t.jpg"
+   },
+   {
+    "name_en": "Walls: terracotta zellige-look",
+    "name_bg": "Стени: теракота тип зелиж",
+    "product_en": "Mainzu Riviera Rouge 15×30 glossy handmade-look wall tile, 22 boxes (22 m²)",
+    "product_bg": "Mainzu Riviera Rouge 15×30, гланциран фаянс с ръчен вид, 22 кашона (22 м²)",
+    "price_eur": 726.0,
+    "shop": "Siko",
+    "url": "https://siko.bg/faience-riveira-rouge-15-30",
+    "color_hex": "#b4564a",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "glossy terracotta-red, cloudy glaze",
+    "note_en": "Fills the terracotta zellige gap: uneven glossy glaze in clay red; €33/m², 1 m² boxes; Siko marks it 'available' (from supplier), confirm lead time.",
+    "note_bg": "Запълва липсата на теракота тип зелиж: неравна гланцова глазура в глинено червено; 33 €/м², кашон 1 м²; в Сико е „наличен“ (от доставчик) – уточнете срока.",
+    "photo": "alt/b_wood_20.jpg",
+    "tex": "alt/b_wood_20_t.jpg"
+   },
+   {
+    "name_en": "Walls: matt terracotta cotto",
+    "name_bg": "Стени: матова теракота",
+    "product_en": "Mainzu Aterra Cotto 15×30 matt terracotta-look tile, 22 boxes (22 m²)",
+    "product_bg": "Mainzu Aterra Cotto 15×30, матова плочка с вид на теракота, 22 кашона (22 м²)",
+    "price_eur": 792.0,
+    "shop": "Siko",
+    "url": "https://siko.bg/terakot-aterra-cotto",
+    "color_hex": "#c27a4f",
+    "finish": "",
+    "style": [
+     "cozy",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "matt sun-baked clay, handmade edges",
+    "note_en": "Matt, handmade-looking terracotta (sold as a floor tile, fine on walls, a bit heavier); pre-order only at Siko – ask for delivery time.",
+    "note_bg": "Матова теракота с ръчен вид (продава се като подова, подходяща и за стени, малко по-тежка); само с предварителна поръчка в Сико – питайте за срок.",
+    "photo": "alt/b_wood_21.jpg",
+    "tex": "alt/b_wood_21_t.jpg"
+   },
+   {
+    "name_en": "Walls: terracotta brick slips",
+    "name_bg": "Стени: теракотени тухлички",
+    "product_en": "Ege London Cotto 6×25 matt porcelain, 72 boxes (21.6 m²)",
+    "product_bg": "Ege London Cotto 6×25, матов гранитогрес, 72 кашона (21,6 м²)",
+    "price_eur": 258.12,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/6x25sm-london-cotto",
+    "color_hex": "#a8714f",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "budget",
+    "look": "mixed clay-brick strips",
+    "note_en": "Cheapest warm option (sale €11.95/m², was €19.11); small 6×25 strips in mixed terracotta tones – about 1,440 pieces, so more tiling labour.",
+    "note_bg": "Най-евтиният топъл вариант (промо 11,95 €/м², преди 19,11 €); малки ивици 6×25 в смесени теракотени тонове – около 1440 бр., повече труд за редене.",
+    "photo": "alt/b_wood_22.jpg",
+    "tex": "alt/b_wood_22_t.jpg"
+   },
+   {
+    "name_en": "Walls: warm sand handmade",
+    "name_bg": "Стени: топъл пясъчен, ръчен вид",
+    "product_en": "Mainzu Jungle Earth 10×30 glossy handmade-look wall tile, 21 boxes (21.4 m²)",
+    "product_bg": "Mainzu Jungle Earth 10×30, гланциран фаянс с ръчен вид, 21 кашона (21,4 м²)",
+    "price_eur": 642.6,
+    "shop": "Siko",
+    "url": "https://siko.bg/faiance-jungle-earth-10-30",
+    "color_hex": "#c9a77c",
+    "finish": "",
+    "style": [
+     "cozy",
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "warm beige-sand, soft gloss",
+    "note_en": "Warm sand/beige small format, can be laid as a vertical stack; €30/m² (€30.60 per 1.02 m² box); Siko marks it 'available' (supplier stock).",
+    "note_bg": "Топъл пясъчно-бежов малък формат, може да се реди вертикално; 30 €/м² (30,60 € за кашон 1,02 м²); в Сико е „наличен“ (склад на доставчик).",
+    "photo": "alt/b_wood_23.jpg",
+    "tex": "alt/b_wood_23_t.jpg"
+   },
+   {
+    "name_en": "Walls: sage glazed stack",
+    "name_bg": "Стени: салвиево-зелен гланц",
+    "product_en": "Mainzu Cinque Terre Emerald 10×30 glossy handmade-look wall tile, 21 boxes (21.4 m²)",
+    "product_bg": "Mainzu Cinque Terre Emerald 10×30, гланциран фаянс с ръчен вид, 21 кашона (21,4 м²)",
+    "price_eur": 642.6,
+    "shop": "Siko",
+    "url": "https://siko.bg/faience-cinque-terre-emerald-10-30",
+    "color_hex": "#7f8f5a",
+    "finish": "",
+    "style": [
+     "cozy"
+    ],
+    "tier": "mid",
+    "look": "olive-sage glaze, vertical stack",
+    "note_en": "Greener and cheaper than the listed Cerlat Sage, shown laid as a vertical stack; in stock at Siko, €30/m².",
+    "note_bg": "По-зелен и по-евтин от вече дадения Cerlat Sage, показан в вертикална подредба; наличен в Сико, 30 €/м².",
+    "photo": "alt/b_wood_24.jpg",
+    "tex": "alt/b_wood_24_t.jpg"
+   },
+   {
+    "name_en": "Walls: bone zellige-look",
+    "name_bg": "Стени: костен цвят тип зелиж",
+    "product_en": "Keros Capricci Bone 5×25 glossy porcelain, 36 boxes (21.6 m²)",
+    "product_bg": "Keros Capricci Bone 5×25, гланциран гранитогрес, 36 кашона (21,6 м²)",
+    "price_eur": 904.61,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/granitogres-keros-capricci-bone-glants-m180-5x25-06-m2kashon",
+    "color_hex": "#e3dccb",
+    "finish": "",
+    "style": [
+     "minimal",
+     "cozy"
+    ],
+    "tier": "premium",
+    "look": "light bone, wavy zellige gloss",
+    "note_en": "Very slim 5×25 stick with wavy zellige-style glaze in warm off-white; in stock; only single-tile shots on white exist, so no texture photo.",
+    "note_bg": "Тясна плочка 5×25 с вълниста гланцова глазура в топло бяло; налична; има само снимки на единична плочка на бял фон, затова без текстура.",
+    "photo": "alt/b_wood_25.jpg"
    }
   ],
   "b_ceil.png": [
@@ -10402,6 +13283,58 @@
      "glow": "#ffd09a",
      "boost": 1.4
     }
+   },
+   {
+    "name_en": "LED: warm silicone neon",
+    "name_bg": "LED: топъл силиконов неон",
+    "product_en": "ACA Lighting N4X101227 LED neon 24 V 12 W/m 2700 K IP67, 5 m (€39.00) + Cobalt Electro 23-0001-32 IP67 24 V 74 W driver (€25.05)",
+    "product_bg": "ACA Lighting N4X101227 LED неон 24 V 12 W/m 2700 K IP67, 5 м (39,00 €) + захранване Cobalt Electro 23-0001-32 IP67 24 V 74 W (25,05 €)",
+    "price_eur": 64.05,
+    "shop": "LED-Zona",
+    "url": "https://www.led-zona.bg/p/gavkav-led-neon-aca-lighting-n4x101227-2700k-24v-12w-m-ip67-5-m/",
+    "color_hex": "#ffb46b",
+    "finish": "",
+    "style": [
+     "modern",
+     "minimal",
+     "cozy",
+     "sauna"
+    ],
+    "tier": "budget",
+    "look": "dot-free soft warm line",
+    "note_en": "Silicone neon is sealed and dot-free, so no profile is needed in the wet zone (mount with clips); softer 250 lm/m glow; cuttable every 5 cm.",
+    "note_bg": "Силиконовият неон е херметичен и без точки, не иска профил в мократа зона (монтаж с клипси); по-мека светлина 250 lm/m; реже се през 5 см.",
+    "photo": "alt/b_led_6.jpg",
+    "shape": {
+     "glow": "#ffc98a",
+     "boost": 1.4
+    }
+   },
+   {
+    "name_en": "LED: bright warm neon",
+    "name_bg": "LED: ярък топъл неон",
+    "product_en": "Bergmen Neon Flex HS 24 V 14 W/m 2700 K 468 lm/m IP67, 5 m (€216.78) + Cobalt Electro IP67 24 V 100 W driver (€30.24)",
+    "product_bg": "Bergmen Neon Flex HS 24 V 14 W/m 2700 K 468 lm/m IP67, 5 м (216,78 €) + захранване Cobalt Electro IP67 24 V 100 W (30,24 €)",
+    "price_eur": 247.02,
+    "shop": "LED-Zona",
+    "url": "https://www.led-zona.bg/p/tolo-byal-led-neon-bergmen-neon-flex-hs-24-v-dc-14-w-m-2700-k-468-lm-m-ip67-5-m/",
+    "color_hex": "#ffb46b",
+    "finish": "",
+    "style": [
+     "modern",
+     "minimal",
+     "cozy",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "even, brighter warm glow",
+    "note_en": "Pro IP67 neon, almost twice the light of the ACA one, 120° beam, 3-year warranty; 100 W driver because 5 m draws 70 W.",
+    "note_bg": "Професионален IP67 неон, почти двойно повече светлина от ACA, 120° разсейване, 3 г. гаранция; 100 W захранване, защото 5 м теглят 70 W.",
+    "photo": "alt/b_led_7.jpg",
+    "shape": {
+     "glow": "#ffc98a",
+     "boost": 1.4
+    }
    }
   ],
   "b_membrane.jpg": [
@@ -10601,6 +13534,96 @@
     "note_en": "≈ €137 more; the light source sits deep in the tube so it doesn't glare in the bath; brighter (650 lm); 3000 K; needs 60 mm depth.",
     "note_bg": "С ≈ 137 € по-скъпо; светлината е дълбоко в тубата и не заслепява от ваната; по-ярки (650 lm); 3000 K; искат 60 мм дълбочина.",
     "photo": "alt/b_spot_7.jpg",
+    "shape": {
+     "ring": 1
+    }
+   },
+   {
+    "name_en": "Spots: basic black",
+    "name_bg": "Луни: прости черни",
+    "product_en": "4 × Ultralux FBGU10BK IP44 round black GU10, Ø84 mm (€3.77) + 4 × Philips MASTER Value GU10 3.7 W 2700 K 60° dimmable (€7.20)",
+    "product_bg": "4 × Ultralux FBGU10BK IP44, кръгла черна GU10, Ø84 мм (3,77 €) + 4 × Philips MASTER Value GU10 3,7 W 2700 K 60°, димируема (7,20 €)",
+    "price_eur": 43.88,
+    "shop": "LED-Zona",
+    "url": "https://www.led-zona.bg/p/luna-za-banya-ultarlux-fbgu10bk-krag-aluminiy-staklo-ip44-cherna/",
+    "color_hex": "#1e1e1e",
+    "finish": "black",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "budget",
+    "look": "plain black ring, glass",
+    "note_en": "Cheapest black set; IP44 is fine outside the shower – keep IP65 spots above the shower itself.",
+    "note_bg": "Най-евтиният черен комплект; IP44 е достатъчно извън душа – над самия душ дръжте IP65.",
+    "photo": "alt/b_spot_8.jpg",
+    "shape": {
+     "ring": 1
+    }
+   },
+   {
+    "name_en": "Spots: low black LED 2700 K",
+    "name_bg": "Луни: ниски черни LED 2700 K",
+    "product_en": "4 × Ledvance 4099854000126 recessed LED 8 W 2700 K 640 lm CRI90, IP44, dimmable, black, Ø81×42 mm – €35.89 each",
+    "product_bg": "4 × Ledvance 4099854000126 LED луна 8 W 2700 K 640 lm CRI90, IP44, димируема, черна, Ø81×42 мм – 35,89 € бр.",
+    "price_eur": 143.56,
+    "shop": "LED-Zona",
+    "url": "https://www.led-zona.bg/p/led-luna-za-vgrajdane-220v-8w-2700k-640lm-ip44-36-cri90-dimiruema-ledvance-4099854000126/",
+    "color_hex": "#1e1e1e",
+    "finish": "black",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "small black, integrated LED",
+    "note_en": "Only 42 mm deep – best for the low 2.12 m ceiling and the slat battens; true 2700 K, CRI90, dimmable; IP44, so not directly over the shower.",
+    "note_bg": "Само 42 мм дълбочина – най-подходяща за ниския таван 2,12 м и летвите; истински 2700 K, CRI90, димируема; IP44 – не точно над душа.",
+    "photo": "alt/b_spot_9.jpg",
+    "shape": {
+     "ring": 1
+    }
+   },
+   {
+    "name_en": "Spots: white IP65",
+    "name_bg": "Луни: бели IP65",
+    "product_en": "4 × Searchlight DL-GLAR IP65 recessed GU10, white/aluminium, clear glass (€14.40) + 4 × Philips MASTER Value GU10 3.7 W 2700 K 60° dimmable (€7.20)",
+    "product_bg": "4 × Searchlight DL-GLAR IP65 за вграждане GU10, бяло/алуминий, прозрачно стъкло (14,40 €) + 4 × Philips MASTER Value GU10 3,7 W 2700 K 60°, димируема (7,20 €)",
+    "price_eur": 86.4,
+    "shop": "LED-Zona",
+    "url": "https://www.led-zona.bg/p/lunichka-za-banya-searchlighting-dl-glar-gu10-ip65-vlagozashtitena-vgradena-luna-za-banya-i-mokri-pomeshtenia/",
+    "color_hex": "#f2f2f0",
+    "finish": "white",
+    "style": [
+     "minimal"
+    ],
+    "tier": "mid",
+    "look": "white trim, glass cover",
+    "note_en": "Mid-price white IP65 with replaceable GU10 bulb; usable over the shower; in stock.",
+    "note_bg": "Бяла IP65 в средна цена със сменяема GU10 крушка; може над душа; налична.",
+    "photo": "alt/b_spot_10.jpg",
+    "shape": {
+     "ring": 1
+    }
+   },
+   {
+    "name_en": "Spots: brass surface",
+    "name_bg": "Луни: месинг, открит монтаж",
+    "product_en": "4 × Maytoni Hydra C090CL-10W3K-MG surface LED 10 W 3000 K 650 lm, IP44, matt gold, Ø10.5×7 cm – €42.00 each",
+    "product_bg": "4 × Maytoni Hydra C090CL-10W3K-MG LED луна за открит монтаж 10 W 3000 K 650 lm, IP44, матово злато, Ø10,5×7 см – 42,00 € бр.",
+    "price_eur": 168.0,
+    "shop": "LED-Zona",
+    "url": "https://www.led-zona.bg/p/led-luna-maytoni-hydra-c090cl-10w3k-mg/",
+    "color_hex": "#c8a55a",
+    "finish": "brass",
+    "style": [
+     "cozy"
+    ],
+    "tier": "premium",
+    "look": "short matt-gold cylinders",
+    "note_en": "Surface-mounted, so no holes in the thermowood slats, but it hangs 7 cm below a 2.12 m ceiling; 3000 K (not 2700 K); IP44, keep out of the shower.",
+    "note_bg": "Открит монтаж – без дупки в термодървените летви, но виси 7 см под таван 2,12 м; 3000 K (не 2700 K); IP44, не над душа.",
+    "photo": "alt/b_spot_11.jpg",
     "shape": {
      "ring": 1
     }
