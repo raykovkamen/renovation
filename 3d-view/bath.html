@@ -16,12 +16,13 @@ button.on{background:#e2622f;border-color:#e2622f}
 #card a{display:inline-block;margin-top:8px;color:#8fb8f0;text-decoration:none}
 #card .x{position:absolute;right:6px;top:6px;border:0;background:none;font-size:20px;padding:0 6px}
 #card .nt{font-size:12.5px;color:#a3a39e;margin:6px 0 0}
-#var{display:none;position:fixed;left:12px;top:56px;bottom:46px;width:400px;max-width:calc(100% - 24px);overflow:auto;background:rgba(20,20,20,.93);border:1px solid #444;border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#var{display:none;z-index:10;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;position:fixed;left:12px;top:56px;bottom:46px;width:400px;max-width:calc(100% - 24px);overflow:auto;background:rgba(20,20,20,.93);border:1px solid #444;border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 #var .vtop{display:flex;justify-content:space-between;align-items:center;font-size:16px}#var .vtop .x{border:0;background:none;font-size:20px;padding:0 6px}
 #var .vsub{color:#a3a39e;font-size:12px;margin:4px 0 8px}
 #var .vtot{position:sticky;top:-10px;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:14px}#var .vtot b{color:#e2622f;font-size:18px}#var .vtot span{color:#a3a39e;margin-left:6px}
 #var .vr{display:block;margin-top:6px;padding:3px 10px;font-size:12px}
-#var .vi{border-top:1px solid #333;padding:8px 0}#var .vn{font-weight:600;margin-bottom:4px}
+#var .vi{border-top:1px solid #333;padding:4px 0}#var .vih{display:flex;width:100%;align-items:center;gap:8px;text-align:left;border:0;border-radius:6px;background:none;padding:6px 4px}#var .vih:hover{background:#262626}#var .vih span{flex:1;min-width:0}#var .vih small{display:block;color:#a3a39e;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#var .vih small b{color:#e2622f;font-weight:600}#var .vih em{font-style:normal;color:#888;font-size:12px;white-space:nowrap}#var .vih.op em{color:#e2622f}
+@media (max-width:600px){#var{left:6px;right:6px;width:auto;max-width:none;bottom:40px}}#var .vn{font-weight:600;margin-bottom:4px}
 .vcs{display:flex;flex-direction:column;gap:4px;margin-top:6px}.vh{font-size:12px;color:#a3a39e}
 .vc{display:flex;align-items:center;gap:8px;text-align:left;border-radius:8px;padding:4px 8px 4px 4px;font-size:12.5px}.vc span{flex:1}.vc img,.vc i{width:34px;height:34px;object-fit:cover;border-radius:5px;background:#fff;flex:none;display:block}
 .vc u{text-decoration:none;font-size:10px;margin-left:6px;padding:0 5px;border-radius:6px;vertical-align:1px}.vc .t-budget{background:#2f4a33}.vc .t-mid{background:#3b3b55}.vc .t-premium{background:#5a4320}
@@ -173,7 +174,7 @@ const VH={M:M0,c:h=>h?parseInt(String(h).slice(1),16):0x111111,hx:o=>o.material&
  box:(S,x0,x1,y0,y1,z0,z1,m,cast=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);o.castShadow=cast;o.receiveShadow=true;S.add(o);return o;},
  rm:(S,f)=>{const r=S.children.filter(o=>o.isMesh&&!Array.isArray(o.material)&&f(o));r.forEach(o=>S.remove(o));return r;},
  tex:(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;}};
-const TIMG={};Object.keys(TEXIMG).forEach(k=>{TIMG[k]=TEXIMG[k].map(e=>{if(!e)return null;const im=new Image();im.onload=()=>{scenes={};draw();};im.src=e.u;return {im,e};});});
+let texT=0;const texDirty=()=>{clearTimeout(texT);texT=setTimeout(()=>{scenes={};draw();},30);};const TIMG={};Object.keys(TEXIMG).forEach(k=>{TIMG[k]=TEXIMG[k].map((e,i)=>{if(!e)return null;const im=new Image();im.onload=()=>{if((vsel[k]|0)===i)texDirty();};im.src=e.u;return {im,e};});});
 function tsel(id){const a=TIMG[id];if(!a)return null;const r=a[vsel[id]|0];return r&&r.im.complete&&r.im.naturalWidth?r:null;}
 const rgbS=c=>`rgb(${c>>16&255},${c>>8&255},${c&255})`;
 // lay one tile photo as a tiled surface: tile tw x th m, lay stack | v3 (columns offset by thirds) | h2 (brick) | hr (random rows); span m; gm = joint m
@@ -212,16 +213,19 @@ function varChips(V,small){const i=vsel[V.id]|0;
  return `<div class="vcs">${small?`<div class="vh">${L==='bg'?'Варианти':'Options'} (${V.alts.length+1})</div>`:''}`+ch(0,(L==='bg'?'Сегашен: ':'Current: ')+V.base[L][1].split(/[,(:]/)[0].trim(),vfmt(V.price),V.base)+V.alts.map((a,k)=>ch(k+1,a['lab_'+L],(a.price>=V.price?'+':'')+vfmt(a.price-V.price),a)).join('')+'</div>';}
 function varSet(id,k){if(k)vsel[id]=k;else delete vsel[id];vsave();}
 function varWire(root,it){root.querySelectorAll('.vc').forEach(b=>b.onclick=()=>{varSet(b.dataset.v,+b.dataset.k);const V=VARS.find(x=>x.id===b.dataset.v);if(document.getElementById('card').style.display!=='none'||it)card(ITEMS.find(x=>x.id===V.id)||Object.assign({id:V.id,boxes:[]},V.base));});}
+let vopen=null,overVar=false;
 function varPanel(){const P=document.getElementById('var');if(!varOpen){P.style.display='none';return;}const d=varTotal(),dt=Math.round(d*1.15),n=VARS.reduce((s,V)=>s+V.alts.length,0);
  const pg=`<table class="vp"><tr><th></th>${['budget','mid','premium'].map(l=>`<th>${tl(LVN[l])}</th>`).join('')}</tr>`+Object.keys(STN).map(st=>`<tr><td>${tl(STN[st])}${st==='modern'?`<small>${L==='bg'?'сегашният е „Среден“':'current = Mid'}</small>`:''}</td>`+['budget','mid','premium'].map(lv=>{const k=PRESETS.findIndex(x=>x.st===st&&x.lv===lv),Pp=PRESETS[k];return `<td><button class="pb${presetOn(Pp)?' on':''}" data-p="${k}">${vfmt(presetTotal(Pp))}</button></td>`;}).join('')+'</tr>').join('')+'</table>';
  const tabs=`<div class="vst">${['',...Object.keys(STN)].map(st=>`<button class="${vstyle===st?'on':''}" data-s="${st}">${st?tl(STN[st]):(L==='bg'?'Всички':'All')}</button>`).join('')}</div>`;
- let g0='';const items=VARS.map(V=>{const h=V.g!==g0?`<h4>${tl(GRN[V.g])}</h4>`:'';g0=V.g;return h+`<div class="vi"><div class="vn">${V.base[L][0]}</div>${varChips(V,false)}</div>`;}).join('');
+ let g0='';const items=VARS.map(V=>{const h=V.g!==g0?`<h4>${tl(GRN[V.g])}</h4>`:'';g0=V.g;const i=vsel[V.id]|0,a=i?V.alts[i-1]:null,op=vopen===V.id;return h+`<div class="vi"><button class="vih${op?' op':''}" data-o="${V.id}"><span class="vn">${V.base[L][0]}<small>${a?`<b>${a['lab_'+L]}</b> · ${(a.price>=V.price?'+':'')+vfmt(a.price-V.price)}`:(L==='bg'?'сегашният':'current')}</small></span><em>${V.alts.length+1} ${op?'▾':'▸'}</em></button>${op?varChips(V,false):''}</div>`;}).join('');
  P.innerHTML=`<div class="vtop"><b>${L==='bg'?'Варианти':'Options'} <span>${n} ${L==='bg'?'алтернативи':'alternatives'}</span></b><button class="x">×</button></div>
  <div class="vtot">${L==='bg'?'Общо':'Total'}: <b>${vfmt(VT0+dt)}</b> <span>${dt?((dt>0?'+':'')+vfmt(dt)):(L==='bg'?'без промяна':'no change')}</span>${Object.keys(vsel).length?`<button class="vr">${L==='bg'?'Върни сегашния':'Back to current'}</button>`:''}</div>
  <p class="vsub">${L==='bg'?'Готови стилове: един клик сменя цялата стая (сумите са с 15% резерв). После сменяйте отделни неща по-долу.':'Ready-made styles: one click sets the whole room (totals include the 15% reserve). Then change single items below.'}</p>${pg}
  <p class="vsub">${L==='bg'?'Покажи вариантите за стил:':'Show options for style:'}</p>${tabs}${items}`;
  P.querySelector('.x').onclick=()=>{varOpen=false;ui();varPanel();};const r=P.querySelector('.vr');if(r)r.onclick=()=>{Object.keys(vsel).forEach(k=>delete vsel[k]);vsave();};
  P.querySelectorAll('.pb').forEach(b=>b.onclick=()=>{Object.keys(vsel).forEach(k=>delete vsel[k]);Object.assign(vsel,PRESETS[+b.dataset.p].picks);vsave();});
+ P.querySelectorAll('.vih').forEach(b=>b.onclick=()=>{vopen=vopen===b.dataset.o?null:b.dataset.o;const sc=P.scrollTop;varPanel();P.scrollTop=sc;});
+ if(!P.dataset.w){P.dataset.w=1;['wheel','touchmove','pointerdown'].forEach(t=>P.addEventListener(t,e=>e.stopPropagation(),{passive:true}));P.addEventListener('mouseenter',()=>overVar=true);P.addEventListener('mouseleave',()=>overVar=false);}
  P.querySelectorAll('.vst button').forEach(b=>b.onclick=()=>{vstyle=b.dataset.s;const sc=P.scrollTop;varPanel();P.scrollTop=sc;});
  const sc=P.scrollTop;varWire(P);const bt=[...document.querySelectorAll('button,a')].filter(b=>!P.contains(b)&&b.getBoundingClientRect().top<150&&b.offsetParent);P.style.top=(Math.max(48,...bt.map(b=>b.getBoundingClientRect().bottom))+8)+'px';P.style.display='block';P.scrollTop=sc;}
 
@@ -341,7 +345,7 @@ let down=null;cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,pt
 const up=e=>{ptr.delete(e.pointerId);if(down&&down[2]===1&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)pick(e);down=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 function zoom(d){if(mode==='look')st.fov=Math.min(Math.max(st.fov+d*.05,30),95);else st.o.r=Math.min(Math.max(st.o.r+d*.01,2.5),16);req();}
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY);},{passive:false});
-const keys=new Set();addEventListener('keydown',e=>{if(/^(Arrow|Key[WASD])/.test(e.code)){keys.add(e.code);e.preventDefault();tick();}});addEventListener('keyup',e=>keys.delete(e.code));
+const keys=new Set();addEventListener('keydown',e=>{if(typeof overVar!=='undefined'&&overVar)return;if(/^(Arrow|Key[WASD])/.test(e.code)){keys.add(e.code);e.preventDefault();tick();}});addEventListener('keyup',e=>keys.delete(e.code));
 let tk=0;function tick(){if(tk)return;const step=()=>{if(!keys.size||mode!=='look'){tk=0;return;}const f=new THREE.Vector3(Math.sin(st.yaw),0,Math.cos(st.yaw)),r=new THREE.Vector3(-Math.cos(st.yaw),0,Math.sin(st.yaw)).multiplyScalar(sx),m=new THREE.Vector3();
  if(keys.has('KeyW')||keys.has('ArrowUp'))m.add(f);if(keys.has('KeyS')||keys.has('ArrowDown'))m.sub(f);if(keys.has('KeyD')||keys.has('ArrowRight'))m.add(r);if(keys.has('KeyA')||keys.has('ArrowLeft'))m.sub(r);
  if(m.lengthSq())st.pos.addScaledVector(m.normalize(),.04);BOUND(st.pos);st.pos.y=EYE;draw();tk=requestAnimationFrame(step);};tk=requestAnimationFrame(step);}
