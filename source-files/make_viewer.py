@@ -351,7 +351,26 @@ def group_of(key, cid):
         if any(cid == x or cid.startswith(x) for x in pre): return g
     return GROUPS[key][-1][0]
 
-def presets(vd):
+def presets(vd, key=None):
+    # hand-composed presets (presets.json): one coherent palette per style and price level; the scoring below is only a
+    # fallback for a combination the file does not cover
+    pj = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'presets.json')
+    cur = json.load(open(pj, encoding='utf-8')).get(key, {}) if key and os.path.exists(pj) else {}
+    if cur:
+        out = []
+        for st, en, bg in STYLES:
+            for lv in TIERS:
+                spec = cur.get(st, {}).get(lv, {}) if not (st == 'modern' and lv == 'mid') else {}
+                picks = {}
+                for cid, name in spec.items():
+                    V = next((v for v in vd if v['id'] == cid), None)
+                    if V is None: raise SystemExit(f'presets.json: unknown item {key}/{cid}')
+                    nm, _, occ = name.partition('#'); occ = int(occ or 1)
+                    hits = [k + 1 for k, a in enumerate(V['alts']) if a['en'][0] == nm]
+                    if len(hits) < occ: raise SystemExit(f'presets.json: no option "{name}" for {key}/{cid}')
+                    picks[cid] = hits[occ - 1]
+                out.append(dict(st=st, lv=lv, en=en, bg=bg, picks=picks))
+        return out
     out = []
     for st, en, bg in STYLES:
         for lv in TIERS:
@@ -910,7 +929,7 @@ for key, cfg in ROOMS.items():
     vd = var_data(key); vj = ''
     if vd:
         names = sorted({n for r in RULES[key].values() for n in r.get('maps', [])})
-        vj = VAR_JS.replace('__VARS__', json.dumps(vd, ensure_ascii=False)).replace('__KEY__', key).replace('__T0__', str(TOTALS[key])).replace('__TEXN__', ','.join(names)).replace('__TEXIMG__', json.dumps(tex_images(key))).replace('__PRESETS__', json.dumps(presets(vd), ensure_ascii=False)).replace('__GROUPS__', json.dumps({g[0]: [g[1], g[2]] for g in GROUPS[key]}, ensure_ascii=False)) + SHAPES_JS.get(key, '')
+        vj = VAR_JS.replace('__VARS__', json.dumps(vd, ensure_ascii=False)).replace('__KEY__', key).replace('__T0__', str(TOTALS[key])).replace('__TEXN__', ','.join(names)).replace('__TEXIMG__', json.dumps(tex_images(key))).replace('__PRESETS__', json.dumps(presets(vd, key), ensure_ascii=False)).replace('__GROUPS__', json.dumps({g[0]: [g[1], g[2]] for g in GROUPS[key]}, ensure_ascii=False)) + SHAPES_JS.get(key, '')
         v = v.replace("clearScenes();draw();};kimg.src=", "RTC.clear();clearScenes();draw();};kimg.src=")
     page = page.replace('__CODE__', code + vj + v)
     open(os.path.join(out_dir, key + '.html'), 'w', encoding='utf-8').write(page)
