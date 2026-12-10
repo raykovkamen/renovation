@@ -64,7 +64,7 @@ button.on{background:#e2622f;border-color:#e2622f}
 #var h4{margin:18px 0 2px;font-size:11.5px;color:#8e8e89;letter-spacing:.1em;font-weight:600}#var .vsub{margin:2px 0 8px;font-size:12px;color:#8e8e89}
 #var .pcs{display:grid;gap:8px}#var .pc{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:12px;padding:9px 10px}#var .pc.on{border-color:rgba(226,98,47,.6);background:rgba(226,98,47,.07)}
 #var .pch{display:flex;align-items:baseline;justify-content:space-between;gap:6px}#var .pch b{font-size:14px}#var .pch small{color:#8e8e89;font-size:11px}
-#var .sw{display:flex;gap:3px;margin:7px 0 8px}#var .sw i{flex:1;height:18px;border-radius:5px;border:1px solid rgba(255,255,255,.12);background:#333}
+#var .pd{margin:3px 0 0;font-size:11.5px;line-height:1.35;color:#a3a39e}#var .sw{display:flex;gap:3px;margin:7px 0 8px}#var .sw i{flex:1;height:18px;border-radius:5px;border:1px solid rgba(255,255,255,.12);background:#333}
 #var .pt{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#var .pb{display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 4px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}#var .pb:hover{background:rgba(255,255,255,.1)}
 #var .pb span{font-size:10.5px;color:#a3a39e}#var .pb b{font-size:13px;font-weight:600}#var .pb.on{background:#e2622f;border-color:#e2622f}#var .pb.on span{color:#fde3d6}
 #var .vst{gap:4px;padding:3px;background:rgba(255,255,255,.05);border-radius:12px;margin-bottom:6px}#var .vst button{border:0;background:none;border-radius:9px;padding:4px 9px}#var .vst button:hover{background:rgba(255,255,255,.08)}
@@ -461,7 +461,7 @@ function enhance(S){R.toneMappingExposure=night?FXK.nexp:(typeof FXDAY!=='undefi
  if(S.background&&S.background.isColor){if(night)S.background.setHex(0x0d1522);S.background.convertSRGBToLinear();}
  const glows=[],lights=[];S.updateMatrixWorld(true);
  S.traverse(o=>{if(o.isLight){lights.push(o);return;}if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m)return;
-  if(!LIN.has(m)){LIN.add(m);if(m.color)m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear();
+  if(!LIN.has(m)){LIN.add(m);if(m.color&&m.isMeshStandardMaterial&&!m.map&&!(m.metalness>.5)){const h={};m.color.getHSL(h);if(h.h>.025&&h.h<.14&&h.s>.3)m.color.setHSL(h.h,h.s*.7,h.l);}/* flat wood and leather tones: filmic tone mapping pushes them to orange */if(m.color)m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear();
    ['map','emissiveMap'].forEach(k=>{const t=m[k];if(t&&t.encoding!==THREE.sRGBEncoding){t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;}});
    if(m.isMeshStandardMaterial){const mir=m.color&&Math.abs(m.color.r-0.6939)<.02&&Math.abs(m.color.b-0.7835)<.03&&m.roughness<=.16;
     if(mir){m.color.setRGB(.9,.92,.93);m.metalness=1;m.roughness=.02;m.envMapIntensity=1.25;m.userData.mir=1;}
