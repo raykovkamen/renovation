@@ -216,18 +216,20 @@ let tk=0;function tick(){if(tk)return;const step=()=>{if(!keys.size||mode!=='loo
  if(m.lengthSq())st.pos.addScaledVector(m.normalize(),.04);BOUND(st.pos);st.pos.y=EYE;draw();tk=requestAnimationFrame(step);};tk=requestAnimationFrame(step);}
 const T={en:{look:'Inside',top:'From above',help:'Drag to look around · click an item for details · scroll or pinch to zoom · arrows / WASD to walk',other:'Other room'},bg:{look:'Отвътре',top:'Отгоре',help:'Плъзнете, за да се огледате · кликнете върху предмет за подробности · колелце или два пръста за приближаване · стрелки / WASD за разходка',other:'Другата стая'}};
 function ui(){const t=T[L];document.getElementById('title').textContent=__TITLE__[L];document.getElementById('help').textContent=t.help;
- const b=document.getElementById('btns');b.innerHTML='';
- const add=(txt,on,fn)=>{const e=document.createElement('button');e.textContent=txt;if(on)e.className='on';e.onclick=fn;b.appendChild(e);};
- VIEWS.forEach(v=>add(L==='bg'?v[2]:v[1],false,()=>setView(v)));
- add(t.top,mode==='orbit',()=>{mode='orbit';ui();draw();});
- if(__TOG__)add(__TOG__[L],opt,()=>{opt=!opt;ui();draw();});
- add(touring?(L==='bg'?'■ Стоп':'■ Stop'):(L==='bg'?'▶ Обиколка':'▶ Tour'),touring,()=>tour(!touring));
+ const b=document.getElementById('btns');b.innerHTML='';let g;const grp=c=>{g=document.createElement('div');g.className='grp '+c;b.appendChild(g);};
+ const add=(txt,on,fn,c)=>{const e=document.createElement('button');e.textContent=txt;e.className=(on?'on ':'')+(c||'');e.onclick=fn;g.appendChild(e);};
+ grp('acts');add(touring?(L==='bg'?'■ Стоп':'■ Stop'):(L==='bg'?'▶ Обиколка':'▶ Tour'),touring,()=>tour(!touring));
  if(typeof VARS!=='undefined')add(L==='bg'?'⇆ Преди / след':'⇆ Before / after',!!split,()=>{split=split?null:{x:.5,a:{}};ui();draw();splitUI();});
  add(L==='bg'?'⤓ Снимка':'⤓ Picture',false,snap);
  if(typeof DECOR==='function')add(L==='bg'?'✿ Декор':'✿ Styling',decorOn,()=>{decorOn=!decorOn;localStorage.setItem('decor3d',decorOn?'1':'0');clearScenes();ui();draw();});
  add(night?(L==='bg'?'☀ Ден':'☀ Day'):(L==='bg'?'☾ Вечер':'☾ Evening'),night,()=>{night=!night;localStorage.setItem('night3d',night?'1':'0');clearScenes();ui();draw();});
- if(typeof VARS!=='undefined')add(L==='bg'?'Варианти':'Options',varOpen,()=>{varOpen=!varOpen;ui();varPanel();});
- add(L==='bg'?'EN':'BG',false,()=>{localStorage.setItem('lang3d',L==='bg'?'en':'bg');location.reload();});
+ grp('opts');if(typeof VARS!=='undefined')add(L==='bg'?'☰ Варианти':'☰ Options',varOpen,()=>{varOpen=!varOpen;ui();varPanel();},'pri');
+ if(typeof VARS!=='undefined'&&Object.keys(vsel).length)add(L==='bg'?'↺ Сегашният план':'↺ Back to plan',false,()=>{Object.keys(vsel).forEach(k=>delete vsel[k]);vsave();});
+ add(L==='bg'?'EN':'BG',false,()=>{localStorage.setItem('lang3d',L==='bg'?'en':'bg');location.reload();},'lg');
+ const br=document.createElement('div');br.className='brk';b.appendChild(br);grp('views');
+ VIEWS.forEach(v=>add(L==='bg'?v[2]:v[1],false,()=>setView(v)));
+ add(t.top,mode==='orbit',()=>{mode='orbit';ui();draw();});
+ if(__TOG__)add(__TOG__[L],opt,()=>{opt=!opt;ui();draw();});
  document.querySelectorAll('#links a').forEach(a=>a.textContent=a.dataset[L]+' →');}
 
 function splitUI(){let D=document.getElementById('split');if(!split){if(D)D.style.display='none';return;}
@@ -303,6 +305,32 @@ button.on{background:#e2622f;border-color:#e2622f}
 #cmp u{text-decoration:none;font-size:10px;padding:0 5px;border-radius:6px;align-self:flex-start}#cmp .t-budget{background:#2f4a33}#cmp .t-mid{background:#3b3b55}#cmp .t-premium{background:#5a4320}
 #cmp table{border-collapse:collapse;font-size:12.5px;width:100%}#cmp td,#cmp th{border-top:1px solid #333;padding:5px 8px;text-align:left;vertical-align:top}#cmp th{color:#a3a39e;font-weight:400}#cmp td small{display:block;color:#a3a39e}#cmp tr.tt td{font-size:15px;font-weight:700;color:#e2622f}#var .pb.on,#var .vst .on{background:#e2622f;color:#fff}
 #var .vst{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}#var .vst button{padding:3px 9px;font-size:12px}.vc em{font-style:normal;color:#c9c9c4;white-space:nowrap}.vc.on em{color:#fff}
+
+/* look v2: glass toolbar groups and a calmer options panel */
+.bar{gap:8px}.bar .brk{flex-basis:100%;height:0}
+.grp{display:flex;flex-wrap:wrap;gap:2px;padding:3px;background:rgba(24,24,26,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.1);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.28)}
+.grp button{background:transparent;border:0;border-radius:11px;padding:6px 12px;font-size:13.5px;transition:background .15s}.grp button:hover{background:rgba(255,255,255,.1)}.grp button.on{background:#e2622f;color:#fff}
+.grp.opts{margin-left:auto}.grp .pri{font-weight:600;color:#ffb38f}.grp .pri.on{color:#fff}.grp .lg{color:#a3a39e;font-size:12.5px}
+.grp.views button{font-size:13px;padding:5px 11px;color:#dcdcd7}
+#title{font-size:16.5px;letter-spacing:.01em;padding:0 4px}
+#help,#links a{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(24,24,26,.6);border:1px solid rgba(255,255,255,.08);border-radius:10px}
+#var{background:rgba(22,22,24,.86);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:0 14px 14px;width:390px;box-shadow:0 12px 40px rgba(0,0,0,.45);scrollbar-width:thin;scrollbar-color:#444 transparent}
+#var .vhd{position:sticky;top:0;z-index:2;margin:0 -14px;padding:12px 14px 10px;background:rgba(22,22,24,.96);border-bottom:1px solid rgba(255,255,255,.07)}
+#var .vtot{position:static;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:10px 12px;background:linear-gradient(135deg,rgba(226,98,47,.16),rgba(226,98,47,.04));border:1px solid rgba(226,98,47,.35);border-radius:12px}
+#var .vtot small{display:block;color:#a3a39e;font-size:11px;letter-spacing:.03em}#var .vtot b{font-size:22px;color:#fff;font-weight:700}#var .vtot span{font-size:12.5px;margin-left:6px;color:#a3a39e}#var .vtot span.up{color:#f0a37f}#var .vtot span.dn{color:#8fd19e}
+#var .vr{display:inline-block;margin:0;padding:5px 11px;font-size:12px;white-space:nowrap;border-color:rgba(255,255,255,.2)}
+#var h4{margin:18px 0 2px;font-size:11.5px;color:#8e8e89;letter-spacing:.1em;font-weight:600}#var .vsub{margin:2px 0 8px;font-size:12px;color:#8e8e89}
+#var .pcs{display:grid;gap:8px}#var .pc{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:12px;padding:9px 10px}#var .pc.on{border-color:rgba(226,98,47,.6);background:rgba(226,98,47,.07)}
+#var .pch{display:flex;align-items:baseline;justify-content:space-between;gap:6px}#var .pch b{font-size:14px}#var .pch small{color:#8e8e89;font-size:11px}
+#var .sw{display:flex;gap:3px;margin:7px 0 8px}#var .sw i{flex:1;height:18px;border-radius:5px;border:1px solid rgba(255,255,255,.12);background:#333}
+#var .pt{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#var .pb{display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 4px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}#var .pb:hover{background:rgba(255,255,255,.1)}
+#var .pb span{font-size:10.5px;color:#a3a39e}#var .pb b{font-size:13px;font-weight:600}#var .pb.on{background:#e2622f;border-color:#e2622f}#var .pb.on span{color:#fde3d6}
+#var .vst{gap:4px;padding:3px;background:rgba(255,255,255,.05);border-radius:12px;margin-bottom:6px}#var .vst button{border:0;background:none;border-radius:9px;padding:4px 9px}#var .vst button:hover{background:rgba(255,255,255,.08)}
+#var .vi{border-top:1px solid rgba(255,255,255,.06)}#var .vih{border-radius:9px;padding:7px 6px}#var .vih:hover{background:rgba(255,255,255,.06)}
+#var .mxs input{border-radius:10px;border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.05)}#var .mxs button{border-radius:10px}
+.vc{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}.vc:hover{background:rgba(255,255,255,.08)}.vc.on{background:rgba(226,98,47,.9);border-color:#e2622f}
+#card{background:rgba(22,22,24,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);border-radius:16px}
+@media (max-width:600px){.grp button{padding:5px 9px;font-size:12.5px}.grp.opts{margin-left:0}#var{width:auto}}
 </style></head><body><canvas id="v"></canvas><div id="card"></div><div id="var"></div>
 <div class="bar"><span id="title"></span><span id="btns" style="display:contents"></span></div>
 <div id="help"></div><div id="links">__LINKS__</div>
@@ -350,6 +378,10 @@ def group_of(key, cid):
     for g, en, bg, pre in GROUPS[key]:
         if any(cid == x or cid.startswith(x) for x in pre): return g
     return GROUPS[key][-1][0]
+
+# Colours of today's picks, for the swatch strips on the preset cards (the options carry their own colour).
+BASE_COLOR = {'up_floor': '#3b302a', 'k_front': '#3a3b3c', 'k_F235': '#1f1f1f', 'v_paint': '#f3f1ec', 'v_tvwall': '#3b302a', 'up_sofa': '#4a4a4e', 'k_tap': '#1b1b1b',
+              'b_wood.jpg': '#4e3a2a', 'b_black.jpg': '#2a2a2b', 'b_ceil.png': '#8a5a3a', 'b_vanity2.jpg': '#1f1f1f', 'b_shower.jpg': '#1c1c1c', 'b_basinmix.jpg': '#1e1e1e'}
 
 def presets(vd, key=None):
     # hand-composed presets (presets.json): one coherent palette per style and price level; the scoring below is only a
@@ -415,6 +447,7 @@ def var_data(key):
             for r, lab in zip(rows, labs):
                 r['lab_' + lg] = lab if len(lab) <= 40 and labs.count(lab) == 1 else r[lg][0]
         if cid in VIRTUAL[key]: base['photo'] = ''
+        base['color'] = BASE_COLOR.get(cid)
         out.append(dict(id=cid, price=num(en[2]), base=base, alts=rows, rule=RULES[key].get(cid, {}), st=BASE_STYLE[key], tier='mid', g=group_of(key, cid)))
     order = [g[0] for g in GROUPS[key]]
     out.sort(key=lambda V: order.index(V['g']))
@@ -873,7 +906,7 @@ function mixCompare(){cmpOpen=mixCompare;const O=cmpBox();if(vmix.length<2){cmpC
 function mixLoad(j){Object.keys(vsel).forEach(k=>delete vsel[k]);Object.assign(vsel,vmix[j].picks);vsave();}
 let cardIt=null;
 function vrefresh(){const P=document.getElementById('var'),sc=P.scrollTop;varPanel();P.scrollTop=sc;const c=document.getElementById('card');if(cardIt&&c.style.display==='block')card(cardIt);cmpRefresh();}
-function vsave(){localStorage.setItem(VKEY,JSON.stringify(vsel));clearScenes();draw();vrefresh();}
+function vsave(){localStorage.setItem(VKEY,JSON.stringify(vsel));clearScenes();draw();vrefresh();ui();}
 function presetTotal(P){let d=0;VARS.forEach(V=>{const k=P.picks[V.id]|0;if(k)d+=V.alts[k-1].price-V.price;});return VT0+Math.round(d*1.15);}
 const presetOn=P=>VARS.every(V=>(vsel[V.id]|0)===(P.picks[V.id]|0));
 function varChips(V,small){const i=vsel[V.id]|0;
@@ -885,16 +918,19 @@ function varWire(root,it){if(it)cardIt=it;root.querySelectorAll('.vf').forEach(f
  root.querySelectorAll('.vc').forEach(b=>b.onclick=()=>{varSet(b.dataset.v,+b.dataset.k);const V=VARS.find(x=>x.id===b.dataset.v);if(document.getElementById('card').style.display!=='none'||it)card(ITEMS.find(x=>x.id===V.id)||Object.assign({id:V.id,boxes:[]},V.base));});}
 let vopen=null,overVar=false;
 function varPanel(){const P=document.getElementById('var');if(!varOpen){P.style.display='none';return;}const d=varTotal(),dt=Math.round(d*1.15),n=VARS.reduce((s,V)=>s+V.alts.length,0);
- const pg=`<table class="vp"><tr><th></th>${['budget','mid','premium'].map(l=>`<th>${tl(LVN[l])}</th>`).join('')}</tr>`+Object.keys(STN).map(st=>`<tr><td>${tl(STN[st])}${st==='modern'?`<small>${L==='bg'?'сегашният е „Среден“':'current = Mid'}</small>`:''}</td>`+['budget','mid','premium'].map(lv=>{const k=PRESETS.findIndex(x=>x.st===st&&x.lv===lv),Pp=PRESETS[k];return `<td><button class="pb${presetOn(Pp)?' on':''}" data-p="${k}">${vfmt(presetTotal(Pp))}</button></td>`;}).join('')+'</tr>').join('')+'</table>';
+ const SWI={room:['up_floor','k_front','k_F235','v_paint','v_tvwall','up_sofa','k_tap'],bath:['b_wood.jpg','b_black.jpg','b_ceil.png','b_vanity2.jpg','b_shower.jpg','b_basinmix.jpg']}['__KEY__']||[];
+ const sw=Pp=>SWI.map(id=>{const V=VARS.find(v=>v.id===id);if(!V)return '';const k=Pp.picks[id]|0,a=k?V.alts[k-1]:V.base;return `<i title="${V.base[L][0]}: ${k?a['lab_'+L]:(L==='bg'?'сегашният':'current')}" style="${a.color?'background:'+a.color:a.photo?`background:#fff url(../source-files/photos/${a.photo}) center/cover`:''}"></i>`;}).join('');
+ const pg='<div class="pcs">'+Object.keys(STN).map(st=>{const ks=['budget','mid','premium'].map(lv=>PRESETS.findIndex(x=>x.st===st&&x.lv===lv)),on=ks.find(k=>presetOn(PRESETS[k])),shown=PRESETS[on!==undefined?on:ks[1]];
+  return `<div class="pc${on!==undefined?' on':''}"><div class="pch"><b>${tl(STN[st])}</b>${st==='modern'?`<small>${L==='bg'?'сегашният план = Среден':'current plan = Mid'}</small>`:''}</div><div class="sw">${sw(shown)}</div><div class="pt">`+ks.map((k,j)=>`<button class="pb${k===on?' on':''}" data-p="${k}"><span>${tl(LVN[['budget','mid','premium'][j]])}</span><b>${vfmt(presetTotal(PRESETS[k]))}</b></button>`).join('')+'</div></div>';}).join('')+'</div>';
  const tabs=`<div class="vst">${['',...Object.keys(STN)].map(st=>`<button class="${vstyle===st?'on':''}" data-s="${st}">${st?tl(STN[st]):(L==='bg'?'Всички':'All')}</button>`).join('')}<button class="vfo${vfonly?' on':''}">★ ${L==='bg'?'Само любими':'Favourites only'}</button></div>`;
  let g0='';const items=VARS.map(V=>{const h=V.g!==g0?`<h4>${tl(GRN[V.g])}</h4>`:'';g0=V.g;const i=vsel[V.id]|0,a=i?V.alts[i-1]:null,op=vopen===V.id;return h+`<div class="vi"><button class="vih${op?' op':''}" data-o="${V.id}"><span class="vn">${V.base[L][0]}<small>${a?`<b>${a['lab_'+L]}</b> · ${(a.price>=V.price?'+':'')+vfmt(a.price-V.price)}`:(L==='bg'?'сегашният':'current')}</small></span><em>${favs(V).length?`<i class="fc">★${favs(V).length}</i>`:''}${V.alts.length+1} ${op?'▾':'▸'}</em></button>${op?varChips(V,false):''}</div>`;}).join('');
- P.innerHTML=`<div class="vtop"><b>${L==='bg'?'Варианти':'Options'} <span>${n} ${L==='bg'?'алтернативи':'alternatives'}</span></b><button class="x">×</button></div>
- <div class="vtot">${L==='bg'?'Общо':'Total'}: <b>${vfmt(VT0+dt)}</b> <span>${dt?((dt>0?'+':'')+vfmt(dt)):(L==='bg'?'без промяна':'no change')}</span>${Object.keys(vsel).length?`<button class="vr">${L==='bg'?'Върни сегашния':'Back to current'}</button>`:''}</div>
- <p class="vsub">${L==='bg'?'Готови стилове: един клик сменя цялата стая (сумите са с 15% резерв). После сменяйте отделни неща по-долу.':'Ready-made styles: one click sets the whole room (totals include the 15% reserve). Then change single items below.'}</p>${pg}
+ P.innerHTML=`<div class="vhd"><div class="vtop"><b>${L==='bg'?'Варианти':'Options'} <span>${n} ${L==='bg'?'алтернативи':'alternatives'}</span></b><button class="x">×</button></div>
+ <div class="vtot"><div><small>${L==='bg'?'Общо с 15% резерв':'Total incl. 15% reserve'}</small><b>${vfmt(VT0+dt)}</b> <span class="${dt>0?'up':dt<0?'dn':''}">${dt?((dt>0?'+':'')+vfmt(dt)):(L==='bg'?'сегашният план':'current plan')}</span></div>${Object.keys(vsel).length?`<button class="vr">↺ ${L==='bg'?'Сегашният план':'Back to plan'}</button>`:''}</div></div>
+ <h4>${L==='bg'?'Готови стилове':'Ready-made styles'}</h4><p class="vsub">${L==='bg'?'Един клик сменя цялата стая; после сменяйте отделни неща по-долу.':'One click sets the whole room; then change single items below.'}</p>${pg}
  <h4>${L==='bg'?'Моите комбинации':'My mixes'}</h4><p class="vsub">${L==='bg'?'Запазете текущия избор под име, после ги сравнете една до друга.':'Save the current choice under a name, then compare them side by side.'}</p>
  ${vmix.map((m,j)=>`<div class="mx${presetOn(m)?' on':''}"><span>${m.name}</span><b>${vfmt(presetTotal(m))}</b><button class="mxl" data-j="${j}">${L==='bg'?'Покажи':'Load'}</button><button class="mxd" data-j="${j}" title="${L==='bg'?'Изтрий':'Delete'}">×</button></div>`).join('')}
  <div class="mxs"><input placeholder="${L==='bg'?'Име, напр. Светла А':'Name, e.g. Light A'}" maxlength="30"><button class="mxsave">${L==='bg'?'Запази текущия':'Save current'}</button></div>${vmix.length>=2?`<button class="mxc vcmp">${L==='bg'?'Сравни комбинациите':'Compare mixes'} (${vmix.length}) →</button>`:''}
- <p class="vsub">${L==='bg'?'Покажи вариантите за стил (☆ на всеки вариант го прави любим):':'Show options for style (☆ on any option makes it a favourite):'}</p>${tabs}${items}`;
+ <h4>${L==='bg'?'Всички неща':'All items'}</h4><p class="vsub">${L==='bg'?'Филтър по стил · ☆ на вариант го прави любим':'Filter by style · ☆ on an option makes it a favourite'}</p>${tabs}${items}`;
  P.querySelector('.x').onclick=()=>{varOpen=false;ui();varPanel();};const r=P.querySelector('.vr');if(r)r.onclick=()=>{Object.keys(vsel).forEach(k=>delete vsel[k]);vsave();};
  P.querySelectorAll('.pb').forEach(b=>b.onclick=()=>{Object.keys(vsel).forEach(k=>delete vsel[k]);Object.assign(vsel,PRESETS[+b.dataset.p].picks);vsave();});
  P.querySelectorAll('.vih').forEach(b=>b.onclick=()=>{vopen=vopen===b.dataset.o?null:b.dataset.o;const sc=P.scrollTop;varPanel();P.scrollTop=sc;});
