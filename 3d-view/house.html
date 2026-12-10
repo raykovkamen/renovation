@@ -16,14 +16,19 @@ button.on{background:#e2622f;border-color:#e2622f}
 #card a{display:inline-block;margin-top:8px;color:#8fb8f0;text-decoration:none}
 #card .x{position:absolute;right:6px;top:6px;border:0;background:none;font-size:20px;padding:0 6px}
 #card .nt{font-size:12.5px;color:#a3a39e;margin:6px 0 0}
-#var{display:none;position:fixed;left:12px;top:56px;bottom:46px;width:340px;max-width:calc(100% - 24px);overflow:auto;background:rgba(20,20,20,.93);border:1px solid #444;border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#var{display:none;position:fixed;left:12px;top:56px;bottom:46px;width:400px;max-width:calc(100% - 24px);overflow:auto;background:rgba(20,20,20,.93);border:1px solid #444;border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 #var .vtop{display:flex;justify-content:space-between;align-items:center;font-size:16px}#var .vtop .x{border:0;background:none;font-size:20px;padding:0 6px}
 #var .vsub{color:#a3a39e;font-size:12px;margin:4px 0 8px}
 #var .vtot{position:sticky;top:-10px;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:14px}#var .vtot b{color:#e2622f;font-size:18px}#var .vtot span{color:#a3a39e;margin-left:6px}
 #var .vr{display:block;margin-top:6px;padding:3px 10px;font-size:12px}
 #var .vi{border-top:1px solid #333;padding:8px 0}#var .vn{font-weight:600;margin-bottom:4px}
 .vcs{display:flex;flex-direction:column;gap:4px;margin-top:6px}.vh{font-size:12px;color:#a3a39e}
-.vc{display:flex;justify-content:space-between;gap:8px;text-align:left;border-radius:8px;padding:5px 9px;font-size:12.5px}.vc em{font-style:normal;color:#c9c9c4;white-space:nowrap}.vc.on em{color:#fff}
+.vc{display:flex;align-items:center;gap:8px;text-align:left;border-radius:8px;padding:4px 8px 4px 4px;font-size:12.5px}.vc span{flex:1}.vc img,.vc i{width:34px;height:34px;object-fit:cover;border-radius:5px;background:#fff;flex:none;display:block}
+.vc u{text-decoration:none;font-size:10px;margin-left:6px;padding:0 5px;border-radius:6px;vertical-align:1px}.vc .t-budget{background:#2f4a33}.vc .t-mid{background:#3b3b55}.vc .t-premium{background:#5a4320}
+#var .vtop span{font-weight:400;color:#a3a39e;font-size:12px;margin-left:6px}#var h4{margin:14px 0 2px;font-size:13px;color:#e2622f;text-transform:uppercase;letter-spacing:.06em}
+#var .vp{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:6px}#var .vp th{color:#a3a39e;font-weight:400}#var .vp td{padding:2px}#var .vp td:first-child{white-space:nowrap;padding-right:6px}#var .vp small{display:block;color:#888;font-size:10px}
+#var .pb{width:100%;padding:5px 4px;font-size:12px}#var .pb.on,#var .vst .on{background:#e2622f;color:#fff}
+#var .vst{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}#var .vst button{padding:3px 9px;font-size:12px}.vc em{font-style:normal;color:#c9c9c4;white-space:nowrap}.vc.on em{color:#fff}
 </style></head><body><canvas id="v"></canvas><div id="card"></div><div id="var"></div>
 <div class="bar"><span id="title"></span><span id="btns" style="display:contents"></span></div>
 <div id="help"></div><div id="links"><a href="room.html" data-en="Main room" data-bg="Основно помещение"></a><a href="bath.html" data-en="Bathroom" data-bg="Баня"></a></div>

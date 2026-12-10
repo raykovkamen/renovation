@@ -196,14 +196,19 @@ button.on{background:#e2622f;border-color:#e2622f}
 #card a{display:inline-block;margin-top:8px;color:#8fb8f0;text-decoration:none}
 #card .x{position:absolute;right:6px;top:6px;border:0;background:none;font-size:20px;padding:0 6px}
 #card .nt{font-size:12.5px;color:#a3a39e;margin:6px 0 0}
-#var{display:none;position:fixed;left:12px;top:56px;bottom:46px;width:340px;max-width:calc(100% - 24px);overflow:auto;background:rgba(20,20,20,.93);border:1px solid #444;border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#var{display:none;position:fixed;left:12px;top:56px;bottom:46px;width:400px;max-width:calc(100% - 24px);overflow:auto;background:rgba(20,20,20,.93);border:1px solid #444;border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 #var .vtop{display:flex;justify-content:space-between;align-items:center;font-size:16px}#var .vtop .x{border:0;background:none;font-size:20px;padding:0 6px}
 #var .vsub{color:#a3a39e;font-size:12px;margin:4px 0 8px}
 #var .vtot{position:sticky;top:-10px;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:14px}#var .vtot b{color:#e2622f;font-size:18px}#var .vtot span{color:#a3a39e;margin-left:6px}
 #var .vr{display:block;margin-top:6px;padding:3px 10px;font-size:12px}
 #var .vi{border-top:1px solid #333;padding:8px 0}#var .vn{font-weight:600;margin-bottom:4px}
 .vcs{display:flex;flex-direction:column;gap:4px;margin-top:6px}.vh{font-size:12px;color:#a3a39e}
-.vc{display:flex;justify-content:space-between;gap:8px;text-align:left;border-radius:8px;padding:5px 9px;font-size:12.5px}.vc em{font-style:normal;color:#c9c9c4;white-space:nowrap}.vc.on em{color:#fff}
+.vc{display:flex;align-items:center;gap:8px;text-align:left;border-radius:8px;padding:4px 8px 4px 4px;font-size:12.5px}.vc span{flex:1}.vc img,.vc i{width:34px;height:34px;object-fit:cover;border-radius:5px;background:#fff;flex:none;display:block}
+.vc u{text-decoration:none;font-size:10px;margin-left:6px;padding:0 5px;border-radius:6px;vertical-align:1px}.vc .t-budget{background:#2f4a33}.vc .t-mid{background:#3b3b55}.vc .t-premium{background:#5a4320}
+#var .vtop span{font-weight:400;color:#a3a39e;font-size:12px;margin-left:6px}#var h4{margin:14px 0 2px;font-size:13px;color:#e2622f;text-transform:uppercase;letter-spacing:.06em}
+#var .vp{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:6px}#var .vp th{color:#a3a39e;font-weight:400}#var .vp td{padding:2px}#var .vp td:first-child{white-space:nowrap;padding-right:6px}#var .vp small{display:block;color:#888;font-size:10px}
+#var .pb{width:100%;padding:5px 4px;font-size:12px}#var .pb.on,#var .vst .on{background:#e2622f;color:#fff}
+#var .vst{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}#var .vst button{padding:3px 9px;font-size:12px}.vc em{font-style:normal;color:#c9c9c4;white-space:nowrap}.vc.on em{color:#fff}
 </style></head><body><canvas id="v"></canvas><div id="card"></div><div id="var"></div>
 <div class="bar"><span id="title"></span><span id="btns" style="display:contents"></span></div>
 <div id="help"></div><div id="links">__LINKS__</div>
@@ -222,12 +227,54 @@ RULES = {
  'room': {'up_floor': {'maps': ['floorTex', 'veneerTex']}, 'k_front': {'hex': [0x3a3b3d]}, 'k_F235': {'maps': ['stoneTex']},
           'k_sink2': {'hex': [0x090909, 0x1b1b1b, 0x0e0e0e]}, 'up_sofa': {'hex': [0x4a4846]}, 'f_bench': {'hex': [0x141414]},
           'up_table': {}, 'f_rug': {'maps': ['rugTex']}, 'up_gateleg': {'box': 1}, 'f_chair': {'hex': [0x1c1c1c]},
-          'f_frame': {'box': 1}, 't_curtain': {'hex': [0xdcdbd7]}, 'up_pendant': {'hex': [0x121212]}, 'up_spot': {'hex': [0xf4f4f2]},
-          'm_skirting': {'hex': [0x0d0d0d]}, 'm_ac': {'hex': [0xf2f2f0]}},
+          't_curtain': {'hex': [0xdcdbd7]}, 'up_pendant': {'hex': [0x121212]}, 'up_spot': {'hex': [0xf4f4f2]},
+          'm_skirting': {'hex': [0x0d0d0d]}, 'm_ac': {'hex': [0xf2f2f0]}, 'v_paint': {'maps': ['plasterTex']}, 'k_tap': {'box': 1, 'only': [0x111111]}},
  'bath': {'b_wood.jpg': {'maps': ['woodV']}, 'b_black.jpg': {'maps': ['blackTile']}, 'b_ceil.png': {'maps': ['slatTex'], 'hex': [0x96683f]},
-          'b_vanity2.jpg': {'hex': [0x161616, 0x1c1c1c, 0x0f0f0f]}, 'b_rail.png': {'box': 1}},
+          'b_vanity2.jpg': {'hex': [0x161616, 0x1c1c1c, 0x0f0f0f]}, 'b_rail.png': {'box': 1, 'only': [0x111111]}, 'b_shower.jpg': {'box': 1, 'only': [0x111111]},
+          'b_bathmix.jpg': {'box': 1, 'only': [0x111111]}, 'b_basinmix.jpg': {'box': 1, 'only': [0x111111]}, 'b_showersys.jpg': {'box': 1, 'only': [0x111111]}, 'b_acc.jpg': {'box': 1, 'only': [0x111111]}, 'b_mirror.jpg': {'box': 1, 'only': [0x111111]}, 'b_spot.jpg': {'box': 1, 'only': [0x111111]}},
 }
 TOTALS = {'room': 18883, 'bath': 9666}
+
+# Viewer-only items: not on the board, only in the Options panel (base = what the plan has now).
+VIRTUAL = {'room': {
+    'v_paint': (['Wall paint', 'White paint (in the labour line)', '120', ''], ['Боя за стените', 'Бяла боя (в реда за труд)', '120', '']),
+    'v_tvwall': (['TV wall finish', 'Same oak boards as the floor (in the floor line)', '250', ''], ['Стената с телевизора', 'Същите дъбови дъски като пода (в реда за пода)', '250', '']),
+    'v_wallunits': (['Kitchen wall storage', 'None: open wall left of the hood', '0', ''], ['Горни шкафове / рафтове', 'Няма: открита стена вляво от аспиратора', '0', ''])}, 'bath': {}}
+# Style tags of the current picks (the Options panel can filter by style; presets pick by style and price level).
+BASE_STYLE = {'room': ['modern'], 'bath': ['modern', 'sauna']}
+STYLES = [('modern', 'Modern dark', 'Модерно тъмно'), ('minimal', 'Minimal light', 'Минимализъм, светло'), ('cozy', 'Cozy warm', 'Уютно, топло'), ('sauna', 'Sauna / spa', 'Сауна / спа')]
+TIERS = ['budget', 'mid', 'premium']
+FINPREF = {'modern': ['black'], 'minimal': ['black', 'steel', 'white', 'chrome'], 'cozy': ['brass', 'black'], 'sauna': ['black', 'brass']}
+HIDDEN = {'a_dish', 'a_fridge2', 'b_membrane.jpg', 'b_heat2.png'}
+GROUPS = {'room': [('kitchen', 'Kitchen', 'Кухня', ('k_', 'a_', 'v_wallunits')), ('surf', 'Floor and walls', 'Под и стени', ('up_floor', 'm_skirting', 'v_paint', 'v_tvwall')),
+                   ('light', 'Light, switches, AC', 'Осветление, ключове, климатик', ('m_', 'up_spot', 'up_pendant')), ('living', 'Living and textiles', 'Дневна и текстил', ('up_', 'f_', 't_'))],
+          'bath': [('surf', 'Tiles, ceiling, light', 'Плочки, таван, светлина', ('b_wood', 'b_black', 'b_ceil', 'b_spot', 'b_led', 'b_membrane', 'b_heat')),
+                   ('wet', 'Bath and shower', 'Вана и душ', ('b_bath', 'b_shower')), ('basin', 'Basin, mirror, toilet', 'Мивка, огледало, тоалетна', ('b_wc', 'b_vanity', 'b_basinmix', 'b_mirror')),
+                   ('acc', 'Rail, accessories, fan', 'Лира, аксесоари, вентилатор', ('b_',))]}
+def group_of(key, cid):
+    if cid == '': return 'surf'
+    for g, en, bg, pre in GROUPS[key]:
+        if any(cid == x or cid.startswith(x) for x in pre): return g
+    return GROUPS[key][-1][0]
+
+def presets(vd):
+    out = []
+    for st, en, bg in STYLES:
+        for lv in TIERS:
+            picks = {}
+            if not (st == 'modern' and lv == 'mid'):
+                for V in vd:
+                    if V['id'] in HIDDEN: continue
+                    cands = [(0, V['price'], V['st'], V['tier'], '')] + [(k + 1, a['price'], a['st'], a['tier'], a['fin']) for k, a in enumerate(V['alts'])]
+                    c = [x for x in cands if st in x[2]]
+                    if not c: continue
+                    def score(x):
+                        td = abs(TIERS.index(x[3]) - TIERS.index(lv)) if x[3] in TIERS else 1
+                        return (td, 0 if (not x[4] or x[4] in FINPREF[st]) else 1, 0 if x[2][0] == st else 1, x[1] if lv == 'budget' else -x[1] if lv == 'premium' else abs(x[1] - V['price']))
+                    best = min(c, key=score)
+                    if best[0]: picks[V['id']] = best[0]
+            out.append(dict(st=st, lv=lv, en=en, bg=bg, picks=picks))
+    return out
 
 def num(x): return float(str(x).replace(',', '').replace(' ', '').replace(' ', ''))
 def money(v, bg):
@@ -239,6 +286,7 @@ def var_data(key):
     if not os.path.exists(path): return None
     alts = json.load(open(path, encoding='utf-8')).get(key, {})
     c = CLICK[key]; cd = cards(c['board']); items = {i['id']: i for i in click_data(key)}; out = []
+    cd = dict(cd); cd.update(VIRTUAL[key])
     for cid, (en, bg) in ((k, v[:2]) for k, v in cd.items()):
         if not alts.get(cid): continue
         it = items.get(cid, {})
@@ -247,12 +295,16 @@ def var_data(key):
         for a in alts[cid]:
             pr = float(a['price_eur'])
             rows.append(dict(en=[a['name_en'], a['product_en'], money(pr, False), a['shop']], bg=[a['name_bg'], a['product_bg'], money(pr, True), a['shop']],
-                             photo=a.get('photo', ''), url=a['url'], color=a.get('color_hex'), shape=a.get('shape'), note=dict(en=a.get('note_en', ''), bg=a.get('note_bg', '')), price=pr))
+                             photo=a.get('photo', ''), url=a['url'], color=a.get('color_hex'), shape=a.get('shape'), note=dict(en=a.get('note_en', ''), bg=a.get('note_bg', '')), price=pr,
+                             st=a.get('style') or ['modern'], tier=a.get('tier') or 'mid', fin=a.get('finish', '')))
         for lg in ('en', 'bg'):
             labs = [re.split(r'[,(:]', r[lg][1])[0].strip() for r in rows]
             for r, lab in zip(rows, labs):
                 r['lab_' + lg] = lab if len(lab) <= 40 and labs.count(lab) == 1 else r[lg][0]
-        out.append(dict(id=cid, price=num(en[2]), base=base, alts=rows, rule=RULES[key].get(cid, {})))
+        if cid in VIRTUAL[key]: base['photo'] = ''
+        out.append(dict(id=cid, price=num(en[2]), base=base, alts=rows, rule=RULES[key].get(cid, {}), st=BASE_STYLE[key], tier='mid', g=group_of(key, cid)))
+    order = [g[0] for g in GROUPS[key]]
+    out.sort(key=lambda V: order.index(V['g']))
     return out
 
 
@@ -318,7 +370,7 @@ const SHP={
  const top=.04+(s.glassH||1.96),t=s.frameT||.02,bl=M0(0x111111,{roughness:.45,metalness:.3}),gl=new THREE.MeshStandardMaterial({color:C.glass,transparent:true,opacity:s.frameT?.2:.16,roughness:.05});
  VH.box(S,1.67,1.68,.04,top,1.03,1.83,gl,false);VH.box(S,1.67,2.47,.04,top,1.03,1.04,gl,false);
  VH.box(S,1.675-t/2,1.675+t/2,top-t,top,1.03,1.83,bl);VH.box(S,1.67,2.47,top-t,top,1.035-t/2,1.035+t/2,bl);VH.box(S,1.675-t/2,1.675+t/2,.04,top,1.035-t/2,1.035+t/2,bl);VH.box(S,1.675-t/2,1.675+t/2,.04,top,1.83-t,1.83,bl);},
-'b_showersys.jpg':(S,s)=>{S.children.forEach(o=>{if(o.isMesh&&o.geometry.type==='CylinderGeometry'&&o.geometry.parameters.radiusTop===.13)o.geometry=new THREE.BoxGeometry(.25,.012,.25);});},
+'b_showersys.jpg':(S,s)=>{S.children.forEach(o=>{if(o.isMesh&&o.geometry.type==='CylinderGeometry'&&o.geometry.parameters.radiusTop===.13){if(s.square)o.geometry=new THREE.BoxGeometry(.25,.012,.25);else if(s.d)o.scale.set(s.d/.26,1,s.d/.26);}});},
 'b_wc.jpg':(S,s)=>{if(!s.bowl)return;const m=M0(VH.c(s.bowl),{roughness:.35});S.children.forEach(o=>{const p=o.position;if(o.isMesh&&VH.hx(o)===0xf7f7f5&&p.x>.6&&p.x<1.0&&p.z>1.3&&p.y<.5){o.material=m;VH.keep(o);}});},
 'b_vanity2.jpg':(S,s)=>{VH.rm(S,o=>{const p=o.position;return p.x<.47&&p.y>.43&&p.y<1.03&&p.z>.9&&p.z<1.6});
  const zc=1.25,w=s.vw,d=s.vd,z0=zc-w/2,z1=zc+w/2,bl=M0(0x111111,{roughness:.45,metalness:.3});
@@ -431,27 +483,57 @@ f_rug:(S,s,col)=>{const c=col||0x96846a,r=c>>16&255,g0=c>>8&255,b=c&255;let T=nu
  S.children.forEach(o=>{if(o.isMesh&&o.material.map&&o.material.map.image===rugTex.image){if(s.rug){o.scale.x=s.rug[0]/1.7;o.scale.z=s.rug[1]/2.4;}if(T){const m=o.material.clone();T.repeat.set(2,2);m.map=T;o.material=m;VH.keep(o);}}});}
 });
 
+{const _uf=SHP.up_floor,_wt=SHP.k_F235,_fr=SHP.k_front,_rg=SHP.f_rug;
+SHP.up_floor=(S,s,col)=>{const r=tsel('up_floor');if(!r)return _uf(S,s,col);const e=r.e;if(e.lay==='photo'){const T=slabTex(r,1024,Math.round(1024*e.h/e.w));swapMap(S,floorTex.image,T,1/e.w,1/e.h,true,{roughness:.55});return;}const {T,sx,sy}=layTex(r,e.w,e.h,'hr',4,2048,e.g,.0015);
+ swapMap(S,floorTex.image,T,1/sx,1/sy,true,{roughness:s.rough||.55});};
+SHP.k_F235=(S,s,col)=>{const r=tsel('k_F235');_wt(S,r?Object.assign({},s,{top:null}):s,col);if(!r)return;const T=slabTex(r,1024,512);
+ S.children.forEach(o=>{if(!o.isMesh||!o.material.map||o.material.map.image!==stoneTex.image||o.userData.keep)return;const m=o.material.clone(),t=T.clone();t.needsUpdate=true;t.repeat.copy(o.material.map.repeat);m.map=t;m.color.setHex(0xffffff);m.roughness=.45;o.material=m;VH.keep(o);});};
+SHP.k_front=(S,s,col)=>{_fr(S,s,col);const r=tsel('k_front');if(!r)return;const T=slabTex(r,256,512);
+ S.children.forEach(o=>{if(!o.isMesh||o.userData.keep||VH.hx(o)!==0x3a3b3d)return;const m=o.material.clone();m.map=T;m.color.setHex(0xffffff);o.material=m;VH.keep(o);});};
+SHP.f_rug=(S,s,col)=>{_rg(S,s,col);const r=tsel('f_rug');if(!r)return;const T=slabTex(r,512,720);
+ S.children.forEach(o=>{if(o.isMesh&&o.material.map&&(o.material.map.image===rugTex.image||o.userData.rug)){const m=o.material.clone();m.map=T;m.color.setHex(0xffffff);o.material=m;o.userData.rug=1;VH.keep(o);}});};}
+{const _fm=SHP.f_frame;SHP.f_frame=(S,s,col)=>{_fm(S,Object.assign({},s,{art:s.art==='city'?'city':''}));const cx=6.15,cy=1.345,w=s.fw,h=s.fh,r=tsel('f_frame');
+ if(s.art==='mirror'||r){VH.rm(S,o=>{const p=o.position;return p.x>5.6&&p.x<6.7&&p.z>2.79&&p.y>1.0&&p.y<1.7&&o.userData.keep&&p.z<2.807;});
+  const m=s.art==='mirror'?new THREE.MeshStandardMaterial({color:0xcfd8dc,roughness:.05,metalness:.9}):new THREE.MeshStandardMaterial({map:slabTex(r,512,Math.round(512*h/w)),roughness:.8});
+  if(s.round){VH.rm(S,o=>{const p=o.position;return p.x>5.6&&p.x<6.7&&p.z>2.79&&p.y>1.0&&p.y<1.7&&VH.hx(o)===0x111111;});const fm=VH.M(VH.c(s.col||'#c9a676'),{roughness:.6});
+   const d=new THREE.Mesh(new THREE.CylinderGeometry(w/2-.03,w/2-.03,.01,64),m);d.rotation.x=Math.PI/2;d.position.set(cx,cy,2.80);VH.keep(d);S.add(d);const t=new THREE.Mesh(new THREE.TorusGeometry(w/2-.015,.02,10,64),fm);t.position.set(cx,cy,2.805);t.material=VH.M(col||0xc9a676,{roughness:.6});VH.keep(t);S.add(t);return;}
+  VH.keep(VH.box(S,cx-w/2+.02,cx+w/2-.02,cy-h/2+.02,cy+h/2-.02,2.80,2.806,m,false));}};}
+{const _ov=SHP.a_oven,_mw=SHP.a_micro,_hd=SHP.a_hood,_hb=SHP.a_hob,_pd=SHP.up_pendant;
+const face=(S,y0,y1,c,fin,win)=>{const m=VH.M(c,Object.assign({roughness:.3},METAL[fin]||{}));VH.keep(VH.box(S,1.80,2.34,y0,y1,3.874,3.879,m,false));
+ if(win)VH.keep(VH.box(S,1.88,2.26,y0+(y1-y0)*.12,y0+(y1-y0)*(win==='low'?.6:.72),3.872,3.874,VH.M(0x060606,{roughness:.1,metalness:.4}),false));};
+SHP.a_oven=(S,s,col)=>{if(s.front)face(S,.88,1.48,VH.c(s.front),s.fin,'low');if(s.handle)_ov(S,s,col);else if(s.display)VH.keep(VH.box(S,1.98,2.16,1.43,1.465,3.872,3.8735,new THREE.MeshBasicMaterial({color:0xffa040}),false));};
+SHP.a_micro=(S,s,col)=>{if(s.front)face(S,1.50,1.86,VH.c(s.front),s.fin,'mw');_mw(S,s,col);};
+SHP.a_hob=(S,s,col)=>{if(s.glass)VH.keep(VH.box(S,1.025,1.575,.9285,.9305,3.905,4.435,VH.M(VH.c(s.glass),{roughness:.15}),false));_hb(S,s,col);};
+SHP.a_hood=(S,s,col)=>{if(s.hood==='hidden'){VH.rm(S,o=>{const p=o.position;return VH.hx(o)===0x111111&&p.x>.95&&p.x<1.65&&p.y>1.5&&p.z>3.9});const c=0x3a3b3d;
+  VH.box(S,1.0,1.6,1.62,2.22,4.10,4.47,VH.M(c,{roughness:.9}));VH.keep(VH.box(S,1.0,1.6,1.58,1.62,4.10,4.47,VH.M(0x2a2a2a,{roughness:.5}),false));return;}
+ if(s.hood)_hd(S,s,col);if(s.col){const m=VH.M(VH.c(s.col),Object.assign({roughness:.35},METAL[s.fin]||{}));S.children.forEach(o=>{const p=o.position;if(o.isMesh&&VH.hx(o)===0x111111&&p.x>.95&&p.x<1.65&&p.y>1.5&&p.z>3.9){o.material=m;VH.keep(o);}});}};
+SHP.up_pendant=(S,s,col)=>{_pd(S,s,col);if(!s.mat)return;S.children.forEach(o=>{if(o.isMesh&&o.geometry.type==='LatheGeometry'){const m=o.material.clone();
+ if(s.mat==='woven'){m.map=VH.tex(256,256,g=>{g.fillStyle=rgbS(col||0xc9ad7c);g.fillRect(0,0,256,256);g.strokeStyle='rgba(60,40,20,.45)';g.lineWidth=2;for(let k=-256;k<256;k+=10){g.beginPath();g.moveTo(k,0);g.lineTo(k+256,256);g.stroke();g.beginPath();g.moveTo(k+256,0);g.lineTo(k,256);g.stroke();}});m.color.setHex(0xffffff);}
+ else if(s.mat==='glass'){m.transparent=true;m.opacity=.45;m.roughness=.05;}else if(s.mat==='metal')Object.assign(m,METAL.brass);m.side=THREE.DoubleSide;o.material=m;VH.keep(o);}});};}
+Object.assign(SHP,{
+v_tvwall:(S,s,col)=>{const r=tsel('v_tvwall'),c=col||0xdedbd5;let T=null;
+ if(r)T=slabTex(r,1024,1024,s.slats?(g,W,H)=>{const n=Math.round(2.16/s.slats);g.fillStyle='rgba(8,6,5,.85)';for(let k=0;k<n;k++)g.fillRect(k*W/n,0,Math.max(3,W/n*.18),H);}:null);
+ else if(s.slats)T=VH.tex(1024,1024,(g,W,H)=>{const n=Math.round(2.16/s.slats);g.fillStyle=rgbS(c);g.fillRect(0,0,W,H);for(let k=0;k<n;k++){g.fillStyle=`rgba(255,255,255,${Math.random()*.08})`;g.fillRect(k*W/n,0,W/n,H);g.fillStyle='rgba(8,6,5,.85)';g.fillRect(k*W/n,0,Math.max(3,W/n*.18),H);}});
+ S.children.forEach(o=>{if(!o.isMesh||!o.material.map||o.material.map.image!==veneerTex.image)return;const m=o.material.clone();if(T){m.map=T;m.color.setHex(0xffffff);}else{m.map=null;m.color.setHex(c);}m.roughness=s.gloss?.3:.8;o.material=m;VH.keep(o);});},
+v_wallunits:(S,s,col)=>{const z1=4.47,x0=.02,x1=s.w?x0+s.w:.98,c=col||0x3a3b3d,mt=VH.M(c,{roughness:.6}),bl=VH.M(0x111111,{roughness:.35,metalness:.4});
+ if(s.kind==='cab'){const y0=1.50,y1=Math.min(2.22,hc(z1)-.08),d=s.d||.37,n=Math.max(1,Math.round((x1-x0)/.4));VH.keep(VH.box(S,x0,x1,y0,y1,z1-d,z1,VH.M(VH.mul(c,.8),{roughness:.7})));
+  for(let k=0;k<n;k++){const a=x0+(x1-x0)*k/n+.002,b=x0+(x1-x0)*(k+1)/n-.002;VH.keep(VH.box(S,a,b,y0+.002,y1-.002,z1-d-.018,z1-d,mt,false));
+   if(s.handle)VH.keep(VH.box(S,k%2?a+.03:b-.045,k%2?a+.045:b-.03,y0+.03,y0+.2,z1-d-.04,z1-d-.018,bl,false));}
+  if(s.led)VH.keep(VH.box(S,x0+.02,x1-.02,y0-.004,y0,z1-d+.03,z1-d+.05,new THREE.MeshBasicMaterial({color:0xffd59a}),false));}
+ else if(s.kind==='shelf'){[1.62,1.95].forEach((y,k)=>{VH.box(S,x0,x1,y,y+(s.t||.03),z1-(s.d||.25),z1,mt);
+   if(s.brackets)[x0+.1,x1-.1].forEach(x=>VH.keep(VH.box(S,x-.01,x+.01,y-.12,y,z1-.2,z1,bl)));
+   [[.12,.16,.1],[.3,.22,.09],[.5,.12,.12],[.7,.18,.08]].forEach(([u,h,w],q)=>{if((q+k)%2)return;VH.keep(VH.box(S,x0+u,x0+u+w,y+(s.t||.03),y+(s.t||.03)+h,z1-.18,z1-.06,VH.M([0xe8e2d6,0x6a7a62,0xb06a45,0x222222][q],{roughness:.5})));});});
+  if(s.led)VH.keep(VH.box(S,x0+.02,x1-.02,1.615,1.62,z1-.2,z1-.18,new THREE.MeshBasicMaterial({color:0xffd59a}),false));}
+ else if(s.kind==='rail'){VH.keep(VH.box(S,x0+.05,x1-.05,1.60,1.615,z1-.06,z1-.045,bl));for(let k=0;k<5;k++){const x=x0+.12+k*(x1-x0-.24)/4;VH.keep(VH.box(S,x-.003,x+.003,1.52,1.60,z1-.07,z1-.064,bl));}}}
+});
 const BASESW={frame:'#3c3c3e',insert:'#47474b',size:.084,border:.01};
 function ALWAYS(S){if(!(vsel.m_switch|0))SHP.m_switch(S,BASESW);}
 """
 SHAPES_JS['bath'] += r"""
 function bathSel(id){const V=VARS.find(x=>x.id===id);if(!V)return null;const i=vsel[id]|0;return i?V.alts[i-1]:null;}
-const TIMG={};Object.keys(TEXIMG).forEach(k=>{TIMG[k]=TEXIMG[k].map(u=>{if(!u)return null;const im=new Image();im.onload=()=>{scenes={};draw();};im.src=u;return im;});});
-const timg=(id,i)=>{const a=TIMG[id];const im=a&&(a[i]||null);return im&&im.complete&&im.naturalWidth?im:null;};
-function bathTiles(S){if(S.userData.tilesDone)return;S.userData.tilesDone=1;
- const iw=vsel['b_wood.jpg']|0,ib=vsel['b_black.jpg']|0,W=bathSel('b_wood.jpg'),B=bathSel('b_black.jpg'),A=bathSel('');const ga=A&&A.shape||{};
- const gw=ga.groutWood?VH.c(ga.groutWood):0x1e1712,gb=ga.groutBlack?VH.c(ga.groutBlack):0x2e2e2e,rgb=c=>`rgb(${c>>16&255},${c>>8&255},${c&255})`;
- const pw=timg('b_wood.jpg',iw);
- if(pw){const T=VH.tex(1024,1024,(g,Wd,Hh)=>{const n=6,s=Wd/n;let sd=5;const r=()=>(sd=sd*16807%2147483647)/2147483647;
-   for(let c=0;c<n;c++){const off=(c%3)*Hh/3;for(let k=-1;k<2;k++){const y0=off+k*Hh;g.save();g.translate(c*s+s/2,y0+Hh/2);if(r()<.5)g.scale(-1,1);if(r()<.5)g.scale(1,-1);g.drawImage(pw,-s/2,-Hh/2,s,Hh);g.restore();
-     g.fillStyle=rgb(gw);g.fillRect(c*s,y0-1,s,3);}
-    g.fillStyle=rgb(gw);g.fillRect(c*s,0,2,Hh);}});
-  S.children.forEach(o=>{if(o.isMesh&&o.material.map&&o.material.map.image===woodV.image){const m=o.material.clone(),t=T.clone();t.needsUpdate=true;t.repeat.copy(o.material.map.repeat);m.map=t;m.color.setHex(0xffffff);o.material=m;VH.keep(o);}});}
- const pb=timg('b_black.jpg',ib),bs=B&&B.shape||{},tw=(bs.tile||[.6,.6])[0],th=(bs.tile||[.6,.6])[1];
- if(pb){const T=VH.tex(1024,Math.round(1024*th/tw),(g,Wd,Hh)=>{let sd=9;const r=()=>(sd=sd*16807%2147483647)/2147483647;
-   for(let a=0;a<2;a++)for(let b=0;b<2;b++){g.save();g.translate(a*Wd/2+Wd/4,b*Hh/2+Hh/4);const q=r();if(tw===th)g.rotate(Math.floor(q*4)*Math.PI/2);else if(q<.5)g.rotate(Math.PI);g.drawImage(pb,-Wd/4,-Hh/4,Wd/2,Hh/2);g.restore();}
-   g.fillStyle=rgb(gb);for(let k=0;k<2;k++){g.fillRect(0,k*Hh/2-1,Wd,3);g.fillRect(k*Wd/2-1,0,3,Hh);}});
-  S.children.forEach(o=>{if(!o.isMesh||!o.material.map||o.material.map.image!==blackTile.image)return;const m=o.material.clone(),t=T.clone();t.needsUpdate=true;t.repeat.set(o.material.map.repeat.x*1.2/(2*tw),o.material.map.repeat.y*1.2/(2*th));m.map=t;m.color.setHex(0xffffff);o.material=m;VH.keep(o);});}}
+function bathTiles(S){if(S.userData.tilesDone)return;S.userData.tilesDone=1;const A=bathSel(''),ga=A&&A.shape||{};
+ [['b_wood.jpg',woodV,ga.groutWood],['b_black.jpg',blackTile,ga.groutBlack]].forEach(([id,base,gr])=>{const r=tsel(id);if(!r)return;const e=r.e;
+  const {T,sx,sy}=layTex(r,e.w,e.h,e.lay,1.2,1024,gr?VH.c(gr):e.g,.002);swapMap(S,base.image,T,1.2/sx,1.2/sy,false,{roughness:.45});});}
 Object.assign(SHP,{
 'b_wood.jpg':S=>bathTiles(S),'b_black.jpg':S=>bathTiles(S),'':S=>bathTiles(S),
 'b_bath.jpg':(S,s)=>{if(s.front==='panel'){[1.2,1.75].forEach(x=>VH.keep(VH.box(S,x-.002,x+.002,.03,.53,.70,.705,M0(0xd8d8d6),false)));VH.keep(VH.box(S,.77,2.47,.02,.04,.70,.705,M0(0xd8d8d6),false));return;}
@@ -489,41 +571,100 @@ Object.assign(SHP,{
 'b_led.jpg':(S,s)=>{S.children.forEach(o=>{if(o.isMesh&&o.material.isMeshBasicMaterial&&o.material.color.getHex()===0xffc98a)o.material=new THREE.MeshBasicMaterial({color:VH.c(s.glow)});if(o.isPointLight&&o.color.getHex()===0xffb36b)o.intensity*=s.boost;});}
 });
 
+{const _sh=SHP['b_shower.jpg'],_va=SHP['b_vanity2.jpg'],_ce=SHP['b_ceil.png'];
+SHP['b_shower.jpg']=(S,s,col)=>{_sh(S,s,col);if(!s.walkin)return;
+ VH.rm(S,o=>{const p=o.position,m=o.material;return (m.transparent&&p.x>1.6&&p.x<1.7&&p.z>1.0&&p.z<1.9)||(VH.hx(o)===0x111111&&p.x>1.6&&p.x<1.72&&p.z>1.06&&p.z<1.85)||(VH.hx(o)===0x111111&&p.y>1.9&&p.x>1.6&&p.x<1.72&&p.z>1.06&&p.z<1.85);});
+ VH.box(S,1.67,1.67+.02,1.9,1.92,1.04,1.83,M0(0x111111,{roughness:.45,metalness:.3}));
+ if(s.tray==='tiled')S.children.forEach(o=>{const p=o.position;if(o.isMesh&&VH.hx(o)===0xf7f7f5&&p.x>2&&p.x<2.12&&p.y<.05&&p.z>1.3&&p.z<1.6){o.material=blackTile?M0(0x2a2a2a,{roughness:.6}):o.material;o.scale.y=.2;o.position.y=.004;VH.keep(o);}
+  if(o.isMesh&&VH.hx(o)===0x111111&&p.y<.06&&p.x>2.0&&p.x<2.15&&p.z>1.35)o.scale.set(1,.2,8);});};
+SHP['b_vanity2.jpg']=(S,s,col)=>{if(s.vw)_va(S,s,col);if(!s.counter)return;VH.rm(S,o=>{const p=o.position;return p.x<.47&&p.y>.43&&p.y<1.03&&p.z>.9&&p.z<1.6&&!o.isLight;});
+ const zc=1.25,w=s.vw||.6,d=s.vd||.46,z0=zc-w/2,z1=zc+w/2,wd=VH.M(col||0x8a5a35,{roughness:.6}),bs=VH.M(s.basin?VH.c(s.basin):0xf7f7f5,{roughness:.3}),bl=M0(s.mix?VH.c(s.mix):0x111111,{roughness:.35,metalness:.5});
+ VH.keep(VH.box(S,0,d,.80,.84,z0,z1,wd));if(s.cab!==0)VH.keep(VH.box(S,0,d-.02,.45,.80,z0,z1,VH.M(VH.mul(col||0x8a5a35,.85),{roughness:.7})));
+ const b=new THREE.Mesh(s.square?new THREE.BoxGeometry(.36,.13,.36):new THREE.CylinderGeometry(.19,.15,.13,40),bs);b.position.set(d/2+.02,.905,zc);b.castShadow=true;VH.keep(b);S.add(b);
+ VH.keep(VH.box(S,.02,.045,1.0,1.06,zc-.015,zc+.015,bl));VH.keep(VH.box(S,.02,.22,1.04,1.06,zc-.01,zc+.01,bl));
+ VH.keep(VH.box(S,d-.012,d-.002,.795,.80,z0+.02,z1-.02,new THREE.MeshBasicMaterial({color:0xffc98a}),false));};
+{const _mi=SHP['b_mirror.jpg'];SHP['b_mirror.jpg']=(S,s,col)=>{if(s.mirror!=='oval')return _mi(S,s,col);VH.rm(S,o=>{const p=o.position;return p.x<.03&&p.y>1.0&&p.y<1.82&&p.z>.97&&p.z<1.53});
+ const k=s.h/s.w,mi=M0(0xd9e1e5,{roughness:.1,metalness:.6}),bl=M0(0x111111,{roughness:.45,metalness:.3}),c=new THREE.Mesh(new THREE.CylinderGeometry(s.w/2,s.w/2,.02,64),mi);c.rotation.z=Math.PI/2;c.scale.set(k,1,1);c.position.set(.012,1.42,1.25);S.add(c);
+ const f=new THREE.Mesh(new THREE.TorusGeometry(s.w/2,.012,10,64),bl);f.rotation.y=Math.PI/2;f.scale.set(1,k,1);f.position.set(.02,1.42,1.25);S.add(f);};}
+SHP['b_ceil.png']=(S,s,col)=>{const r=tsel('b_ceil.png');
+ if(s.plain){S.children.forEach(o=>{if(o.isMesh&&o.material.map&&o.material.map.image===slatTex.image){o.material=M0(col||0xf1f0ec,{roughness:.9,side:THREE.DoubleSide});VH.keep(o);}});return;}
+ if(!r)return _ce(S,Object.assign({slat:.09,gap:.03},s),col);const e=r.e,sl=(s.slat||.09)+(s.gap||.01);const {T,sx,sy}=layTex(r,sl,1.2,'v3',1,1024,0x1e120a,s.gap||.01);swapMap(S,slatTex.image,T,1/sx,1/sy,true);};}
 function ALWAYS(S){bathTiles(S);if(!(vsel['b_acc.jpg']|0))SHP['b_acc.jpg'](S,{});}
 """
 
 # Real product photos for the bathroom wall and floor tiles (cropped to the tile face), embedded as data URLs because a
 # page opened from disk may not put local image files into WebGL. Index 0 = current pick, then the alternatives in order.
+# How each surface item is laid from its photo: kind, default tile size (m) and layout.
+SURF = {'room': {'up_floor': ('plank', 'hr'), 'k_F235': ('slab', ''), 'k_front': ('slab', ''), 'f_rug': ('slab', ''), 'v_tvwall': ('slab', ''), 'f_frame': ('art', '')},
+        'bath': {'b_wood.jpg': ('tile', ''), 'b_black.jpg': ('tile', 'stack'), 'b_ceil.png': ('plank', 'v3')}}
+def tile_size(txt):
+    m = re.search(r'(\d+(?:[.,]\d+)?)\s*[x×х]\s*(\d+(?:[.,]\d+)?)\s*(cm|см)?', txt or '')
+    if not m: return None
+    a, b = float(m.group(1).replace(',', '.')), float(m.group(2).replace(',', '.'))
+    if max(a, b) > 400: a, b = a / 10, b / 10   # mm
+    return (a / 100, b / 100) if 3 <= min(a, b) and max(a, b) <= 200 else None
 def tex_images(key):
-    if key != 'bath': return {}
-    from PIL import Image
+    from PIL import Image, ImageStat
     import base64, io
-    here = os.path.dirname(os.path.abspath(__file__)); alts = json.load(open(os.path.join(here, 'alternatives.json'), encoding='utf-8'))['bath']
-    out = {}
-    for cid, plank in (('b_wood.jpg', True), ('b_black.jpg', False)):
+    here = os.path.dirname(os.path.abspath(__file__)); alts = json.load(open(os.path.join(here, 'alternatives.json'), encoding='utf-8'))[key]
+    cd = cards(CLICK[key]['board']); out = {}
+    for cid, (kind, lay0) in SURF[key].items():
+        base_txt = cd.get(cid, [[''] * 3])[0][1] if cid in cd else ''
+        rows = [dict(photo=cid if key == 'bath' and cid != 'b_ceil.png' else '', product_en=base_txt, look='', color_hex='', tex='')] + alts.get(cid, [])
         lst = []
-        for ph in [cid] + [a.get('photo', '') for a in alts.get(cid, [])]:
-            if not ph: lst.append(''); continue
+        for a in rows:
+            ph = a.get('tex') or (a.get('photo', '') if kind in ('tile', 'art') else '')
+            if not ph or not os.path.exists(os.path.join(here, 'photos', ph)): lst.append(''); continue
             im = Image.open(os.path.join(here, 'photos', ph)).convert('RGB')
+            # shop photo on white: crop to the product; skip photos that are still mostly background (angled shots)
             bb = im.convert('L').point(lambda v: 255 if v < 232 else 0).getbbox() or (0, 0, im.width, im.height)
-            im = im.crop(bb); w, h = im.size; m = .04
-            im = im.crop((int(w * m), int(h * m), int(w * (1 - m)), int(h * (1 - m))))
-            if plank:
-                if im.width > im.height: im = im.rotate(90, expand=True)
-                im = im.resize((170, 1024), Image.LANCZOS)
-            else:
-                im = im.resize((512, 512) if abs(im.width - im.height) < .2 * im.width else ((512, 256) if im.width > im.height else (256, 512)), Image.LANCZOS)
-                if im.height > im.width: im = im.rotate(90, expand=True)
-                tgt = [0x24, 0x3a, 0x44][len(lst)] if len(lst) < 3 else 0x30   # matt black as it looks laid (shop photos read grey)
-                from PIL import ImageStat
-                k = tgt / max(1, ImageStat.Stat(im.convert('L')).mean[0]); im = im.point(lambda v: min(255, int(v * k)))
-            b = io.BytesIO(); im.save(b, 'JPEG', quality=86); lst.append('data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode())
+            im = im.crop(bb); w, h = im.size; m = .04; im = im.crop((int(w * m), int(h * m), int(w * (1 - m)), int(h * (1 - m))))
+            if kind != 'art' and ImageStat.Stat(im.convert('L').point(lambda v: 255 if v > 249 else 0)).mean[0] / 255 > .12: lst.append(''); continue
+            look = (a.get('look', '') + ' ' + a.get('product_en', '') + ' ' + a.get('name_en', '')).lower()
+            sz = tile_size(a.get('product_en', '')); e = {}
+            if kind == 'tile':
+                tw, th = sz or ((.2, 1.2) if 'wood' in look else (.6, .6))
+                wood = 'wood' in look or 'oak' in look or 'plank' in look or max(tw, th) / min(tw, th) >= 4
+                if cid == 'b_wood.jpg':   # walls: long tiles vertical; small ones horizontal in a brick bond
+                    if wood or min(tw, th) >= .3: tw, th, lay = min(tw, th), max(tw, th), 'v3' if wood else 'stack'
+                    else: tw, th, lay = max(tw, th), min(tw, th), 'h2'
+                else:
+                    lay = 'hr' if wood else 'stack'
+                    if wood: tw, th = max(tw, th), min(tw, th)
+                e = dict(w=round(tw, 3), h=round(th, 3), lay=lay)
+            elif kind == 'plank':
+                if cid == 'up_floor':
+                    sh = a.get('shape') or {}; e = dict(w=sh.get('Lmax') or (max(sz) if sz else 1.4), h=sh.get('pw') or (min(sz) if sz else .2), lay='hr')
+                    r0 = im.width / im.height
+                    if 1 / 3 < r0 < 3:   # a photo of a laid floor, not one plank: repeat it as it is
+                        bb = im.convert('L').point(lambda v: 255 if v < 240 else 0).getbbox()
+                        if bb: im = im.crop(bb)
+                        e = dict(w=1.2, h=round(1.2 * im.height / im.width, 3), lay='photo')
+                else: e = dict(w=.1, h=1.2, lay='v3')
+            asp = (e['w'] / e['h']) if e and e.get('lay') != 'photo' else (im.width / im.height) if e else (2 if cid == 'k_F235' else .5 if cid == 'k_front' else 1)
+            if kind == 'art': asp = im.width / im.height
+            # orient the photo like the tile as laid, then size it
+            if (im.width > im.height) != (asp > 1) and abs(im.width / im.height - 1) > .25: im = im.rotate(90, expand=True)
+            W = 512 if asp >= 1 else max(64, int(512 * asp)); H = max(64, int(W / asp)) if asp >= 1 else 512
+            if max(W, H) > 512: W, H = (512, max(48, int(512 / asp))) if asp >= 1 else (max(48, int(512 * asp)), 512)
+            r = im.width / im.height
+            if r > asp * 1.6: cw = int(im.height * asp * 1.6); im = im.crop(((im.width - cw) // 2, 0, (im.width + cw) // 2, im.height))
+            elif r < asp / 1.6: ch = int(im.width / asp * 1.6); im = im.crop((0, (im.height - ch) // 2, im.width, (im.height + ch) // 2))
+            im = im.resize((W, H), Image.LANCZOS)
+            mean = ImageStat.Stat(im.convert('L')).mean[0]
+            if a.get('color_hex') and kind == 'tile':   # shop photos of dark tiles read grey: darken to the installed look
+                c = int(a['color_hex'][1:], 16); tl = (.3 * (c >> 16 & 255) + .59 * (c >> 8 & 255) + .11 * (c & 255))
+                if tl < mean * .8: k = tl / max(1, mean); im = im.point(lambda v: min(255, int(v * k))); mean = tl
+            if cid == 'b_black.jpg' and not a.get('color_hex'): k = 0x24 / max(1, mean); im = im.point(lambda v: min(255, int(v * k))); mean = 0x24
+            avg = ImageStat.Stat(im).mean; f = .55 if mean > 110 else 1.5 if mean < 50 else .7
+            e['g'] = (min(255, int(avg[0] * f)) << 16) | (min(255, int(avg[1] * f)) << 8) | min(255, int(avg[2] * f))
+            b = io.BytesIO(); im.save(b, 'JPEG', quality=82); e['u'] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode(); lst.append(e)
         out[cid] = lst
     return out
 
 VAR_JS = r'''
 var RTC=new Map();
-const TEXIMG=__TEXIMG__;
+const TEXIMG=__TEXIMG__,PRESETS=__PRESETS__,GRN=__GROUPS__;let vstyle='';
 const VARS=__VARS__, VKEY='var3d___KEY__', VT0=__T0__, TEXN={__TEXN__};
 let varOpen=false;const vsel=JSON.parse(localStorage.getItem(VKEY)||'{}');
 const varCur=V=>{const i=vsel[V.id]|0;return i?V.alts[i-1]:V.base;};
@@ -535,11 +676,28 @@ function retint(img,hex){const k=hex+'|'+img.width+'|'+(img.__id||(img.__id=Math
  for(let i=0;i<p.length;i+=4)for(let j=0;j<3;j++)p[i+j]=Math.min(255,Math.max(0,t[j]+(p[i+j]-a[j])*kk));
  g.putImageData(d,0,0);RTC.set(k,c);return c;}
 const M0=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8,metalness:0},o));
-const VH={M:M0,c:h=>parseInt(h.slice(1),16),hx:o=>o.material&&o.material.color?o.material.color.getHex():-1,mul:(c,k)=>(Math.min(255,(c>>16&255)*k)<<16)|(Math.min(255,(c>>8&255)*k)<<8)|Math.min(255,(c&255)*k),keep:o=>{o.userData.keep=1;return o;},
+const VH={M:M0,c:h=>h?parseInt(String(h).slice(1),16):0x111111,hx:o=>o.material&&o.material.color?o.material.color.getHex():-1,mul:(c,k)=>(Math.min(255,(c>>16&255)*k)<<16)|(Math.min(255,(c>>8&255)*k)<<8)|Math.min(255,(c&255)*k),keep:o=>{o.userData.keep=1;return o;},
  box:(S,x0,x1,y0,y1,z0,z1,m,cast=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);o.castShadow=cast;o.receiveShadow=true;S.add(o);return o;},
  rm:(S,f)=>{const r=S.children.filter(o=>o.isMesh&&!Array.isArray(o.material)&&f(o));r.forEach(o=>S.remove(o));return r;},
  tex:(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;}};
-function applyVar(S){VARS.forEach(V=>{const i=vsel[V.id]|0;if(!i)return;const A=V.alts[i-1];if(A.shape&&typeof SHP!=='undefined'&&SHP[V.id])SHP[V.id](S,A.shape,A.color?parseInt(A.color.slice(1),16):0);});
+const TIMG={};Object.keys(TEXIMG).forEach(k=>{TIMG[k]=TEXIMG[k].map(e=>{if(!e)return null;const im=new Image();im.onload=()=>{scenes={};draw();};im.src=e.u;return {im,e};});});
+function tsel(id){const a=TIMG[id];if(!a)return null;const r=a[vsel[id]|0];return r&&r.im.complete&&r.im.naturalWidth?r:null;}
+const rgbS=c=>`rgb(${c>>16&255},${c>>8&255},${c&255})`;
+// lay one tile photo as a tiled surface: tile tw x th m, lay stack | v3 (columns offset by thirds) | h2 (brick) | hr (random rows); span m; gm = joint m
+function layTex(r,tw,th,lay,span,px,grout,gm){const nC=Math.max(1,Math.round(span/tw)),nR=Math.max(1,Math.round(span/th)),sx=nC*tw,sy=nR*th,W=px,H=Math.min(4096,Math.round(px*sy/sx));
+ let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+ const T=VH.tex(W,H,g=>{const cw=W/nC,rh=H/nR,gp=Math.max(1,gm*W/sx);g.fillStyle=rgbS(grout);g.fillRect(0,0,W,H);
+  const put=(x,y,w,h)=>{g.save();g.beginPath();g.rect(x+gp/2,y+gp/2,w-gp,h-gp);g.clip();g.translate(x+w/2,y+h/2);if(rn()<.5)g.scale(-1,1);if(rn()<.5)g.scale(1,-1);g.drawImage(r.im,-w/2,-h/2,w,h);g.restore();};
+  if(lay==='v3')for(let c=0;c<nC;c++){const off=(c%3)*rh/3;for(let k=-1;k<nR;k++)put(c*cw,off+k*rh,cw,rh);}
+  else if(lay==='h2'||lay==='hr')for(let q=0;q<nR;q++){const off=lay==='h2'?(q%2)*cw/2:rn()*cw;for(let k=-1;k<nC;k++)put(off+k*cw,q*rh,cw,rh);}
+  else for(let q=0;q<nR;q++)for(let c=0;c<nC;c++)put(c*cw,q*rh,cw,rh);});
+ return {T,sx,sy};}
+function slabTex(r,W,H,draw2){return VH.tex(W,H,g=>{const ir=r.im.width/r.im.height,tr=W/H;let sw=r.im.width,sh=r.im.height,sx=0,sy=0;if(ir>tr){sw=sh*tr;sx=(r.im.width-sw)/2;}else{sh=sw/tr;sy=(r.im.height-sh)/2;}g.drawImage(r.im,sx,sy,sw,sh,0,0,W,H);if(draw2)draw2(g,W,H);});}
+// put texture T on every mesh whose map is img (repeat scaled by rx, ry; or set absolutely by abs)
+function swapMap(S,img,T,rx,ry,abs,extra){S.children.forEach(o=>{if(!o.isMesh||!o.material.map||o.material.map.image!==img||o.userData.keep)return;const m=o.material.clone(),t=T.clone();t.needsUpdate=true;
+ if(abs)t.repeat.set(rx,ry);else t.repeat.set(o.material.map.repeat.x*rx,o.material.map.repeat.y*ry);t.offset.copy(o.material.map.offset);m.map=t;m.color.setHex(0xffffff);if(extra)Object.assign(m,extra);o.material=m;VH.keep(o);});}
+const METAL={brass:{metalness:.75,roughness:.32},steel:{metalness:.8,roughness:.35},chrome:{metalness:.95,roughness:.12}};
+function applyVar(S){VARS.forEach(V=>{const i=vsel[V.id]|0;if(!i)return;const A=V.alts[i-1];if((A.shape||tsel(V.id))&&typeof SHP!=='undefined'&&SHP[V.id])SHP[V.id](S,A.shape||{},A.color?parseInt(A.color.slice(1),16):0);});
 if(typeof ALWAYS==='function')ALWAYS(S);
 const ms=[];S.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))ms.push(o);});
  VARS.forEach(V=>{const i=vsel[V.id]|0;if(!i)return;const col=V.alts[i-1].color;if(!col)return;const hex=parseInt(col.slice(1),16),R=V.rule;
@@ -549,18 +707,30 @@ const ms=[];S.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))m
    if(m.map&&imgs.includes(m.map.image)){let nm=swapped.get(m);if(!nm){nm=m.clone();const t=new THREE.CanvasTexture(retint(m.map.image,hex));t.wrapS=m.map.wrapS;t.wrapT=m.map.wrapT;t.repeat.copy(m.map.repeat);t.offset.copy(m.map.offset);t.anisotropy=8;nm.map=t;swapped.set(m,nm);}o.material=nm;return;}
    if(m.map)return;
    const p=o.position,inBox=bx.some(b=>p.x>=b[0]-.02&&p.x<=b[1]+.02&&p.y>=b[2]-.02&&p.y<=b[3]+.02&&p.z>=b[4]-.02&&p.z<=b[5]+.02);
-   if(hx.includes(m.color.getHex())||inBox){let nm=swapped.get(m);if(!nm){nm=m.clone();nm.color.setHex(hex);swapped.set(m,nm);}o.material=nm;}});});}
+   if(R.only?(inBox&&R.only.includes(m.color.getHex())):(hx.includes(m.color.getHex())||inBox)){let nm=swapped.get(m);if(!nm){nm=m.clone();nm.color.setHex(hex);const fm=METAL[V.alts[i-1].fin];if(fm)Object.assign(nm,fm);swapped.set(m,nm);}o.material=nm;}});});}
 function varTotal(){let d=0;VARS.forEach(V=>{const i=vsel[V.id]|0;if(i)d+=V.alts[i-1].price-V.price;});return d;}
-function varChips(V,small){const i=vsel[V.id]|0;const ch=(k,lbl,pr)=>`<button class="vc${k===i?' on':''}" data-v="${V.id}" data-k="${k}"><span>${lbl}</span><em>${pr}</em></button>`;
- return `<div class="vcs">${small?`<div class="vh">${L==='bg'?'Варианти':'Options'}</div>`:''}`+ch(0,(L==='bg'?'Сегашен: ':'Current: ')+V.base[L][1].split(/[,(:]/)[0].trim(),vfmt(V.price))+V.alts.map((a,k)=>ch(k+1,a['lab_'+L],(a.price>=V.price?'+':'')+vfmt(a.price-V.price))).join('')+'</div>';}
-function varSet(id,k){if(k)vsel[id]=k;else delete vsel[id];localStorage.setItem(VKEY,JSON.stringify(vsel));scenes={};draw();varPanel();}
-function varWire(root,it){root.querySelectorAll('.vc').forEach(b=>b.onclick=()=>{varSet(b.dataset.v,+b.dataset.k);const V=VARS.find(x=>x.id===b.dataset.v);card(ITEMS.find(x=>x.id===V.id)||Object.assign({id:V.id,boxes:[]},V.base));});}
-function varPanel(){const P=document.getElementById('var');if(!varOpen){P.style.display='none';return;}const d=varTotal(),dt=Math.round(d*1.15);
- P.innerHTML=`<div class="vtop"><b>${L==='bg'?'Варианти':'Options'}</b><button class="x">×</button></div><p class="vsub">${L==='bg'?'Сегашният избор е по подразбиране. Кликнете вариант: стаята се променя и сумата се преизчислява (с 15% резерв).':'The current pick is the default. Click an option: the room changes and the total is recalculated (with the 15% reserve).'}</p>
- <div class="vtot">${L==='bg'?'Общо':'Total'}: <b>${vfmt(VT0+dt)}</b> <span>${dt?((dt>0?'+':'')+vfmt(dt)):(L==='bg'?'без промяна':'no change')}</span>${Object.keys(vsel).length?`<button class="vr">${L==='bg'?'Върни всички':'Reset all'}</button>`:''}</div>`+
- VARS.map(V=>`<div class="vi"><div class="vn">${V.base[L][0]}</div>${varChips(V,false)}</div>`).join('');
- P.querySelector('.x').onclick=()=>{varOpen=false;ui();varPanel();};const r=P.querySelector('.vr');if(r)r.onclick=()=>{Object.keys(vsel).forEach(k=>delete vsel[k]);varSet('',0);};
- varWire(P);P.style.display='block';}
+const STN={modern:['Modern dark','Модерно тъмно'],minimal:['Minimal light','Минимализъм'],cozy:['Cozy warm','Уютно'],sauna:['Sauna / spa','Сауна / спа']},LVN={budget:['Budget','Бюджет'],mid:['Mid','Среден'],premium:['Premium','Премиум']};
+const tl=x=>x[L==='bg'?1:0];
+function vsave(){localStorage.setItem(VKEY,JSON.stringify(vsel));scenes={};draw();varPanel();}
+function presetTotal(P){let d=0;VARS.forEach(V=>{const k=P.picks[V.id]|0;if(k)d+=V.alts[k-1].price-V.price;});return VT0+Math.round(d*1.15);}
+const presetOn=P=>VARS.every(V=>(vsel[V.id]|0)===(P.picks[V.id]|0));
+function varChips(V,small){const i=vsel[V.id]|0;
+ const ch=(k,lbl,pr,a)=>{const hide=!small&&vstyle&&k&&k!==i&&!(a.st||[]).includes(vstyle);return hide?'':`<button class="vc${k===i?' on':''}" data-v="${V.id}" data-k="${k}">${a.photo?`<img loading="lazy" src="../source-files/photos/${a.photo}">`:a.color?`<i style="background:${a.color}"></i>`:'<i></i>'}<span>${lbl}${k&&a.tier?`<u class="t-${a.tier}">${tl(LVN[a.tier])}</u>`:''}</span><em>${pr}</em></button>`;};
+ return `<div class="vcs">${small?`<div class="vh">${L==='bg'?'Варианти':'Options'} (${V.alts.length+1})</div>`:''}`+ch(0,(L==='bg'?'Сегашен: ':'Current: ')+V.base[L][1].split(/[,(:]/)[0].trim(),vfmt(V.price),V.base)+V.alts.map((a,k)=>ch(k+1,a['lab_'+L],(a.price>=V.price?'+':'')+vfmt(a.price-V.price),a)).join('')+'</div>';}
+function varSet(id,k){if(k)vsel[id]=k;else delete vsel[id];vsave();}
+function varWire(root,it){root.querySelectorAll('.vc').forEach(b=>b.onclick=()=>{varSet(b.dataset.v,+b.dataset.k);const V=VARS.find(x=>x.id===b.dataset.v);if(document.getElementById('card').style.display!=='none'||it)card(ITEMS.find(x=>x.id===V.id)||Object.assign({id:V.id,boxes:[]},V.base));});}
+function varPanel(){const P=document.getElementById('var');if(!varOpen){P.style.display='none';return;}const d=varTotal(),dt=Math.round(d*1.15),n=VARS.reduce((s,V)=>s+V.alts.length,0);
+ const pg=`<table class="vp"><tr><th></th>${['budget','mid','premium'].map(l=>`<th>${tl(LVN[l])}</th>`).join('')}</tr>`+Object.keys(STN).map(st=>`<tr><td>${tl(STN[st])}${st==='modern'?`<small>${L==='bg'?'сегашният е „Среден“':'current = Mid'}</small>`:''}</td>`+['budget','mid','premium'].map(lv=>{const k=PRESETS.findIndex(x=>x.st===st&&x.lv===lv),Pp=PRESETS[k];return `<td><button class="pb${presetOn(Pp)?' on':''}" data-p="${k}">${vfmt(presetTotal(Pp))}</button></td>`;}).join('')+'</tr>').join('')+'</table>';
+ const tabs=`<div class="vst">${['',...Object.keys(STN)].map(st=>`<button class="${vstyle===st?'on':''}" data-s="${st}">${st?tl(STN[st]):(L==='bg'?'Всички':'All')}</button>`).join('')}</div>`;
+ let g0='';const items=VARS.map(V=>{const h=V.g!==g0?`<h4>${tl(GRN[V.g])}</h4>`:'';g0=V.g;return h+`<div class="vi"><div class="vn">${V.base[L][0]}</div>${varChips(V,false)}</div>`;}).join('');
+ P.innerHTML=`<div class="vtop"><b>${L==='bg'?'Варианти':'Options'} <span>${n} ${L==='bg'?'алтернативи':'alternatives'}</span></b><button class="x">×</button></div>
+ <div class="vtot">${L==='bg'?'Общо':'Total'}: <b>${vfmt(VT0+dt)}</b> <span>${dt?((dt>0?'+':'')+vfmt(dt)):(L==='bg'?'без промяна':'no change')}</span>${Object.keys(vsel).length?`<button class="vr">${L==='bg'?'Върни сегашния':'Back to current'}</button>`:''}</div>
+ <p class="vsub">${L==='bg'?'Готови стилове: един клик сменя цялата стая (сумите са с 15% резерв). После сменяйте отделни неща по-долу.':'Ready-made styles: one click sets the whole room (totals include the 15% reserve). Then change single items below.'}</p>${pg}
+ <p class="vsub">${L==='bg'?'Покажи вариантите за стил:':'Show options for style:'}</p>${tabs}${items}`;
+ P.querySelector('.x').onclick=()=>{varOpen=false;ui();varPanel();};const r=P.querySelector('.vr');if(r)r.onclick=()=>{Object.keys(vsel).forEach(k=>delete vsel[k]);vsave();};
+ P.querySelectorAll('.pb').forEach(b=>b.onclick=()=>{Object.keys(vsel).forEach(k=>delete vsel[k]);Object.assign(vsel,PRESETS[+b.dataset.p].picks);vsave();});
+ P.querySelectorAll('.vst button').forEach(b=>b.onclick=()=>{vstyle=b.dataset.s;const sc=P.scrollTop;varPanel();P.scrollTop=sc;});
+ const sc=P.scrollTop;varWire(P);const bt=[...document.querySelectorAll('button,a')].filter(b=>!P.contains(b)&&b.getBoundingClientRect().top<150&&b.offsetParent);P.style.top=(Math.max(48,...bt.map(b=>b.getBoundingClientRect().bottom))+8)+'px';P.style.display='block';P.scrollTop=sc;}
 '''
 NAMES = {'room': ('Main room', 'Основно помещение'), 'bath': ('Bathroom', 'Баня'), 'house': ('Whole house', 'Цялата къща')}
 def links(key):
@@ -585,7 +755,7 @@ for key, cfg in ROOMS.items():
     vd = var_data(key); vj = ''
     if vd:
         names = sorted({n for r in RULES[key].values() for n in r.get('maps', [])})
-        vj = VAR_JS.replace('__VARS__', json.dumps(vd, ensure_ascii=False)).replace('__KEY__', key).replace('__T0__', str(TOTALS[key])).replace('__TEXN__', ','.join(names)).replace('__TEXIMG__', json.dumps(tex_images(key))) + SHAPES_JS.get(key, '')
+        vj = VAR_JS.replace('__VARS__', json.dumps(vd, ensure_ascii=False)).replace('__KEY__', key).replace('__T0__', str(TOTALS[key])).replace('__TEXN__', ','.join(names)).replace('__TEXIMG__', json.dumps(tex_images(key))).replace('__PRESETS__', json.dumps(presets(vd), ensure_ascii=False)).replace('__GROUPS__', json.dumps({g[0]: [g[1], g[2]] for g in GROUPS[key]}, ensure_ascii=False)) + SHAPES_JS.get(key, '')
         v = v.replace("scenes={};draw();};kimg.src=", "RTC.clear();scenes={};draw();};kimg.src=")
     page = page.replace('__CODE__', code + vj + v)
     open(os.path.join(out_dir, key + '.html'), 'w', encoding='utf-8').write(page)

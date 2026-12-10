@@ -17,6 +17,7 @@ Needs Google Chrome, Git Bash and Python with `pypdf` and `pymupdf`.
 ```
 
 After changing `room3d.html` or `bath3d.html`, also run `python make_viewer.py` to update the walk-around viewers in `../3d-view/`.
+After changing `alternatives.json`, run it too. Each option there has `style`, `tier`, optional `finish` and `shape` (how the 3D form changes), and `tex` (a texture photo); presets are computed from style and tier in `make_viewer.py`. Viewer-only items (wall paint, TV wall, kitchen wall storage) are in `VIRTUAL` there.
 
 If a page prints as 2 pages, its content got taller: raise its height in `build.sh`.
 
