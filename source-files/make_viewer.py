@@ -151,7 +151,7 @@ function enhance(S){R.toneMappingExposure=night?FXK.nexp:(typeof FXDAY!=='undefi
  if(S.background&&S.background.isColor){if(night)S.background.setHex(0x0d1522);S.background.convertSRGBToLinear();}
  const glows=[],lights=[];S.updateMatrixWorld(true);
  S.traverse(o=>{if(o.isLight){lights.push(o);return;}if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m)return;
-  if(!LIN.has(m)){LIN.add(m);if(m.color&&m.isMeshStandardMaterial&&!m.map&&!(m.metalness>.5)){const h={};m.color.getHSL(h);if(h.h>.025&&h.h<.14&&h.s>.3)m.color.setHSL(h.h,h.s*.7,h.l);}/* flat wood and leather tones: filmic tone mapping pushes them to orange */if(m.color)m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear();
+  if(!LIN.has(m)){LIN.add(m);if(m.color&&m.isMeshStandardMaterial&&(!m.map||m.userData.wood)&&!(m.metalness>.5)){const h={};m.color.getHSL(h);if(h.h>.025&&h.h<.14&&h.s>.3)m.color.setHSL(h.h,h.s*.7,h.l);}/* flat wood and leather tones: filmic tone mapping pushes them to orange */if(m.color)m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear();
    ['map','emissiveMap'].forEach(k=>{const t=m[k];if(t&&t.encoding!==THREE.sRGBEncoding){t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;}});
    if(m.isMeshStandardMaterial){const mir=m.color&&Math.abs(m.color.r-0.6939)<.02&&Math.abs(m.color.b-0.7835)<.03&&m.roughness<=.16;
     if(mir){m.color.setRGB(.9,.92,.93);m.metalness=1;m.roughness=.02;m.envMapIntensity=1.25;m.userData.mir=1;}
@@ -800,6 +800,16 @@ def tile_size(txt):
     a, b = float(m.group(1).replace(',', '.')), float(m.group(2).replace(',', '.'))
     if max(a, b) > 400: a, b = a / 10, b / 10   # mm
     return (a / 100, b / 100) if 3 <= min(a, b) and max(a, b) <= 200 else None
+# Texture photos of the options are written as files (3d-view/tex/<hash>.jpg, named by content so browsers can cache
+# them for good) and loaded only when an option is picked; stale ones are removed after a build.
+TEX_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '3d-view', 'tex'); TEX_USED = set()
+def tex_file(data):
+    import hashlib
+    n = hashlib.sha1(data).hexdigest()[:12] + '.jpg'; os.makedirs(TEX_DIR, exist_ok=True); TEX_USED.add(n)
+    f = os.path.join(TEX_DIR, n)
+    if not os.path.exists(f): open(f, 'wb').write(data)
+    return 'tex/' + n
+
 def tex_images(key):
     from PIL import Image, ImageStat
     import base64, io
@@ -855,7 +865,7 @@ def tex_images(key):
             if cid == 'b_black.jpg' and not a.get('color_hex'): k = 0x24 / max(1, mean); im = im.point(lambda v: min(255, int(v * k))); mean = 0x24
             avg = ImageStat.Stat(im).mean; f = .55 if mean > 110 else 1.5 if mean < 50 else .7
             e['g'] = (min(255, int(avg[0] * f)) << 16) | (min(255, int(avg[1] * f)) << 8) | min(255, int(avg[2] * f))
-            b = io.BytesIO(); im.save(b, 'JPEG', quality=82); e['u'] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode(); lst.append(e)
+            b = io.BytesIO(); im.save(b, 'JPEG', quality=82); e['u'] = tex_file(b.getvalue()); lst.append(e)
         out[cid] = lst
     return out
 
@@ -877,8 +887,9 @@ const VH={M:M0,c:h=>h?parseInt(String(h).slice(1),16):0x111111,hx:o=>o.material&
  box:(S,x0,x1,y0,y1,z0,z1,m,cast=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);o.castShadow=cast;o.receiveShadow=true;S.add(o);return o;},
  rm:(S,f)=>{const r=S.children.filter(o=>o.isMesh&&!Array.isArray(o.material)&&f(o));r.forEach(o=>S.remove(o));return r;},
  tex:(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;}};
-let texT=0;const texDirty=()=>{clearTimeout(texT);texT=setTimeout(()=>{clearScenes();draw();},30);};const TIMG={};Object.keys(TEXIMG).forEach(k=>{TIMG[k]=TEXIMG[k].map((e,i)=>{if(!e)return null;const im=new Image();im.onload=()=>{if((vsel[k]|0)===i)texDirty();};im.src=e.u;return {im,e};});});
-function tsel(id){const a=TIMG[id];if(!a)return null;const r=a[vsel[id]|0];return r&&r.im.complete&&r.im.naturalWidth?r:null;}
+let texT=0;const texDirty=()=>{clearTimeout(texT);texT=setTimeout(()=>{clearScenes();draw();},30);};const TIMG={},TEXOK=location.protocol!=='file:';
+function timg(k,i){const a=TIMG[k]||(TIMG[k]=[]);if(a[i]!==undefined)return a[i];const e=TEXIMG[k]&&TEXIMG[k][i];if(!e||!TEXOK)return a[i]=null;const im=new Image();im.onload=()=>{if((vsel[k]|0)===i)texDirty();};im.src=e.u;return a[i]={im,e};}
+function tsel(id){if(!TEXIMG[id])return null;const r=timg(id,vsel[id]|0);return r&&r.im.complete&&r.im.naturalWidth?r:null;}
 const rgbS=c=>`rgb(${c>>16&255},${c>>8&255},${c&255})`;
 // lay one tile photo as a tiled surface: tile tw x th m, lay stack | v3 (columns offset by thirds) | h2 (brick) | hr (random rows); span m; gm = joint m
 function layTex(r,tw,th,lay,span,px,grout,gm){const nC=Math.max(1,Math.round(span/tw)),nR=Math.max(1,Math.round(span/th)),sx=nC*tw,sy=nR*th,W=px,H=Math.min(4096,Math.round(px*sy/sx));
@@ -894,6 +905,15 @@ function slabTex(r,W,H,draw2){return VH.tex(W,H,g=>{const ir=r.im.width/r.im.hei
 function swapMap(S,img,T,rx,ry,abs,extra){S.children.forEach(o=>{if(!o.isMesh||!o.material.map||o.material.map.image!==img||o.userData.keep)return;const m=o.material.clone(),t=T.clone();t.needsUpdate=true;
  if(abs)t.repeat.set(rx,ry);else t.repeat.set(o.material.map.repeat.x*rx,o.material.map.repeat.y*ry);t.offset.copy(o.material.map.offset);m.map=t;m.color.setHex(0xffffff);if(extra)Object.assign(m,extra);o.material=m;VH.keep(o);});}
 const METAL={brass:{metalness:.75,roughness:.32},steel:{metalness:.8,roughness:.35},chrome:{metalness:.95,roughness:.12}};
+// Wood grain for items that are only a colour (benches, tables, vanities, shelves, wood ceilings): one generated
+// greyscale grain, tinted by the option's colour and used as bump too
+let WT=null;function woodTex(){if(WT)return WT;const N=512,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),D=g.createImageData(N,N),d=D.data;let sd=9;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ const ph=[...Array(6)].map(()=>rnd()*6.28),fq=[.045,.11,.23,.017,.6,1.3];
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x/N*6.283,yy=y+7*Math.sin(u+ph[0])+3*Math.sin(2*u+ph[1])+1.5*Math.sin(5*u+ph[2]);
+  let v=.5*Math.sin(yy*fq[0]+ph[3])+.3*Math.sin(yy*fq[1]+ph[4])+.2*Math.sin(yy*fq[2]+ph[5]);v=Math.pow(Math.abs(v),.6);const l=255*(.8+.2*v-.06*Math.max(0,Math.sin(yy*fq[4]))+(rnd()-.5)*.05);const i=4*(y*N+x);d[i]=d[i+1]=d[i+2]=Math.max(0,Math.min(255,l));d[i+3]=255;}
+ g.putImageData(D,0,0);WT=new THREE.CanvasTexture(c);WT.wrapS=WT.wrapT=THREE.RepeatWrapping;WT.anisotropy=8;return WT;}
+const WOODRX=/oak|walnut|wood|mango|beech|pine|ash|teak|spruce|aspen|cedar|thermo|rattan|dub|орех/i,WOODIT=new Set(['f_bench','up_table','up_gateleg','v_wallunits','b_vanity2.jpg','b_ceil.png','f_chair']),WOODHEX=new Set([0x96683f,0x6e5a48]);
+function woodify(m){if(m.map||m.isMeshBasicMaterial)return;m.map=woodTex();m.userData.wood=1;m.color.multiplyScalar(1.12);m.needsUpdate=true;}
 function applyVar(S){VARS.forEach(V=>{const i=vsel[V.id]|0;if(!i)return;const A=V.alts[i-1];if((A.shape||tsel(V.id))&&typeof SHP!=='undefined'&&SHP[V.id])SHP[V.id](S,A.shape||{},A.color?parseInt(A.color.slice(1),16):0);});
 if(typeof ALWAYS==='function')ALWAYS(S);
 const ms=[];S.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))ms.push(o);});
@@ -904,7 +924,8 @@ const ms=[];S.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))m
    if(m.map&&imgs.includes(m.map.image)){let nm=swapped.get(m);if(!nm){nm=m.clone();const t=new THREE.CanvasTexture(retint(m.map.image,hex));t.wrapS=m.map.wrapS;t.wrapT=m.map.wrapT;t.repeat.copy(m.map.repeat);t.offset.copy(m.map.offset);t.anisotropy=8;nm.map=t;swapped.set(m,nm);}o.material=nm;return;}
    if(m.map)return;
    const p=o.position,inBox=bx.some(b=>p.x>=b[0]-.02&&p.x<=b[1]+.02&&p.y>=b[2]-.02&&p.y<=b[3]+.02&&p.z>=b[4]-.02&&p.z<=b[5]+.02);
-   if(R.only?(inBox&&R.only.includes(m.color.getHex())):(hx.includes(m.color.getHex())||inBox)){let nm=swapped.get(m);if(!nm){nm=m.clone();nm.color.setHex(hex);const fm=METAL[V.alts[i-1].fin];if(fm)Object.assign(nm,fm);swapped.set(m,nm);}o.material=nm;}});});}
+   if(R.only?(inBox&&R.only.includes(m.color.getHex())):(hx.includes(m.color.getHex())||inBox)){let nm=swapped.get(m);if(!nm){nm=m.clone();nm.color.setHex(hex);const fm=METAL[V.alts[i-1].fin];if(fm)Object.assign(nm,fm);else if(WOODIT.has(V.id)&&WOODRX.test(V.alts[i-1].en[0]+' '+V.alts[i-1].en[1])&&((hex>>16&255)*.3+(hex>>8&255)*.59+(hex&255)*.11)<200)woodify(nm);swapped.set(m,nm);}o.material=nm;}});});
+ const wc=new Map();S.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;const m=o.material;if(m.map||m.isMeshBasicMaterial||!m.color||!WOODHEX.has(m.color.getHex()))return;let nm=wc.get(m);if(!nm){nm=m.clone();woodify(nm);wc.set(m,nm);}o.material=nm;});}
 function varTotal(){let d=0;VARS.forEach(V=>{const i=vsel[V.id]|0;if(i)d+=V.alts[i-1].price-V.price;});return d;}
 const STN=__STN__,LVN={budget:['Budget','Бюджет'],mid:['Mid','Среден'],premium:['Premium','Премиум']};
 const tl=x=>x[L==='bg'?1:0];
@@ -1146,3 +1167,5 @@ page = PAGE.replace('__FLIP__', '').replace('__LINKS__', links('house'))
 page = page.replace('__CODE__', HOUSE_JS.replace('__RCODE__', rcode).replace('__BCODE__', bcode) + v)
 open(os.path.join(out_dir, 'house.html'), 'w', encoding='utf-8').write(page)
 print('wrote house')
+for f in os.listdir(TEX_DIR):
+    if f not in TEX_USED: os.remove(os.path.join(TEX_DIR, f))

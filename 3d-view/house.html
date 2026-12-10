@@ -461,7 +461,7 @@ function enhance(S){R.toneMappingExposure=night?FXK.nexp:(typeof FXDAY!=='undefi
  if(S.background&&S.background.isColor){if(night)S.background.setHex(0x0d1522);S.background.convertSRGBToLinear();}
  const glows=[],lights=[];S.updateMatrixWorld(true);
  S.traverse(o=>{if(o.isLight){lights.push(o);return;}if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m)return;
-  if(!LIN.has(m)){LIN.add(m);if(m.color&&m.isMeshStandardMaterial&&!m.map&&!(m.metalness>.5)){const h={};m.color.getHSL(h);if(h.h>.025&&h.h<.14&&h.s>.3)m.color.setHSL(h.h,h.s*.7,h.l);}/* flat wood and leather tones: filmic tone mapping pushes them to orange */if(m.color)m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear();
+  if(!LIN.has(m)){LIN.add(m);if(m.color&&m.isMeshStandardMaterial&&(!m.map||m.userData.wood)&&!(m.metalness>.5)){const h={};m.color.getHSL(h);if(h.h>.025&&h.h<.14&&h.s>.3)m.color.setHSL(h.h,h.s*.7,h.l);}/* flat wood and leather tones: filmic tone mapping pushes them to orange */if(m.color)m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear();
    ['map','emissiveMap'].forEach(k=>{const t=m[k];if(t&&t.encoding!==THREE.sRGBEncoding){t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;}});
    if(m.isMeshStandardMaterial){const mir=m.color&&Math.abs(m.color.r-0.6939)<.02&&Math.abs(m.color.b-0.7835)<.03&&m.roughness<=.16;
     if(mir){m.color.setRGB(.9,.92,.93);m.metalness=1;m.roughness=.02;m.envMapIntensity=1.25;m.userData.mir=1;}
