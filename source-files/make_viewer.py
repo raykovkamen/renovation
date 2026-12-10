@@ -132,6 +132,13 @@ const cam=new THREE.PerspectiveCamera(62,1,.03,100);
 let mode='look', opt=false, scenes={}, night=localStorage.getItem('night3d')==='1', decorOn=localStorage.getItem('decor3d')!=='0';
 // Look layer (viewer only): colour-managed, filmic tone mapping, soft reflections from a small studio environment,
 // and an evening mode where the LED strips, spots and pendants light the room.
+// scenes being replaced go to STALE; after the next build, whatever the new scene no longer uses (geometry, textures,
+// the old reflection map) is freed on the GPU. Shared textures and materials stay, so nothing is re-uploaded or recompiled.
+let STALE=[];function clearScenes(){STALE.push(...Object.values(scenes));scenes={};}
+function gpuRefs(S,g,t){S.traverse(o=>{if(o.geometry)g.add(o.geometry);(Array.isArray(o.material)?o.material:o.material?[o.material]:[]).forEach(m=>['map','bumpMap','emissiveMap','alphaMap','envMap'].forEach(k=>{if(m[k])t.add(m[k]);}));});}
+function freeStale(){if(!STALE.length)return;const g=new Set(),t=new Set(),og=new Set(),ot=new Set();Object.values(scenes).forEach(S=>gpuRefs(S,g,t));
+ STALE.forEach(S=>{gpuRefs(S,og,ot);if(S.userData.envRT)S.userData.envRT.dispose();});og.forEach(x=>{if(!g.has(x))x.dispose();});ot.forEach(x=>{if(!t.has(x)&&x!==GLOWT)x.dispose();});STALE=[];}
+let PMG=null,CRT=null,CCAM=null;
 const LIN=new WeakSet();let ENVD=null,ENVN=null,GLOWT=null;
 function envTex(n){const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene(),B=(c,k,x,y,z,a,b,d)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(a,b,d),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.BackSide}));m.position.set(x,y,z);es.add(m);};
  B(n?0x2a2420:0xbfb8ae,n?.35:1,0,0,0,12,8,12);const P=(c,k,x,y,z,a,b,d)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(a,b,d),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k)}));m.position.set(x,y,z);es.add(m);};
@@ -139,7 +146,7 @@ function envTex(n){const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene(),B=(
  const t=pm.fromScene(es,.03).texture;pm.dispose();return t;}
 function glowTex(){if(GLOWT)return GLOWT;const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);
  r.addColorStop(0,'rgba(255,214,160,1)');r.addColorStop(.25,'rgba(255,190,120,.45)');r.addColorStop(1,'rgba(255,170,90,0)');g.fillStyle=r;g.fillRect(0,0,128,128);GLOWT=new THREE.CanvasTexture(c);return GLOWT;}
-const FXK={exp:.72,nexp:1.15,hemi:.6,sun:1.6,env:.55,glow:3.2,pl:.35,dpt:.45,npt:1.5,bump:.004};window.FXD={R,FXK,redraw:()=>{scenes={};draw();},night:v=>{night=v;scenes={};draw();},at:(x,y)=>{const r=cv.getBoundingClientRect();let X=(x-r.left)/r.width*2-1;if(MIRROR)X=-X;const c=new THREE.Raycaster();c.setFromCamera({x:X,y:-((y-r.top)/r.height*2-1)},cam);return c.intersectObjects(scene().children,true).slice(0,3).map(h=>({t:h.object.type,m:h.object.material&&h.object.material.type,c:h.object.material&&h.object.material.color&&h.object.material.color.getHexString(),e:h.object.material&&h.object.material.emissive&&h.object.material.emissive.getHexString(),map:!!(h.object.material&&h.object.material.map),d:+h.distance.toFixed(2),p:h.point.toArray().map(v=>+v.toFixed(2))}));}};
+const FXT={};const FXK={exp:.72,nexp:1.15,hemi:.6,sun:1.6,env:.55,glow:3.2,pl:.35,dpt:.45,npt:1.5,bump:.004};window.FXD={R,FXK,FXT,redraw:()=>{clearScenes();draw();},night:v=>{night=v;clearScenes();draw();},at:(x,y)=>{const r=cv.getBoundingClientRect();let X=(x-r.left)/r.width*2-1;if(MIRROR)X=-X;const c=new THREE.Raycaster();c.setFromCamera({x:X,y:-((y-r.top)/r.height*2-1)},cam);return c.intersectObjects(scene().children,true).slice(0,3).map(h=>({t:h.object.type,m:h.object.material&&h.object.material.type,c:h.object.material&&h.object.material.color&&h.object.material.color.getHexString(),e:h.object.material&&h.object.material.emissive&&h.object.material.emissive.getHexString(),map:!!(h.object.material&&h.object.material.map),d:+h.distance.toFixed(2),p:h.point.toArray().map(v=>+v.toFixed(2))}));}};
 function enhance(S){R.toneMappingExposure=night?FXK.nexp:(typeof FXDAY!=='undefined'?FXDAY:FXK.exp);if(!ENVD){ENVD=envTex(0);ENVN=envTex(1);}S.environment=night?ENVN:ENVD;
  if(S.background&&S.background.isColor){if(night)S.background.setHex(0x0d1522);S.background.convertSRGBToLinear();}
  const glows=[],lights=[];S.updateMatrixWorld(true);
@@ -160,13 +167,13 @@ function enhance(S){R.toneMappingExposure=night?FXK.nexp:(typeof FXDAY!=='undefi
   const p=new THREE.Vector3();o.getWorldPosition(p);if(seen.some(q=>q.distanceToSquared(p)<.36))return;seen.push(p);
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.55}));sp.scale.set(.55,.55,1);sp.position.copy(p);S.add(sp);
   if(seen.length<=10){const pl=new THREE.PointLight(0xffc488,FXK.pl,4.2,1.7);pl.color.convertSRGBToLinear();pl.position.copy(p).add(new THREE.Vector3(0,-.12,0));S.add(pl);}});}
- if(typeof VARS!=='undefined'&&mode==='look'){try{const rt=new THREE.WebGLCubeRenderTarget(256,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter}),cc=new THREE.CubeCamera(.05,30,rt);
-  const c=typeof CUBEP!=='undefined'?CUBEP:[ORBIT.t[0],1.3,ORBIT.t[2]];cc.position.set(...c);const tm=R.toneMapping;R.toneMapping=THREE.NoToneMapping;cc.update(R,S);R.toneMapping=tm;
-  const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromCubemap(rt.texture).texture;pm.dispose();rt.dispose();}catch(e){console.warn(e);}}
+ if(typeof VARS!=='undefined'&&mode==='look'){try{if(!PMG){PMG=new THREE.PMREMGenerator(R);PMG.compileCubemapShader();CRT=new THREE.WebGLCubeRenderTarget(256,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});CCAM=new THREE.CubeCamera(.05,30,CRT);}const cc=CCAM;
+  const c=typeof CUBEP!=='undefined'?CUBEP:[ORBIT.t[0],1.3,ORBIT.t[2]];cc.position.set(...c);let t=performance.now();const tm=R.toneMapping;R.toneMapping=THREE.NoToneMapping;const au=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;cc.update(R,S);R.toneMapping=tm;R.shadowMap.autoUpdate=au;FXT.cube=performance.now()-t;t=performance.now();
+  const er=PMG.fromCubemap(CRT.texture);S.userData.envRT=er;S.environment=er.texture;FXT.pmrem=performance.now()-t;}catch(e){console.warn(e);}}
  return S;}
 
-function buildScene(){const s=mode==='look'?build(true,false,__THIRD__):build(false,true,__THIRD__);s.background=new THREE.Color(mode==='look'?__BG__:0x141414);if(typeof applyVar==='function')applyVar(s);enhance(s);return s;}
-function scene(){const k=mode+(opt?1:0);if(!scenes[k])scenes[k]=buildScene();return scenes[k];}
+function buildScene(){let t=performance.now();const s=mode==='look'?build(true,false,__THIRD__):build(false,true,__THIRD__);FXT.build=performance.now()-t;t=performance.now();s.background=new THREE.Color(mode==='look'?__BG__:0x141414);if(typeof applyVar==='function')applyVar(s);FXT.var=performance.now()-t;t=performance.now();enhance(s);FXT.enh=performance.now()-t;return s;}
+function scene(){const k=mode+(opt?1:0);if(!scenes[k]){scenes[k]=buildScene();freeStale();}return scenes[k];}
 function sceneSel(sel){const k=mode+(opt?1:0)+'|'+JSON.stringify(sel);if(!scenes[k]){const keep=Object.assign({},vsel);Object.keys(vsel).forEach(x=>delete vsel[x]);Object.assign(vsel,sel);try{scenes[k]=buildScene();}finally{Object.keys(vsel).forEach(x=>delete vsel[x]);Object.assign(vsel,keep);}}return scenes[k];}
 let split=null;
 const st={pos:new THREE.Vector3(),yaw:0,pitch:0,fov:62,o:Object.assign({},ORBIT)};
@@ -217,8 +224,8 @@ function ui(){const t=T[L];document.getElementById('title').textContent=__TITLE_
  add(touring?(L==='bg'?'■ Стоп':'■ Stop'):(L==='bg'?'▶ Обиколка':'▶ Tour'),touring,()=>tour(!touring));
  if(typeof VARS!=='undefined')add(L==='bg'?'⇆ Преди / след':'⇆ Before / after',!!split,()=>{split=split?null:{x:.5,a:{}};ui();draw();splitUI();});
  add(L==='bg'?'⤓ Снимка':'⤓ Picture',false,snap);
- if(typeof DECOR==='function')add(L==='bg'?'✿ Декор':'✿ Styling',decorOn,()=>{decorOn=!decorOn;localStorage.setItem('decor3d',decorOn?'1':'0');scenes={};ui();draw();});
- add(night?(L==='bg'?'☀ Ден':'☀ Day'):(L==='bg'?'☾ Вечер':'☾ Evening'),night,()=>{night=!night;localStorage.setItem('night3d',night?'1':'0');scenes={};ui();draw();});
+ if(typeof DECOR==='function')add(L==='bg'?'✿ Декор':'✿ Styling',decorOn,()=>{decorOn=!decorOn;localStorage.setItem('decor3d',decorOn?'1':'0');clearScenes();ui();draw();});
+ add(night?(L==='bg'?'☀ Ден':'☀ Day'):(L==='bg'?'☾ Вечер':'☾ Evening'),night,()=>{night=!night;localStorage.setItem('night3d',night?'1':'0');clearScenes();ui();draw();});
  if(typeof VARS!=='undefined')add(L==='bg'?'Варианти':'Options',varOpen,()=>{varOpen=!varOpen;ui();varPanel();});
  add(L==='bg'?'EN':'BG',false,()=>{localStorage.setItem('lang3d',L==='bg'?'en':'bg');location.reload();});
  document.querySelectorAll('#links a').forEach(a=>a.textContent=a.dataset[L]+' →');}
@@ -794,7 +801,7 @@ const VH={M:M0,c:h=>h?parseInt(String(h).slice(1),16):0x111111,hx:o=>o.material&
  box:(S,x0,x1,y0,y1,z0,z1,m,cast=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);o.castShadow=cast;o.receiveShadow=true;S.add(o);return o;},
  rm:(S,f)=>{const r=S.children.filter(o=>o.isMesh&&!Array.isArray(o.material)&&f(o));r.forEach(o=>S.remove(o));return r;},
  tex:(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;}};
-let texT=0;const texDirty=()=>{clearTimeout(texT);texT=setTimeout(()=>{scenes={};draw();},30);};const TIMG={};Object.keys(TEXIMG).forEach(k=>{TIMG[k]=TEXIMG[k].map((e,i)=>{if(!e)return null;const im=new Image();im.onload=()=>{if((vsel[k]|0)===i)texDirty();};im.src=e.u;return {im,e};});});
+let texT=0;const texDirty=()=>{clearTimeout(texT);texT=setTimeout(()=>{clearScenes();draw();},30);};const TIMG={};Object.keys(TEXIMG).forEach(k=>{TIMG[k]=TEXIMG[k].map((e,i)=>{if(!e)return null;const im=new Image();im.onload=()=>{if((vsel[k]|0)===i)texDirty();};im.src=e.u;return {im,e};});});
 function tsel(id){const a=TIMG[id];if(!a)return null;const r=a[vsel[id]|0];return r&&r.im.complete&&r.im.naturalWidth?r:null;}
 const rgbS=c=>`rgb(${c>>16&255},${c>>8&255},${c&255})`;
 // lay one tile photo as a tiled surface: tile tw x th m, lay stack | v3 (columns offset by thirds) | h2 (brick) | hr (random rows); span m; gm = joint m
@@ -847,7 +854,7 @@ function mixCompare(){cmpOpen=mixCompare;const O=cmpBox();if(vmix.length<2){cmpC
 function mixLoad(j){Object.keys(vsel).forEach(k=>delete vsel[k]);Object.assign(vsel,vmix[j].picks);vsave();}
 let cardIt=null;
 function vrefresh(){const P=document.getElementById('var'),sc=P.scrollTop;varPanel();P.scrollTop=sc;const c=document.getElementById('card');if(cardIt&&c.style.display==='block')card(cardIt);cmpRefresh();}
-function vsave(){localStorage.setItem(VKEY,JSON.stringify(vsel));scenes={};draw();vrefresh();}
+function vsave(){localStorage.setItem(VKEY,JSON.stringify(vsel));clearScenes();draw();vrefresh();}
 function presetTotal(P){let d=0;VARS.forEach(V=>{const k=P.picks[V.id]|0;if(k)d+=V.alts[k-1].price-V.price;});return VT0+Math.round(d*1.15);}
 const presetOn=P=>VARS.every(V=>(vsel[V.id]|0)===(P.picks[V.id]|0));
 function varChips(V,small){const i=vsel[V.id]|0;
@@ -898,13 +905,13 @@ for key, cfg in ROOMS.items():
                  ('__TOG__', json.dumps(cfg['toggles'], ensure_ascii=False)), ('__ITEMS__', json.dumps(click_data(key), ensure_ascii=False))]:
         v = v.replace(a, b)
     if kimg:  # the room's worktop texture: load it, then start
-        v = "const kimg=new Image();kimg.onload=()=>{const c=stoneTex.image,g=c.getContext('2d');g.drawImage(kimg,0,0,915,457,0,0,c.width,c.height);stoneTex.needsUpdate=true;scenes={};draw();};kimg.src='" + kimg.group(1) + "';\n" + v
+        v = "const kimg=new Image();kimg.onload=()=>{const c=stoneTex.image,g=c.getContext('2d');g.drawImage(kimg,0,0,915,457,0,0,c.width,c.height);stoneTex.needsUpdate=true;clearScenes();draw();};kimg.src='" + kimg.group(1) + "';\n" + v
     page = PAGE.replace('__FLIP__', 'transform:scaleX(-1)' if cfg['mirror'] else '').replace('__LINKS__', links(key))
     vd = var_data(key); vj = ''
     if vd:
         names = sorted({n for r in RULES[key].values() for n in r.get('maps', [])})
         vj = VAR_JS.replace('__VARS__', json.dumps(vd, ensure_ascii=False)).replace('__KEY__', key).replace('__T0__', str(TOTALS[key])).replace('__TEXN__', ','.join(names)).replace('__TEXIMG__', json.dumps(tex_images(key))).replace('__PRESETS__', json.dumps(presets(vd), ensure_ascii=False)).replace('__GROUPS__', json.dumps({g[0]: [g[1], g[2]] for g in GROUPS[key]}, ensure_ascii=False)) + SHAPES_JS.get(key, '')
-        v = v.replace("scenes={};draw();};kimg.src=", "RTC.clear();scenes={};draw();};kimg.src=")
+        v = v.replace("clearScenes();draw();};kimg.src=", "RTC.clear();clearScenes();draw();};kimg.src=")
     page = page.replace('__CODE__', code + vj + v)
     open(os.path.join(out_dir, key + '.html'), 'w', encoding='utf-8').write(page)
     print('wrote', key)
@@ -1055,7 +1062,7 @@ for a, b in [('__MIRROR__', 'false'), ('__EYE__', '1.6'), ('__VIEWS__', json.dum
     assert a in v, a
     v = v.replace(a, b)
 if kimg:
-    v = "const kimg=new Image();kimg.onload=()=>{const t=ROOMX.stoneTex;if(t){const c=t.image,g=c.getContext('2d');g.drawImage(kimg,0,0,915,457,0,0,c.width,c.height);t.needsUpdate=true;}scenes={};draw();};kimg.src='" + kimg.group(1) + "';\n" + v
+    v = "const kimg=new Image();kimg.onload=()=>{const t=ROOMX.stoneTex;if(t){const c=t.image,g=c.getContext('2d');g.drawImage(kimg,0,0,915,457,0,0,c.width,c.height);t.needsUpdate=true;}clearScenes();draw();};kimg.src='" + kimg.group(1) + "';\n" + v
 page = PAGE.replace('__FLIP__', '').replace('__LINKS__', links('house'))
 page = page.replace('__CODE__', HOUSE_JS.replace('__RCODE__', rcode).replace('__BCODE__', bcode) + v)
 open(os.path.join(out_dir, 'house.html'), 'w', encoding='utf-8').write(page)
