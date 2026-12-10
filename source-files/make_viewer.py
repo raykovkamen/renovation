@@ -215,9 +215,9 @@ let tk=0;function tick(){if(tk)return;const step=()=>{if(!keys.size||mode!=='loo
  if(keys.has('KeyW')||keys.has('ArrowUp'))m.add(f);if(keys.has('KeyS')||keys.has('ArrowDown'))m.sub(f);if(keys.has('KeyD')||keys.has('ArrowRight'))m.add(r);if(keys.has('KeyA')||keys.has('ArrowLeft'))m.sub(r);
  if(m.lengthSq())st.pos.addScaledVector(m.normalize(),.04);BOUND(st.pos);st.pos.y=EYE;draw();tk=requestAnimationFrame(step);};tk=requestAnimationFrame(step);}
 const T={en:{look:'Inside',top:'From above',help:'Drag to look around · click an item for details · scroll or pinch to zoom · arrows / WASD to walk',other:'Other room'},bg:{look:'Отвътре',top:'Отгоре',help:'Плъзнете, за да се огледате · кликнете върху предмет за подробности · колелце или два пръста за приближаване · стрелки / WASD за разходка',other:'Другата стая'}};
-function ui(){const t=T[L];document.getElementById('title').textContent=__TITLE__[L];document.getElementById('help').textContent=t.help;
+function ui(){const t=T[L];document.getElementById('title').textContent=__TITLE__[L];document.getElementById('help').innerHTML=`<span class="hl">${t.help}</span><span class="hs">${L==='bg'?'Плъзнете за оглед · докоснете предмет':'Drag to look · tap an item · pinch to zoom'}</span>`;
  const b=document.getElementById('btns');b.innerHTML='';let g;const grp=c=>{g=document.createElement('div');g.className='grp '+c;b.appendChild(g);};
- const add=(txt,on,fn,c)=>{const e=document.createElement('button');e.textContent=txt;e.className=(on?'on ':'')+(c||'');e.onclick=fn;g.appendChild(e);};
+ const add=(txt,on,fn,c)=>{const e=document.createElement('button');const m=txt.match(/^([^\p{L}\d\s])\s(.+)$/u);if(m){e.innerHTML=`<i>${m[1]}</i><span>${m[2]}</span>`;e.title=m[2];}else e.textContent=txt;e.className=(on?'on ':'')+(c||'');e.onclick=fn;g.appendChild(e);};
  grp('acts');add(touring?(L==='bg'?'■ Стоп':'■ Stop'):(L==='bg'?'▶ Обиколка':'▶ Tour'),touring,()=>tour(!touring));
  if(typeof VARS!=='undefined')add(L==='bg'?'⇆ Преди / след':'⇆ Before / after',!!split,()=>{split=split?null:{x:.5,a:{}};ui();draw();splitUI();});
  add(L==='bg'?'⤓ Снимка':'⤓ Picture',false,snap);
@@ -315,7 +315,7 @@ button.on{background:#e2622f;border-color:#e2622f}
 #title{font-size:16.5px;letter-spacing:.01em;padding:0 4px}
 #help,#links a{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(24,24,26,.6);border:1px solid rgba(255,255,255,.08);border-radius:10px}
 #var{background:rgba(22,22,24,.86);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:0 14px 14px;width:390px;box-shadow:0 12px 40px rgba(0,0,0,.45);scrollbar-width:thin;scrollbar-color:#444 transparent}
-#var .vhd{position:sticky;top:0;z-index:2;margin:0 -14px;padding:12px 14px 10px;background:rgba(22,22,24,.96);border-bottom:1px solid rgba(255,255,255,.07)}
+#var .vhd{position:sticky;top:0;z-index:2;margin:0 -14px;padding:12px 14px 10px;background:#18181a;border-bottom:1px solid rgba(255,255,255,.07)}
 #var .vtot{position:static;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding:10px 12px;background:linear-gradient(135deg,rgba(226,98,47,.16),rgba(226,98,47,.04));border:1px solid rgba(226,98,47,.35);border-radius:12px}
 #var .vtot small{display:block;color:#a3a39e;font-size:11px;letter-spacing:.03em}#var .vtot b{font-size:22px;color:#fff;font-weight:700}#var .vtot span{font-size:12.5px;margin-left:6px;color:#a3a39e}#var .vtot span.up{color:#f0a37f}#var .vtot span.dn{color:#8fd19e}
 #var .vr{display:inline-block;margin:0;padding:5px 11px;font-size:12px;white-space:nowrap;border-color:rgba(255,255,255,.2)}
@@ -330,7 +330,22 @@ button.on{background:#e2622f;border-color:#e2622f}
 #var .mxs input{border-radius:10px;border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.05)}#var .mxs button{border-radius:10px}
 .vc{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}.vc:hover{background:rgba(255,255,255,.08)}.vc.on{background:rgba(226,98,47,.9);border-color:#e2622f}
 #card{background:rgba(22,22,24,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);border-radius:16px}
-@media (max-width:600px){.grp button{padding:5px 9px;font-size:12.5px}.grp.opts{margin-left:0}#var{width:auto}}
+.grp button i{font-style:normal;margin-right:5px}.hs{display:none}
+@media (max-width:600px){
+ .bar{left:8px;right:8px;top:8px;gap:6px}#title{font-size:14px;flex-basis:100%;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .grp{border-radius:12px;padding:2px}.grp button{padding:7px 9px;font-size:13px;border-radius:10px}
+ .grp.acts button span,.grp.opts button:not(.pri) span{display:none}.grp button i{margin:0;font-size:15px;display:inline-block;min-width:16px;text-align:center}.grp .pri i{font-size:13px}.grp .pri i{margin-right:5px}
+ .grp.opts{margin-left:auto}
+ .grp.views{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}.grp.views::-webkit-scrollbar{display:none}.grp.views button{white-space:nowrap;flex:none}
+ #help{left:8px;right:8px;bottom:46px;text-align:center;font-size:12px;padding:5px 8px}.hl{display:none}.hs{display:inline}
+ #links{left:8px;right:8px;bottom:8px;justify-content:center}#links a{font-size:13px;padding:6px 12px}
+ #var{left:0;right:0;bottom:0;top:auto!important;width:auto;max-width:none;max-height:72%;border-radius:20px 20px 0 0;border-bottom:0;padding:0 12px 16px;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+ #var .vhd{margin:0 -12px;padding:16px 12px 10px;border-radius:20px 20px 0 0}#var .vhd:before{content:'';position:absolute;left:50%;top:6px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:rgba(255,255,255,.25)}
+ #var .vtot b{font-size:20px}#var .pb{padding:7px 4px}#var .vih{padding:10px 6px}.vc{padding:6px 8px 6px 6px}
+ #card{left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;max-height:70%;border-radius:20px 20px 0 0;padding:16px 16px 18px;box-shadow:0 -10px 40px rgba(0,0,0,.5)}#card>img{height:140px}
+ #cmp{left:0;right:0;bottom:0;max-height:75%;border-radius:20px 20px 0 0}
+ #split .sa,#split .sb{bottom:96px}
+}
 </style></head><body><canvas id="v"></canvas><div id="card"></div><div id="var"></div>
 <div class="bar"><span id="title"></span><span id="btns" style="display:contents"></span></div>
 <div id="help"></div><div id="links">__LINKS__</div>
