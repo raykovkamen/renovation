@@ -43,7 +43,11 @@
     "look": "plain matt black + dark concrete",
     "note_en": "≈ €22 cheaper; plain black without the slate texture, splashback is 55 cm high instead of 64",
     "note_bg": "≈ €22 по-евтино; гладко черно без текстура на шист, гърбът е 55 см вместо 64 см висок",
-    "photo": "alt/k_F235_1.jpg"
+    "photo": "alt/k_F235_1.jpg",
+    "shape": {
+     "splash": "#4d4c4a",
+     "splashH": 0.55
+    }
    },
    {
     "name_en": "Worktop: Black Andromeda",
@@ -57,7 +61,10 @@
     "look": "black stone with fine sparkle",
     "note_en": "≈ €23 more; granite-like black with light flecks instead of matt slate",
     "note_bg": "≈ €23 повече; черно като гранит с фини светли точки вместо матов шист",
-    "photo": "alt/k_F235_2.jpg"
+    "photo": "alt/k_F235_2.jpg",
+    "shape": {
+     "splash": "#151515"
+    }
    },
    {
     "name_en": "Worktop: dark tobacco oak",
@@ -87,7 +94,12 @@
     "look": "matt black granite",
     "note_en": "€10 cheaper; one big bowl, no drainer",
     "note_bg": "€10 по-евтино; едно голямо корито, без отцедник",
-    "photo": "alt/k_sink2_1.jpg"
+    "photo": "alt/k_sink2_1.jpg",
+    "shape": {
+     "L": 0.78,
+     "drainer": 0,
+     "bowlL": 0.62
+    }
    },
    {
     "name_en": "Black sink with drainer",
@@ -101,7 +113,12 @@
     "look": "black granite, fine speckle",
     "note_en": "≈ €10 more; same layout as KILSVIKEN, Slovenian brand",
     "note_bg": "≈ €10 повече; същото разположение като KILSVIKEN, словенска марка",
-    "photo": "alt/k_sink2_2.jpg"
+    "photo": "alt/k_sink2_2.jpg",
+    "shape": {
+     "L": 0.78,
+     "drainer": 1,
+     "bowlL": 0.4
+    }
    },
    {
     "name_en": "Black sink, wide bowl",
@@ -115,7 +132,12 @@
     "look": "matt black granite",
     "note_en": "≈ €81 more; premium thick-rim sink fits big trays, no drainer",
     "note_bg": "≈ €81 повече; масивна мивка с широк борд за големи тави, без отцедник",
-    "photo": "alt/k_sink2_3.jpg"
+    "photo": "alt/k_sink2_3.jpg",
+    "shape": {
+     "L": 0.79,
+     "drainer": 0,
+     "bowlL": 0.7
+    }
    }
   ],
   "k_tap": [
@@ -189,7 +211,10 @@
     "look": "black glass",
     "note_en": "€613 but replaces the €204 hood (≈ +€154 net); clean wall, top drawer below is lost",
     "note_bg": "€613, но заменя аспиратора за €204 (≈ +€154 нетно); чиста стена, губи се горното чекмедже",
-    "photo": "alt/a_hob_3.jpg"
+    "photo": "alt/a_hob_3.jpg",
+    "shape": {
+     "downdraft": 1
+    }
    }
   ],
   "a_oven": [
@@ -381,7 +406,10 @@
     "look": "black glass, angled",
     "note_en": "≈ €153 more; angled glass front, more head room over the hob",
     "note_bg": "≈ €153 повече; наклонено стъкло, повече място за главата над плота",
-    "photo": "alt/a_hood_2.jpg"
+    "photo": "alt/a_hood_2.jpg",
+    "shape": {
+     "hood": "angled"
+    }
    }
   ],
   "up_floor": [
@@ -617,7 +645,10 @@
     "look": "matt black ring, recessed lens",
     "note_en": "Black body matches the black accents, deeper glare-free 60° beam. Needs 8.2 cm depth. Not dimmable. €62 more.",
     "note_bg": "Черното тяло е в тон с черните акценти, по-дълбок незаслепяващ лъч 60°. Нужни са 8,2 см дълбочина. Не се димира. С €62 повече.",
-    "photo": "alt/up_spot_2.jpg"
+    "photo": "alt/up_spot_2.jpg",
+    "shape": {
+     "lens": 0.05
+    }
    },
    {
     "name_en": "Dimmable black spots CRI90",
@@ -631,7 +662,10 @@
     "look": "small black accent spot",
     "note_en": "All six dimmable, better colour; smaller and about half the light each, so the kitchen may need 1–2 more. €119 more.",
     "note_bg": "И шестте се димират, по-добро цветопредаване; по-малки и с около половината светлина, затова в кухнята може да трябват 1–2 повече. Със €119 повече.",
-    "photo": "alt/up_spot_3.jpg"
+    "photo": "alt/up_spot_3.jpg",
+    "shape": {
+     "scale": 0.5
+    }
    }
   ],
   "up_pendant": [
@@ -647,7 +681,12 @@
     "look": "matt black cone",
     "note_en": "Solid metal, light goes down only; 130 cm drop. €56 more.",
     "note_bg": "Плътен метал, светлината е само надолу; височина 130 см. С €56 повече.",
-    "photo": "alt/up_pendant_1.jpg"
+    "photo": "alt/up_pendant_1.jpg",
+    "shape": {
+     "pend": "cone",
+     "r": 0.125,
+     "h": 0.25
+    }
    },
    {
     "name_en": "Black dome ø36",
@@ -661,7 +700,12 @@
     "look": "black dome, white inside",
     "note_en": "Bigger, more substantial dome for over the table; white inside reflects more light. €76 more.",
     "note_bg": "По-голям и по-масивен купол над масата; бялото отвътре отразява повече светлина. С €76 повече.",
-    "photo": "alt/up_pendant_2.jpg"
+    "photo": "alt/up_pendant_2.jpg",
+    "shape": {
+     "pend": "dome",
+     "r": 0.18,
+     "h": 0.2
+    }
    }
   ],
   "up_sofa": [
@@ -677,7 +721,15 @@
     "look": "mid grey, soft arms, light oak legs",
     "note_en": "10 cm wider, a shade lighter grey, light legs; €94 cheaper",
     "note_bg": "С 10 см по-широк, малко по-светло сив, светли крачета; с €94 по-евтин",
-    "photo": "alt/up_sofa_1.jpg"
+    "photo": "alt/up_sofa_1.jpg",
+    "shape": {
+     "w": 2.1,
+     "d": 0.84,
+     "back": 0.82,
+     "arm": "soft",
+     "leg": "#c8a77e",
+     "legH": 0.12
+    }
    },
    {
     "name_en": "Sofa, black-blue",
@@ -691,7 +743,15 @@
     "look": "near-black, deep high-back seat",
     "note_en": "Darkest and most stain-proof; 95 cm deep (at the limit); €27 cheaper",
     "note_bg": "Най-тъмен и най-практичен; 95 см дълбок (на границата); с €27 по-евтин",
-    "photo": "alt/up_sofa_2.jpg"
+    "photo": "alt/up_sofa_2.jpg",
+    "shape": {
+     "w": 1.98,
+     "d": 0.95,
+     "back": 0.92,
+     "arm": "square",
+     "leg": "#111111",
+     "legH": 0.06
+    }
    },
    {
     "name_en": "Sofa, dark grey (upgrade)",
@@ -705,7 +765,15 @@
     "look": "dark grey, flared arms, dark legs",
     "note_en": "Removable washable cover, sturdier build; €167 more",
     "note_bg": "Сваляема калъфка за пране, по-солидна изработка; с €167 по-скъп",
-    "photo": "alt/up_sofa_3.jpg"
+    "photo": "alt/up_sofa_3.jpg",
+    "shape": {
+     "w": 2.07,
+     "d": 0.85,
+     "back": 0.8,
+     "arm": "flared",
+     "leg": "#3a2a1e",
+     "legH": 0.14
+    }
    }
   ],
   "f_bench": [
@@ -721,7 +789,12 @@
     "look": "light oak fronts, black frame and legs",
     "note_en": "30 cm narrower, lighter oak with black frame; €38 cheaper",
     "note_bg": "С 30 см по-тесен, по-светъл дъб с черна рамка; с €38 по-евтин",
-    "photo": "alt/f_bench_1.jpg"
+    "photo": "alt/f_bench_1.jpg",
+    "shape": {
+     "w": 1.3,
+     "frame": "#111111",
+     "doors": 1
+    }
    },
    {
     "name_en": "TV bench, dark oak (upgrade)",
@@ -735,7 +808,12 @@
     "look": "dark fluted oak, rounded ends, wood legs",
     "note_en": "Same width, solid dark oak that matches the TV wall; €172 more",
     "note_bg": "Същата ширина, масивен тъмен дъб в тон с ТВ стената; с €172 по-скъп",
-    "photo": "alt/f_bench_2.jpg"
+    "photo": "alt/f_bench_2.jpg",
+    "shape": {
+     "w": 1.6,
+     "fluted": 1,
+     "leg": "#4a3828"
+    }
    }
   ],
   "up_table": [
@@ -751,7 +829,15 @@
     "look": "oak box on black metal frame",
     "note_en": "Bigger 110 × 60 top, real oak veneer; €52 more",
     "note_bg": "По-голям плот 110 × 60, истински дъбов фурнир; с €52 по-скъпа",
-    "photo": "alt/up_table_1.jpg"
+    "photo": "alt/up_table_1.jpg",
+    "shape": {
+     "L": 1.1,
+     "W": 0.6,
+     "H": 0.45,
+     "style": "box",
+     "top": "#b08550",
+     "frame": "#151515"
+    }
    },
    {
     "name_en": "Transforming table, oak + black (upgrade)",
@@ -765,7 +851,15 @@
     "look": "oak top on black X-frame",
     "note_en": "Whole table lifts to full dining height 76 cm, no storage; €176 more",
     "note_bg": "Цялата маса се вдига до трапезна височина 76 см, без място за съхранение; с €176 по-скъпа",
-    "photo": "alt/up_table_2.jpg"
+    "photo": "alt/up_table_2.jpg",
+    "shape": {
+     "L": 0.9,
+     "W": 0.7,
+     "H": 0.45,
+     "style": "x",
+     "top": "#b08550",
+     "frame": "#151515"
+    }
    }
   ],
   "f_rug": [
@@ -781,7 +875,13 @@
     "look": "natural jute, warm tan",
     "note_en": "Slightly smaller, coarser natural jute; €50 cheaper",
     "note_bg": "Малко по-малък, по-груба естествена юта; с €50 по-евтин",
-    "photo": "alt/f_rug_1.jpg"
+    "photo": "alt/f_rug_1.jpg",
+    "shape": {
+     "rug": [
+      1.6,
+      2.3
+     ]
+    }
    },
    {
     "name_en": "Beige textured rug",
@@ -869,7 +969,11 @@
     "look": "thin black frame",
     "note_en": "Smaller 50 × 70, no passe-partout; €22 cheaper",
     "note_bg": "По-малка 50 × 70, без паспарту; с €22 по-евтино",
-    "photo": "alt/f_frame_1.jpg"
+    "photo": "alt/f_frame_1.jpg",
+    "shape": {
+     "fw": 0.5,
+     "fh": 0.7
+    }
    },
    {
     "name_en": "Metal art print, New York",
@@ -883,7 +987,12 @@
     "look": "black-and-white city map",
     "note_en": "Ready to hang, dark graphic print; about the same price (+€1)",
     "note_bg": "Готова за окачване, тъмен графичен печат; почти същата цена (+€1)",
-    "photo": "alt/f_frame_2.jpg"
+    "photo": "alt/f_frame_2.jpg",
+    "shape": {
+     "fw": 0.7,
+     "fh": 0.49,
+     "art": "city"
+    }
    }
   ],
   "t_curtain": [
@@ -989,7 +1098,10 @@
     "look": "white acrylic, tiled front",
     "note_en": "Branded tub with legs, no panel: tile the front in the wood-look tile; +€18, waste extra",
     "note_bg": "Марков модел с крака, без панел: предницата се облицова с плочките имитация на дърво; +€18, сифонът отделно",
-    "photo": "alt/b_bath_1.jpg"
+    "photo": "alt/b_bath_1.jpg",
+    "shape": {
+     "front": "tiled"
+    }
    },
    {
     "name_en": "Bath 170×70 with panels",
@@ -1017,7 +1129,10 @@
     "look": "white acrylic, compact",
     "note_en": "Czech tub only: legs, panel and waste extra, so only cheaper if the front is tiled",
     "note_bg": "Чешко корито без крака, панел и сифон: по-евтино само ако предницата се облицова",
-    "photo": "alt/b_bath_3.jpg"
+    "photo": "alt/b_bath_3.jpg",
+    "shape": {
+     "front": "tiled"
+    }
    }
   ],
   "b_bathmix.jpg": [
@@ -1077,7 +1192,10 @@
     "look": "black frame, clear glass",
     "note_en": "Cabin €188.67 + 4 cm slim tray €116, both Bauhaus; cheaper by €54, waste extra",
     "note_bg": "Кабина €188,67 + ниско корито 4 см за €116, и двете от Bauhaus; по-евтино с €54, сифонът отделно",
-    "photo": "alt/b_shower_1.jpg"
+    "photo": "alt/b_shower_1.jpg",
+    "shape": {
+     "glassH": 1.86
+    }
    },
    {
     "name_en": "Shower 80×80, 8 mm glass",
@@ -1091,7 +1209,10 @@
     "look": "matt black, heavy 8 mm glass",
     "note_en": "Thicker glass, magnetic seal, 200 cm (fits on a 4 cm tray); +€305",
     "note_bg": "По-дебело стъкло, магнитно уплътнение, 200 см (събира се върху корито 4 см); +€305",
-    "photo": "alt/b_shower_2.jpg"
+    "photo": "alt/b_shower_2.jpg",
+    "shape": {
+     "frameT": 0.03
+    }
    }
   ],
   "b_showersys.jpg": [
@@ -1107,7 +1228,10 @@
     "look": "matt black, square head",
     "note_en": "Budget brand, column 75–110 cm fits the low ceiling; cheaper by €269",
     "note_bg": "Бюджетна марка, колона 75–110 см за ниския таван; по-евтино с €269",
-    "photo": "alt/b_showersys_1.jpg"
+    "photo": "alt/b_showersys_1.jpg",
+    "shape": {
+     "square": 1
+    }
    },
    {
     "name_en": "Thermostatic shower, square",
@@ -1121,7 +1245,10 @@
     "look": "matt black, square head",
     "note_en": "Polish brand, 110 cm tall, square head; cheaper by €124",
     "note_bg": "Полска марка, височина 110 см, квадратна пита; по-евтино с €124",
-    "photo": "alt/b_showersys_2.jpg"
+    "photo": "alt/b_showersys_2.jpg",
+    "shape": {
+     "square": 1
+    }
    }
   ],
   "b_wc.jpg": [
@@ -1151,7 +1278,10 @@
     "look": "matt black ceramic",
     "note_en": "Black bowl for the sauna look; +€17",
     "note_bg": "Черна чиния за сауна визията; +€17",
-    "photo": "alt/b_wc_2.jpg"
+    "photo": "alt/b_wc_2.jpg",
+    "shape": {
+     "bowl": "#1c1c1c"
+    }
    },
    {
     "name_en": "Wall-hung toilet, Geberit",
@@ -1181,7 +1311,11 @@
     "look": "matt black, slim",
     "note_en": "Narrow 25 cm deep, frees floor space but small basin; cheaper by €222",
     "note_bg": "Тесен, 25 см дълбочина, освобождава място, но мивката е малка; по-евтино с €222",
-    "photo": "alt/b_vanity2_1.jpg"
+    "photo": "alt/b_vanity2_1.jpg",
+    "shape": {
+     "vw": 0.42,
+     "vd": 0.25
+    }
    }
   ],
   "b_basinmix.jpg": [
@@ -1227,7 +1361,11 @@
     "look": "round, black frame",
     "note_en": "Round with black rim, indirect light; +€33",
     "note_bg": "Кръгло с черен кант, индиректна светлина; +€33",
-    "photo": "alt/b_mirror_1.jpg"
+    "photo": "alt/b_mirror_1.jpg",
+    "shape": {
+     "mirror": "round",
+     "d": 0.55
+    }
    },
    {
     "name_en": "LED mirror 50×80, black frame",
@@ -1241,7 +1379,12 @@
     "look": "black aluminium frame",
     "note_en": "Framed in black like the taps; +€119",
     "note_bg": "С черна рамка като арматурата; +€119",
-    "photo": "alt/b_mirror_2.jpg"
+    "photo": "alt/b_mirror_2.jpg",
+    "shape": {
+     "mirror": "rect",
+     "w": 0.5,
+     "h": 0.8
+    }
    }
   ],
   "b_acc.jpg": [
@@ -1287,7 +1430,11 @@
     "look": "matt black ladder",
     "note_en": "Bulgarian brand with programming; cheaper by €66",
     "note_bg": "Българска марка, с програмиране; по-евтино с €66",
-    "photo": "alt/b_rail_1.jpg"
+    "photo": "alt/b_rail_1.jpg",
+    "shape": {
+     "rw": 0.5,
+     "rh": 0.85
+    }
    },
    {
     "name_en": "Electric towel rail, black",
@@ -1301,7 +1448,11 @@
     "look": "matt black aluminium",
     "note_en": "Dry aluminium, IP55, slimmer 40 cm; +€12",
     "note_bg": "Суха, алуминиева, IP55, по-тясна (40 см); +€12",
-    "photo": "alt/b_rail_2.jpg"
+    "photo": "alt/b_rail_2.jpg",
+    "shape": {
+     "rw": 0.4,
+     "rh": 0.8
+    }
    }
   ],
   "b_fan.jpg": [
@@ -1347,7 +1498,13 @@
     "look": "black slate, textured",
     "note_en": "Cheaper by ≈ €70; R12 grip (best for the wet floor), floor-heating OK; smaller 30×60 format, a bit rougher on the shower walls.",
     "note_bg": "По-евтино с ≈ 70 €; R12 (най-сигурно за мокрия под), за подово отопление; по-малък формат 30×60, малко по-грапав по стените в душа.",
-    "photo": "alt/b_black_1.jpg"
+    "photo": "alt/b_black_1.jpg",
+    "shape": {
+     "tile": [
+      0.3,
+      0.6
+     ]
+    }
    },
    {
     "name_en": "Floor + shower walls: large black stone 80×80",
@@ -1361,7 +1518,13 @@
     "look": "charcoal-black stone, varied",
     "note_en": "Cheaper by ≈ €25; R10 and floor-heating OK, fewer joints; stone-like shading, so less uniformly black; 80×80 needs more cutting around the drain.",
     "note_bg": "По-евтино с ≈ 25 €; R10, за подово отопление, по-малко фуги; каменна шарка, не е равномерно черно; 80×80 иска повече рязане около сифона.",
-    "photo": "alt/b_black_2.jpg"
+    "photo": "alt/b_black_2.jpg",
+    "shape": {
+     "tile": [
+      0.8,
+      0.8
+     ]
+    }
    }
   ],
   "b_wood.jpg": [
@@ -1525,7 +1688,10 @@
     "look": "matt black ring",
     "note_en": "Same price; black ring disappears in the dark thermowood ceiling and matches the black fittings; can be switched to 2700 K.",
     "note_bg": "Същата цена; черният ринг се губи в тъмния таван от термодърво и пасва на черните смесители; превключва се на 2700 K.",
-    "photo": "alt/b_spot_1.jpg"
+    "photo": "alt/b_spot_1.jpg",
+    "shape": {
+     "ring": 1
+    }
    },
    {
     "name_en": "Black square spots, 2700 K",
@@ -1539,7 +1705,10 @@
     "look": "square matt-black, deep-set",
     "note_en": "Upgrade, + ≈ €29: deep-set glare-free light, square black aluminium, true 2700 K; bulbs replaceable; needs 100 mm depth above the slats.",
     "note_bg": "По-скъпо с ≈ 29 €: вдлъбнат източник без заслепяване, квадратен черен алуминий, истински 2700 K; сменяеми крушки; трябва 100 мм над летвите.",
-    "photo": "alt/b_spot_2.jpg"
+    "photo": "alt/b_spot_2.jpg",
+    "shape": {
+     "square": 1
+    }
    }
   ],
   "": [
