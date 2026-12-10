@@ -28,7 +28,20 @@ button.on{background:#e2622f;border-color:#e2622f}
 .vc u{text-decoration:none;font-size:10px;margin-left:6px;padding:0 5px;border-radius:6px;vertical-align:1px}.vc .t-budget{background:#2f4a33}.vc .t-mid{background:#3b3b55}.vc .t-premium{background:#5a4320}
 #var .vtop span{font-weight:400;color:#a3a39e;font-size:12px;margin-left:6px}#var h4{margin:14px 0 2px;font-size:13px;color:#e2622f;text-transform:uppercase;letter-spacing:.06em}
 #var .vp{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:6px}#var .vp th{color:#a3a39e;font-weight:400}#var .vp td{padding:2px}#var .vp td:first-child{white-space:nowrap;padding-right:6px}#var .vp small{display:block;color:#888;font-size:10px}
-#var .pb{width:100%;padding:5px 4px;font-size:12px}#var .pb.on,#var .vst .on{background:#e2622f;color:#fff}
+#var .pb{width:100%;padding:5px 4px;font-size:12px}
+.vf{color:#6a6a66;font-size:16px;line-height:1;padding:2px 3px;cursor:pointer;flex:none}.vf.on{color:#f2c14e}.vf:hover{color:#f2c14e}
+#var .vih .fc{color:#f2c14e;font-style:normal;margin-right:4px}
+.vcmp{margin:4px 0 2px;padding:4px 10px;font-size:12px;border-color:#f2c14e;color:#f2c14e}
+#var .mx{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:12.5px}#var .mx span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#var .mx b{color:#e2622f;font-weight:600}#var .mx button{padding:2px 9px;font-size:12px}#var .mx.on span{color:#e2622f}
+#var .mxs{display:flex;gap:6px;margin:4px 0}#var .mxs input{flex:1;min-width:0;background:#1b1b1b;border:1px solid #555;border-radius:14px;color:#f2f2ef;padding:4px 10px;font:inherit;font-size:12.5px}#var .mxs button{padding:3px 10px;font-size:12px}
+#cmp{display:none;position:fixed;left:12px;right:12px;bottom:46px;max-height:58%;overflow:auto;z-index:20;overscroll-behavior:contain;touch-action:pan-x pan-y;background:rgba(20,20,20,.96);border:1px solid #555;border-radius:10px;padding:10px 12px;box-shadow:0 -6px 24px rgba(0,0,0,.5)}
+#cmp .ch{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:8px}#cmp .ch .x{border:0;background:none;font-size:22px;padding:0 6px}
+#cmp .cg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px}
+#cmp .cc{border:1px solid #3a3a3a;border-radius:8px;padding:8px;font-size:12.5px;display:flex;flex-direction:column;gap:4px}#cmp .cc.on{border-color:#e2622f}
+#cmp .cc img,#cmp .cc i{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:6px;display:block}#cmp .cc p{margin:0;color:#c9c9c4}#cmp .cc .nt{color:#a3a39e;font-size:11.5px}
+#cmp .pr{font-size:17px;font-weight:700;color:#e2622f}#cmp .pr span{font-size:12px;color:#a3a39e;font-weight:400;margin-left:6px}#cmp a{color:#8fb8f0;text-decoration:none}#cmp .cs{margin-top:auto}#cmp .cc.on .cs{background:#e2622f}
+#cmp u{text-decoration:none;font-size:10px;padding:0 5px;border-radius:6px;align-self:flex-start}#cmp .t-budget{background:#2f4a33}#cmp .t-mid{background:#3b3b55}#cmp .t-premium{background:#5a4320}
+#cmp table{border-collapse:collapse;font-size:12.5px;width:100%}#cmp td,#cmp th{border-top:1px solid #333;padding:5px 8px;text-align:left;vertical-align:top}#cmp th{color:#a3a39e;font-weight:400}#cmp td small{display:block;color:#a3a39e}#cmp tr.tt td{font-size:15px;font-weight:700;color:#e2622f}#var .pb.on,#var .vst .on{background:#e2622f;color:#fff}
 #var .vst{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}#var .vst button{padding:3px 9px;font-size:12px}.vc em{font-style:normal;color:#c9c9c4;white-space:nowrap}.vc.on em{color:#fff}
 </style></head><body><canvas id="v"></canvas><div id="card"></div><div id="var"></div>
 <div class="bar"><span id="title"></span><span id="btns" style="display:contents"></span></div>
@@ -228,28 +241,59 @@ const ms=[];S.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))m
 function varTotal(){let d=0;VARS.forEach(V=>{const i=vsel[V.id]|0;if(i)d+=V.alts[i-1].price-V.price;});return d;}
 const STN={modern:['Modern dark','Модерно тъмно'],minimal:['Minimal light','Минимализъм'],cozy:['Cozy warm','Уютно'],sauna:['Sauna / spa','Сауна / спа']},LVN={budget:['Budget','Бюджет'],mid:['Mid','Среден'],premium:['Premium','Премиум']};
 const tl=x=>x[L==='bg'?1:0];
-function vsave(){localStorage.setItem(VKEY,JSON.stringify(vsel));scenes={};draw();varPanel();}
+const FKEY=VKEY.replace('var3d','fav3d'),MKEY=VKEY.replace('var3d','mix3d');
+const vfav=JSON.parse(localStorage.getItem(FKEY)||'{}'),vmix=JSON.parse(localStorage.getItem(MKEY)||'[]');let vfonly=false,cmpOpen=null;
+const isFav=(id,k)=>(vfav[id]||[]).includes(k),favs=V=>(vfav[V.id]||[]).slice().sort((a,b)=>a-b);
+function favToggle(id,k){const a=vfav[id]||(vfav[id]=[]);const j=a.indexOf(k);if(j<0)a.push(k);else a.splice(j,1);if(!a.length)delete vfav[id];localStorage.setItem(FKEY,JSON.stringify(vfav));}
+const mixSave=()=>localStorage.setItem(MKEY,JSON.stringify(vmix));
+function cmpBox(){let O=document.getElementById('cmp');if(!O){O=document.createElement('div');O.id='cmp';document.body.appendChild(O);['wheel','touchmove','pointerdown'].forEach(t=>O.addEventListener(t,e=>e.stopPropagation(),{passive:true}));O.addEventListener('mouseenter',()=>overVar=true);O.addEventListener('mouseleave',()=>overVar=false);}return O;}
+function cmpClose(){cmpOpen=null;const O=document.getElementById('cmp');if(O)O.style.display='none';}
+function cmpRefresh(){if(cmpOpen)cmpOpen();}
+function vcompare(V){cmpOpen=()=>vcompare(V);const keys=favs(V),i=vsel[V.id]|0,O=cmpBox();if(keys.length<1){cmpClose();return;}
+ const col=k=>{const a=k?V.alts[k-1]:null,t=a?a[L]:V.base[L],ph=a?a.photo:V.base.photo,url=a?a.url:V.base.url,d=a?a.price-V.price:0,note=a&&a.note?a.note[L]:'';
+  return `<div class="cc${k===i?' on':''}">${ph?`<img src="../source-files/photos/${ph}">`:`<i style="background:${a&&a.color||'#333'}"></i>`}<b>${t[0]}</b><p>${t[1]}</p><div class="pr">${vfmt(a?a.price:V.price)}<span>${k?((d>=0?'+':'')+vfmt(d)):(L==='bg'?'сегашният':'current')}</span></div>${a&&a.tier?`<u class="t-${a.tier}">${tl(LVN[a.tier])}</u>`:''}${note?`<p class="nt">${note}</p>`:''}${url?`<a href="${url}" target="_blank" rel="noopener">${L==='bg'?'Виж в магазина':'Open in the shop'} →</a>`:''}<button class="cs" data-k="${k}">${k===i?(L==='bg'?'✓ Показан в 3D':'✓ Shown in 3D'):(L==='bg'?'Покажи в 3D':'Show in 3D')}</button><button class="cu" data-k="${k}">${L==='bg'?'★ Махни от любими':'★ Remove from favourites'}</button></div>`;};
+ O.innerHTML=`<div class="ch"><b>${L==='bg'?'Сравнение':'Compare'}: ${V.base[L][0]}</b><button class="x">×</button></div><div class="cg">${keys.map(col).join('')}</div>`;O.style.display='block';
+ O.querySelector('.x').onclick=cmpClose;O.querySelectorAll('.cs').forEach(b=>b.onclick=()=>varSet(V.id,+b.dataset.k));
+ O.querySelectorAll('.cu').forEach(b=>b.onclick=()=>{favToggle(V.id,+b.dataset.k);vrefresh();});}
+function mixCompare(){cmpOpen=mixCompare;const O=cmpBox();if(vmix.length<2){cmpClose();return;}
+ const lab=(V,k)=>k?V.alts[k-1]['lab_'+L]:(L==='bg'?'сегашният':'current'),diff=VARS.filter(V=>new Set(vmix.map(m=>m.picks[V.id]|0)).size>1);
+ O.innerHTML=`<div class="ch"><b>${L==='bg'?'Сравнение на моите комбинации':'Compare my mixes'}</b><button class="x">×</button></div><table><tr><th>${L==='bg'?'Различия':'Differences'} (${diff.length})</th>${vmix.map((m,j)=>`<th>${m.name}<br><button class="ml" data-j="${j}">${L==='bg'?'Покажи в 3D':'Show in 3D'}</button></th>`).join('')}</tr>
+ <tr class="tt"><td>${L==='bg'?'Общо':'Total'}</td>${vmix.map(m=>`<td>${vfmt(presetTotal(m))}</td>`).join('')}</tr>`+diff.map(V=>`<tr><td>${V.base[L][0]}</td>${vmix.map(m=>{const k=m.picks[V.id]|0,p=k?V.alts[k-1].price:V.price;return `<td>${lab(V,k)}<small>${vfmt(p)}</small></td>`;}).join('')}</tr>`).join('')+'</table>';
+ O.style.display='block';O.querySelector('.x').onclick=cmpClose;O.querySelectorAll('.ml').forEach(b=>b.onclick=()=>mixLoad(+b.dataset.j));}
+function mixLoad(j){Object.keys(vsel).forEach(k=>delete vsel[k]);Object.assign(vsel,vmix[j].picks);vsave();}
+let cardIt=null;
+function vrefresh(){const P=document.getElementById('var'),sc=P.scrollTop;varPanel();P.scrollTop=sc;const c=document.getElementById('card');if(cardIt&&c.style.display==='block')card(cardIt);cmpRefresh();}
+function vsave(){localStorage.setItem(VKEY,JSON.stringify(vsel));scenes={};draw();vrefresh();}
 function presetTotal(P){let d=0;VARS.forEach(V=>{const k=P.picks[V.id]|0;if(k)d+=V.alts[k-1].price-V.price;});return VT0+Math.round(d*1.15);}
 const presetOn=P=>VARS.every(V=>(vsel[V.id]|0)===(P.picks[V.id]|0));
 function varChips(V,small){const i=vsel[V.id]|0;
- const ch=(k,lbl,pr,a)=>{const hide=!small&&vstyle&&k&&k!==i&&!(a.st||[]).includes(vstyle);return hide?'':`<button class="vc${k===i?' on':''}" data-v="${V.id}" data-k="${k}">${a.photo?`<img loading="lazy" src="../source-files/photos/${a.photo}">`:a.color?`<i style="background:${a.color}"></i>`:'<i></i>'}<span>${lbl}${k&&a.tier?`<u class="t-${a.tier}">${tl(LVN[a.tier])}</u>`:''}</span><em>${pr}</em></button>`;};
- return `<div class="vcs">${small?`<div class="vh">${L==='bg'?'Варианти':'Options'} (${V.alts.length+1})</div>`:''}`+ch(0,(L==='bg'?'Сегашен: ':'Current: ')+V.base[L][1].split(/[,(:]/)[0].trim(),vfmt(V.price),V.base)+V.alts.map((a,k)=>ch(k+1,a['lab_'+L],(a.price>=V.price?'+':'')+vfmt(a.price-V.price),a)).join('')+'</div>';}
+ const ch=(k,lbl,pr,a)=>{const hide=!small&&k!==i&&((vstyle&&k&&!(a.st||[]).includes(vstyle))||(vfonly&&!isFav(V.id,k)));return hide?'':`<button class="vc${k===i?' on':''}" data-v="${V.id}" data-k="${k}">${a.photo?`<img loading="lazy" src="../source-files/photos/${a.photo}">`:a.color?`<i style="background:${a.color}"></i>`:'<i></i>'}<span>${lbl}${k&&a.tier?`<u class="t-${a.tier}">${tl(LVN[a.tier])}</u>`:''}</span><em>${pr}</em><b class="vf${isFav(V.id,k)?' on':''}" data-v="${V.id}" data-k="${k}" title="${L==='bg'?'Любим':'Favourite'}">${isFav(V.id,k)?'★':'☆'}</b></button>`;};
+ const nf=favs(V).length;return `<div class="vcs">${small?`<div class="vh">${L==='bg'?'Варианти':'Options'} (${V.alts.length+1}) · ${L==='bg'?'☆ = любим':'☆ = favourite'}</div>`:''}${nf>=2?`<button class="vcmp" data-v="${V.id}">${L==='bg'?'Сравни любимите':'Compare favourites'} (${nf}) →</button>`:''}`+ch(0,(L==='bg'?'Сегашен: ':'Current: ')+V.base[L][1].split(/[,(:]/)[0].trim(),vfmt(V.price),V.base)+V.alts.map((a,k)=>ch(k+1,a['lab_'+L],(a.price>=V.price?'+':'')+vfmt(a.price-V.price),a)).join('')+'</div>';}
 function varSet(id,k){if(k)vsel[id]=k;else delete vsel[id];vsave();}
-function varWire(root,it){root.querySelectorAll('.vc').forEach(b=>b.onclick=()=>{varSet(b.dataset.v,+b.dataset.k);const V=VARS.find(x=>x.id===b.dataset.v);if(document.getElementById('card').style.display!=='none'||it)card(ITEMS.find(x=>x.id===V.id)||Object.assign({id:V.id,boxes:[]},V.base));});}
+function varWire(root,it){if(it)cardIt=it;root.querySelectorAll('.vf').forEach(f=>f.onclick=e=>{e.stopPropagation();favToggle(f.dataset.v,+f.dataset.k);vrefresh();});
+ root.querySelectorAll('.vcmp[data-v]').forEach(b=>b.onclick=()=>vcompare(VARS.find(x=>x.id===b.dataset.v)));
+ root.querySelectorAll('.vc').forEach(b=>b.onclick=()=>{varSet(b.dataset.v,+b.dataset.k);const V=VARS.find(x=>x.id===b.dataset.v);if(document.getElementById('card').style.display!=='none'||it)card(ITEMS.find(x=>x.id===V.id)||Object.assign({id:V.id,boxes:[]},V.base));});}
 let vopen=null,overVar=false;
 function varPanel(){const P=document.getElementById('var');if(!varOpen){P.style.display='none';return;}const d=varTotal(),dt=Math.round(d*1.15),n=VARS.reduce((s,V)=>s+V.alts.length,0);
  const pg=`<table class="vp"><tr><th></th>${['budget','mid','premium'].map(l=>`<th>${tl(LVN[l])}</th>`).join('')}</tr>`+Object.keys(STN).map(st=>`<tr><td>${tl(STN[st])}${st==='modern'?`<small>${L==='bg'?'сегашният е „Среден“':'current = Mid'}</small>`:''}</td>`+['budget','mid','premium'].map(lv=>{const k=PRESETS.findIndex(x=>x.st===st&&x.lv===lv),Pp=PRESETS[k];return `<td><button class="pb${presetOn(Pp)?' on':''}" data-p="${k}">${vfmt(presetTotal(Pp))}</button></td>`;}).join('')+'</tr>').join('')+'</table>';
- const tabs=`<div class="vst">${['',...Object.keys(STN)].map(st=>`<button class="${vstyle===st?'on':''}" data-s="${st}">${st?tl(STN[st]):(L==='bg'?'Всички':'All')}</button>`).join('')}</div>`;
- let g0='';const items=VARS.map(V=>{const h=V.g!==g0?`<h4>${tl(GRN[V.g])}</h4>`:'';g0=V.g;const i=vsel[V.id]|0,a=i?V.alts[i-1]:null,op=vopen===V.id;return h+`<div class="vi"><button class="vih${op?' op':''}" data-o="${V.id}"><span class="vn">${V.base[L][0]}<small>${a?`<b>${a['lab_'+L]}</b> · ${(a.price>=V.price?'+':'')+vfmt(a.price-V.price)}`:(L==='bg'?'сегашният':'current')}</small></span><em>${V.alts.length+1} ${op?'▾':'▸'}</em></button>${op?varChips(V,false):''}</div>`;}).join('');
+ const tabs=`<div class="vst">${['',...Object.keys(STN)].map(st=>`<button class="${vstyle===st?'on':''}" data-s="${st}">${st?tl(STN[st]):(L==='bg'?'Всички':'All')}</button>`).join('')}<button class="vfo${vfonly?' on':''}">★ ${L==='bg'?'Само любими':'Favourites only'}</button></div>`;
+ let g0='';const items=VARS.map(V=>{const h=V.g!==g0?`<h4>${tl(GRN[V.g])}</h4>`:'';g0=V.g;const i=vsel[V.id]|0,a=i?V.alts[i-1]:null,op=vopen===V.id;return h+`<div class="vi"><button class="vih${op?' op':''}" data-o="${V.id}"><span class="vn">${V.base[L][0]}<small>${a?`<b>${a['lab_'+L]}</b> · ${(a.price>=V.price?'+':'')+vfmt(a.price-V.price)}`:(L==='bg'?'сегашният':'current')}</small></span><em>${favs(V).length?`<i class="fc">★${favs(V).length}</i>`:''}${V.alts.length+1} ${op?'▾':'▸'}</em></button>${op?varChips(V,false):''}</div>`;}).join('');
  P.innerHTML=`<div class="vtop"><b>${L==='bg'?'Варианти':'Options'} <span>${n} ${L==='bg'?'алтернативи':'alternatives'}</span></b><button class="x">×</button></div>
  <div class="vtot">${L==='bg'?'Общо':'Total'}: <b>${vfmt(VT0+dt)}</b> <span>${dt?((dt>0?'+':'')+vfmt(dt)):(L==='bg'?'без промяна':'no change')}</span>${Object.keys(vsel).length?`<button class="vr">${L==='bg'?'Върни сегашния':'Back to current'}</button>`:''}</div>
  <p class="vsub">${L==='bg'?'Готови стилове: един клик сменя цялата стая (сумите са с 15% резерв). После сменяйте отделни неща по-долу.':'Ready-made styles: one click sets the whole room (totals include the 15% reserve). Then change single items below.'}</p>${pg}
- <p class="vsub">${L==='bg'?'Покажи вариантите за стил:':'Show options for style:'}</p>${tabs}${items}`;
+ <h4>${L==='bg'?'Моите комбинации':'My mixes'}</h4><p class="vsub">${L==='bg'?'Запазете текущия избор под име, после ги сравнете една до друга.':'Save the current choice under a name, then compare them side by side.'}</p>
+ ${vmix.map((m,j)=>`<div class="mx${presetOn(m)?' on':''}"><span>${m.name}</span><b>${vfmt(presetTotal(m))}</b><button class="mxl" data-j="${j}">${L==='bg'?'Покажи':'Load'}</button><button class="mxd" data-j="${j}" title="${L==='bg'?'Изтрий':'Delete'}">×</button></div>`).join('')}
+ <div class="mxs"><input placeholder="${L==='bg'?'Име, напр. Светла А':'Name, e.g. Light A'}" maxlength="30"><button class="mxsave">${L==='bg'?'Запази текущия':'Save current'}</button></div>${vmix.length>=2?`<button class="mxc vcmp">${L==='bg'?'Сравни комбинациите':'Compare mixes'} (${vmix.length}) →</button>`:''}
+ <p class="vsub">${L==='bg'?'Покажи вариантите за стил (☆ на всеки вариант го прави любим):':'Show options for style (☆ on any option makes it a favourite):'}</p>${tabs}${items}`;
  P.querySelector('.x').onclick=()=>{varOpen=false;ui();varPanel();};const r=P.querySelector('.vr');if(r)r.onclick=()=>{Object.keys(vsel).forEach(k=>delete vsel[k]);vsave();};
  P.querySelectorAll('.pb').forEach(b=>b.onclick=()=>{Object.keys(vsel).forEach(k=>delete vsel[k]);Object.assign(vsel,PRESETS[+b.dataset.p].picks);vsave();});
  P.querySelectorAll('.vih').forEach(b=>b.onclick=()=>{vopen=vopen===b.dataset.o?null:b.dataset.o;const sc=P.scrollTop;varPanel();P.scrollTop=sc;});
  if(!P.dataset.w){P.dataset.w=1;['wheel','touchmove','pointerdown'].forEach(t=>P.addEventListener(t,e=>e.stopPropagation(),{passive:true}));P.addEventListener('mouseenter',()=>overVar=true);P.addEventListener('mouseleave',()=>overVar=false);}
- P.querySelectorAll('.vst button').forEach(b=>b.onclick=()=>{vstyle=b.dataset.s;const sc=P.scrollTop;varPanel();P.scrollTop=sc;});
+ const fo=P.querySelector('.vfo');fo.onclick=()=>{vfonly=!vfonly;vrefresh();};
+ P.querySelectorAll('.mxl').forEach(b=>b.onclick=()=>mixLoad(+b.dataset.j));P.querySelectorAll('.mxd').forEach(b=>b.onclick=()=>{vmix.splice(+b.dataset.j,1);mixSave();vrefresh();});
+ const ms=P.querySelector('.mxsave');if(ms)ms.onclick=()=>{const inp=P.querySelector('.mxs input'),nm=(inp.value||'').replace(/[<>&"]/g,'').trim()||((L==='bg'?'Комбинация ':'Mix ')+(vmix.length+1));const j=vmix.findIndex(m=>m.name===nm),m={name:nm,picks:Object.assign({},vsel)};if(j<0)vmix.push(m);else vmix[j]=m;mixSave();vrefresh();};
+ const mc=P.querySelector('.mxc');if(mc)mc.onclick=mixCompare;
+ P.querySelectorAll('.vst button[data-s]').forEach(b=>b.onclick=()=>{vstyle=b.dataset.s;const sc=P.scrollTop;varPanel();P.scrollTop=sc;});
  const sc=P.scrollTop;varWire(P);const bt=[...document.querySelectorAll('button,a')].filter(b=>!P.contains(b)&&b.getBoundingClientRect().top<150&&b.offsetParent);P.style.top=(Math.max(48,...bt.map(b=>b.getBoundingClientRect().bottom))+8)+'px';P.style.display='block';P.scrollTop=sc;}
 
 const SHP={
@@ -465,7 +509,7 @@ let down=null;cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,pt
 const up=e=>{ptr.delete(e.pointerId);if(down&&down[2]===1&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)pick(e);down=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 function zoom(d){if(mode==='look')st.fov=Math.min(Math.max(st.fov+d*.05,30),95);else st.o.r=Math.min(Math.max(st.o.r+d*.01,2.5),16);req();}
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY);},{passive:false});
-const keys=new Set();addEventListener('keydown',e=>{if(typeof overVar!=='undefined'&&overVar)return;if(/^(Arrow|Key[WASD])/.test(e.code)){keys.add(e.code);e.preventDefault();tick();}});addEventListener('keyup',e=>keys.delete(e.code));
+const keys=new Set();addEventListener('keydown',e=>{if((typeof overVar!=='undefined'&&overVar)||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(/^(Arrow|Key[WASD])/.test(e.code)){keys.add(e.code);e.preventDefault();tick();}});addEventListener('keyup',e=>keys.delete(e.code));
 let tk=0;function tick(){if(tk)return;const step=()=>{if(!keys.size||mode!=='look'){tk=0;return;}const f=new THREE.Vector3(Math.sin(st.yaw),0,Math.cos(st.yaw)),r=new THREE.Vector3(-Math.cos(st.yaw),0,Math.sin(st.yaw)).multiplyScalar(sx),m=new THREE.Vector3();
  if(keys.has('KeyW')||keys.has('ArrowUp'))m.add(f);if(keys.has('KeyS')||keys.has('ArrowDown'))m.sub(f);if(keys.has('KeyD')||keys.has('ArrowRight'))m.add(r);if(keys.has('KeyA')||keys.has('ArrowLeft'))m.sub(r);
  if(m.lengthSq())st.pos.addScaledVector(m.normalize(),.04);BOUND(st.pos);st.pos.y=EYE;draw();tk=requestAnimationFrame(step);};tk=requestAnimationFrame(step);}

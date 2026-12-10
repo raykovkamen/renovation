@@ -28,7 +28,20 @@ button.on{background:#e2622f;border-color:#e2622f}
 .vc u{text-decoration:none;font-size:10px;margin-left:6px;padding:0 5px;border-radius:6px;vertical-align:1px}.vc .t-budget{background:#2f4a33}.vc .t-mid{background:#3b3b55}.vc .t-premium{background:#5a4320}
 #var .vtop span{font-weight:400;color:#a3a39e;font-size:12px;margin-left:6px}#var h4{margin:14px 0 2px;font-size:13px;color:#e2622f;text-transform:uppercase;letter-spacing:.06em}
 #var .vp{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:6px}#var .vp th{color:#a3a39e;font-weight:400}#var .vp td{padding:2px}#var .vp td:first-child{white-space:nowrap;padding-right:6px}#var .vp small{display:block;color:#888;font-size:10px}
-#var .pb{width:100%;padding:5px 4px;font-size:12px}#var .pb.on,#var .vst .on{background:#e2622f;color:#fff}
+#var .pb{width:100%;padding:5px 4px;font-size:12px}
+.vf{color:#6a6a66;font-size:16px;line-height:1;padding:2px 3px;cursor:pointer;flex:none}.vf.on{color:#f2c14e}.vf:hover{color:#f2c14e}
+#var .vih .fc{color:#f2c14e;font-style:normal;margin-right:4px}
+.vcmp{margin:4px 0 2px;padding:4px 10px;font-size:12px;border-color:#f2c14e;color:#f2c14e}
+#var .mx{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:12.5px}#var .mx span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#var .mx b{color:#e2622f;font-weight:600}#var .mx button{padding:2px 9px;font-size:12px}#var .mx.on span{color:#e2622f}
+#var .mxs{display:flex;gap:6px;margin:4px 0}#var .mxs input{flex:1;min-width:0;background:#1b1b1b;border:1px solid #555;border-radius:14px;color:#f2f2ef;padding:4px 10px;font:inherit;font-size:12.5px}#var .mxs button{padding:3px 10px;font-size:12px}
+#cmp{display:none;position:fixed;left:12px;right:12px;bottom:46px;max-height:58%;overflow:auto;z-index:20;overscroll-behavior:contain;touch-action:pan-x pan-y;background:rgba(20,20,20,.96);border:1px solid #555;border-radius:10px;padding:10px 12px;box-shadow:0 -6px 24px rgba(0,0,0,.5)}
+#cmp .ch{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:8px}#cmp .ch .x{border:0;background:none;font-size:22px;padding:0 6px}
+#cmp .cg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px}
+#cmp .cc{border:1px solid #3a3a3a;border-radius:8px;padding:8px;font-size:12.5px;display:flex;flex-direction:column;gap:4px}#cmp .cc.on{border-color:#e2622f}
+#cmp .cc img,#cmp .cc i{width:100%;height:120px;object-fit:contain;background:#fff;border-radius:6px;display:block}#cmp .cc p{margin:0;color:#c9c9c4}#cmp .cc .nt{color:#a3a39e;font-size:11.5px}
+#cmp .pr{font-size:17px;font-weight:700;color:#e2622f}#cmp .pr span{font-size:12px;color:#a3a39e;font-weight:400;margin-left:6px}#cmp a{color:#8fb8f0;text-decoration:none}#cmp .cs{margin-top:auto}#cmp .cc.on .cs{background:#e2622f}
+#cmp u{text-decoration:none;font-size:10px;padding:0 5px;border-radius:6px;align-self:flex-start}#cmp .t-budget{background:#2f4a33}#cmp .t-mid{background:#3b3b55}#cmp .t-premium{background:#5a4320}
+#cmp table{border-collapse:collapse;font-size:12.5px;width:100%}#cmp td,#cmp th{border-top:1px solid #333;padding:5px 8px;text-align:left;vertical-align:top}#cmp th{color:#a3a39e;font-weight:400}#cmp td small{display:block;color:#a3a39e}#cmp tr.tt td{font-size:15px;font-weight:700;color:#e2622f}#var .pb.on,#var .vst .on{background:#e2622f;color:#fff}
 #var .vst{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}#var .vst button{padding:3px 9px;font-size:12px}.vc em{font-style:normal;color:#c9c9c4;white-space:nowrap}.vc.on em{color:#fff}
 </style></head><body><canvas id="v"></canvas><div id="card"></div><div id="var"></div>
 <div class="bar"><span id="title"></span><span id="btns" style="display:contents"></span></div>
@@ -401,7 +414,7 @@ let down=null;cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,pt
 const up=e=>{ptr.delete(e.pointerId);if(down&&down[2]===1&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)pick(e);down=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 function zoom(d){if(mode==='look')st.fov=Math.min(Math.max(st.fov+d*.05,30),95);else st.o.r=Math.min(Math.max(st.o.r+d*.01,2.5),16);req();}
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY);},{passive:false});
-const keys=new Set();addEventListener('keydown',e=>{if(typeof overVar!=='undefined'&&overVar)return;if(/^(Arrow|Key[WASD])/.test(e.code)){keys.add(e.code);e.preventDefault();tick();}});addEventListener('keyup',e=>keys.delete(e.code));
+const keys=new Set();addEventListener('keydown',e=>{if((typeof overVar!=='undefined'&&overVar)||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(/^(Arrow|Key[WASD])/.test(e.code)){keys.add(e.code);e.preventDefault();tick();}});addEventListener('keyup',e=>keys.delete(e.code));
 let tk=0;function tick(){if(tk)return;const step=()=>{if(!keys.size||mode!=='look'){tk=0;return;}const f=new THREE.Vector3(Math.sin(st.yaw),0,Math.cos(st.yaw)),r=new THREE.Vector3(-Math.cos(st.yaw),0,Math.sin(st.yaw)).multiplyScalar(sx),m=new THREE.Vector3();
  if(keys.has('KeyW')||keys.has('ArrowUp'))m.add(f);if(keys.has('KeyS')||keys.has('ArrowDown'))m.sub(f);if(keys.has('KeyD')||keys.has('ArrowRight'))m.add(r);if(keys.has('KeyA')||keys.has('ArrowLeft'))m.sub(r);
  if(m.lengthSq())st.pos.addScaledVector(m.normalize(),.04);BOUND(st.pos);st.pos.y=st.pos.y>2.2?U+1.6:1.6;draw();tk=requestAnimationFrame(step);};tk=requestAnimationFrame(step);}
