@@ -119,7 +119,7 @@ def click_data(key):
             url = next((u for r, u in rows if term and term in r), '')
             photo = cid if '.' in cid else cid + ('.png' if cid == 'm_switch' else '.jpg')
             rec = dict(en=[en[0], en[1], en[2], en[3]], bg=[bg[0], bg[1], bg[2], bg[3]], photo=photo, url=url)
-        rec['boxes'] = boxes; out.append(rec)
+        rec['boxes'] = boxes; rec['id'] = cid; out.append(rec)
     return out
 
 VIEWER = r'''
@@ -130,7 +130,7 @@ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.shadowMap.enabled=
 R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 const cam=new THREE.PerspectiveCamera(62,1,.03,100);
 let mode='look', opt=false, scenes={};
-function scene(){const k=mode+(opt?1:0);if(!scenes[k]){const s=mode==='look'?build(true,false,__THIRD__):build(false,true,__THIRD__);s.background=new THREE.Color(mode==='look'?__BG__:0x141414);scenes[k]=s;}return scenes[k];}
+function scene(){const k=mode+(opt?1:0);if(!scenes[k]){const s=mode==='look'?build(true,false,__THIRD__):build(false,true,__THIRD__);s.background=new THREE.Color(mode==='look'?__BG__:0x141414);if(typeof applyVar==='function')applyVar(s);scenes[k]=s;}return scenes[k];}
 const st={pos:new THREE.Vector3(),yaw:0,pitch:0,fov:62,o:Object.assign({},ORBIT)};
 function setView(v){const[,,,p,t,f]=v;st.pos.set(...p);const d=new THREE.Vector3(t[0]-p[0],t[1]-p[1],t[2]-p[2]).normalize();st.yaw=Math.atan2(d.x,d.z);st.pitch=Math.asin(d.y);st.fov=f;mode='look';ui();draw();}
 function draw(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
@@ -160,6 +160,7 @@ function ui(){const t=T[L];document.getElementById('title').textContent=__TITLE_
  VIEWS.forEach(v=>add(L==='bg'?v[2]:v[1],false,()=>setView(v)));
  add(t.top,mode==='orbit',()=>{mode='orbit';ui();draw();});
  if(__TOG__)add(__TOG__[L],opt,()=>{opt=!opt;ui();draw();});
+ if(typeof VARS!=='undefined')add(L==='bg'?'Варианти':'Options',varOpen,()=>{varOpen=!varOpen;ui();varPanel();});
  add(L==='bg'?'EN':'BG',false,()=>{localStorage.setItem('lang3d',L==='bg'?'en':'bg');location.reload();});
  document.querySelectorAll('#links a').forEach(a=>a.textContent=a.dataset[L]+' →');}
 
@@ -169,10 +170,10 @@ function pick(e){const r=cv.getBoundingClientRect();let x=(e.clientX-r.left)/r.w
  if(!hit){card(null);return;}const p=hit.point;let best=null,bv=1e9;
  ITEMS.forEach(it=>it.boxes.forEach(b=>{const e=.02;if(p.x>=b[0]-e&&p.x<=b[1]+e&&p.y>=b[2]-e&&p.y<=b[3]+e&&p.z>=b[4]-e&&p.z<=b[5]+e){const v=(b[1]-b[0]+.01)*(b[3]-b[2]+.01)*(b[5]-b[4]+.01);if(v<bv){bv=v;best=it;}}}));
  card(best);}
-function card(it){const c=document.getElementById('card');if(!it){c.style.display='none';return;}const t=it[L];
+function card(it){const c=document.getElementById('card');if(!it){c.style.display='none';return;}const V=typeof VARS!=='undefined'&&VARS.find(x=>x.id===it.id);if(V)it=Object.assign({},it,varCur(V));const t=it[L];
  const price=t[2]?(L==='bg'?t[2]+' €':'€'+t[2]):'';
- c.innerHTML=(it.photo?`<img src="../source-files/photos/${it.photo}">`:'')+`<b>${t[0]}</b><p>${t[1]}</p>`+(price?`<div class="pr">${price}<span>${t[3]}</span></div>`:'')+(it.url?`<a href="${it.url}" target="_blank" rel="noopener">${L==='bg'?'Виж в магазина':'Open in the shop'} →</a>`:'')+`<button class="x">×</button>`;
- c.querySelector('.x').onclick=()=>card(null);c.style.display='block';}
+ c.innerHTML=(it.photo?`<img src="../source-files/photos/${it.photo}">`:'')+`<b>${t[0]}</b><p>${t[1]}</p>`+(price?`<div class="pr">${price}<span>${t[3]}</span></div>`:'')+(it.note?`<p class="nt">${it.note[L]}</p>`:'')+(it.url?`<a href="${it.url}" target="_blank" rel="noopener">${L==='bg'?'Виж в магазина':'Open in the shop'} →</a>`:'')+(V?varChips(V,true):'')+`<button class="x">×</button>`;
+ c.querySelector('.x').onclick=()=>card(null);if(V)varWire(c,it);c.style.display='block';}
 addEventListener('resize',req);
 setView(VIEWS[0]);
 '''
@@ -194,7 +195,16 @@ button.on{background:#e2622f;border-color:#e2622f}
 #card .pr{font-size:20px;font-weight:700;color:#e2622f}#card .pr span{font-size:12.5px;color:#a3a39e;font-weight:400;margin-left:8px}
 #card a{display:inline-block;margin-top:8px;color:#8fb8f0;text-decoration:none}
 #card .x{position:absolute;right:6px;top:6px;border:0;background:none;font-size:20px;padding:0 6px}
-</style></head><body><canvas id="v"></canvas><div id="card"></div>
+#card .nt{font-size:12.5px;color:#a3a39e;margin:6px 0 0}
+#var{display:none;position:fixed;left:12px;top:56px;bottom:46px;width:340px;max-width:calc(100% - 24px);overflow:auto;background:rgba(20,20,20,.93);border:1px solid #444;border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#var .vtop{display:flex;justify-content:space-between;align-items:center;font-size:16px}#var .vtop .x{border:0;background:none;font-size:20px;padding:0 6px}
+#var .vsub{color:#a3a39e;font-size:12px;margin:4px 0 8px}
+#var .vtot{position:sticky;top:-10px;background:#1b1b1b;border:1px solid #3a3a3a;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:14px}#var .vtot b{color:#e2622f;font-size:18px}#var .vtot span{color:#a3a39e;margin-left:6px}
+#var .vr{display:block;margin-top:6px;padding:3px 10px;font-size:12px}
+#var .vi{border-top:1px solid #333;padding:8px 0}#var .vn{font-weight:600;margin-bottom:4px}
+.vcs{display:flex;flex-direction:column;gap:4px;margin-top:6px}.vh{font-size:12px;color:#a3a39e}
+.vc{display:flex;justify-content:space-between;gap:8px;text-align:left;border-radius:8px;padding:5px 9px;font-size:12.5px}.vc em{font-style:normal;color:#c9c9c4;white-space:nowrap}.vc.on em{color:#fff}
+</style></head><body><canvas id="v"></canvas><div id="card"></div><div id="var"></div>
 <div class="bar"><span id="title"></span><span id="btns" style="display:contents"></span></div>
 <div id="help"></div><div id="links">__LINKS__</div>
 <script src="../source-files/three.min.js"></script>
@@ -203,6 +213,81 @@ __CODE__
 }</script></body></html>'''
 
 import json
+
+# ---------------------------------------------------------------------------
+# Options ("Варианти"): every product card can switch to 2-3 alternatives (alternatives.json). The current pick stays the
+# default. A choice recolours its part of the 3D scene (rule: hex = materials of that colour, maps = textures, recoloured
+# keeping their grain, box = the item's click boxes) and moves the running total (price difference + the 15% reserve).
+RULES = {
+ 'room': {'up_floor': {'maps': ['floorTex', 'veneerTex']}, 'k_front': {'hex': [0x3a3b3d]}, 'k_F235': {'maps': ['stoneTex']},
+          'k_sink2': {'hex': [0x090909, 0x1b1b1b, 0x0e0e0e]}, 'up_sofa': {'hex': [0x4a4846]}, 'f_bench': {'hex': [0x141414]},
+          'up_table': {'box': 1}, 'f_rug': {'maps': ['rugTex']}, 'up_gateleg': {'box': 1}, 'f_chair': {'hex': [0x1c1c1c]},
+          'f_frame': {'box': 1}, 't_curtain': {'hex': [0xdcdbd7]}, 'up_pendant': {'hex': [0x121212]}, 'up_spot': {'hex': [0xf4f4f2]},
+          'm_skirting': {'hex': [0x0d0d0d]}, 'm_ac': {'hex': [0xf2f2f0]}},
+ 'bath': {'b_wood.jpg': {'maps': ['woodV']}, 'b_black.jpg': {'maps': ['blackTile']}, 'b_ceil.png': {'maps': ['slatTex'], 'hex': [0x96683f]},
+          'b_vanity2.jpg': {'hex': [0x161616, 0x1c1c1c, 0x0f0f0f]}, 'b_rail.png': {'box': 1}},
+}
+TOTALS = {'room': 18883, 'bath': 9666}
+
+def num(x): return float(str(x).replace(',', '').replace(' ', '').replace(' ', ''))
+def money(v, bg):
+    v = round(v); t = f'{v:,}'
+    return t.replace(',', ' ') if bg else t
+
+def var_data(key):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'alternatives.json')
+    if not os.path.exists(path): return None
+    alts = json.load(open(path, encoding='utf-8')).get(key, {})
+    c = CLICK[key]; cd = cards(c['board']); items = {i['id']: i for i in click_data(key)}; out = []
+    for cid, (en, bg) in ((k, v[:2]) for k, v in cd.items()):
+        if not alts.get(cid): continue
+        it = items.get(cid, {})
+        base = dict(en=list(en), bg=list(bg), photo=it.get('photo') or (cid if '.' in cid else cid + ('.png' if cid == 'm_switch' else '.jpg')), url=it.get('url', ''), note=None, color=None)
+        rows = []
+        for a in alts[cid]:
+            pr = float(a['price_eur'])
+            rows.append(dict(en=[a['name_en'], a['product_en'], money(pr, False), a['shop']], bg=[a['name_bg'], a['product_bg'], money(pr, True), a['shop']],
+                             photo=a.get('photo', ''), url=a['url'], color=a.get('color_hex'), note=dict(en=a.get('note_en', ''), bg=a.get('note_bg', '')), price=pr))
+        for lg in ('en', 'bg'):
+            labs = [re.split(r'[,(:]', r[lg][1])[0].strip() for r in rows]
+            for r, lab in zip(rows, labs):
+                r['lab_' + lg] = lab if len(lab) <= 40 and labs.count(lab) == 1 else r[lg][0]
+        out.append(dict(id=cid, price=num(en[2]), base=base, alts=rows, rule=RULES[key].get(cid, {})))
+    return out
+
+VAR_JS = r'''
+var RTC=new Map();
+const VARS=__VARS__, VKEY='var3d___KEY__', VT0=__T0__, TEXN={__TEXN__};
+let varOpen=false;const vsel=JSON.parse(localStorage.getItem(VKEY)||'{}');
+const varCur=V=>{const i=vsel[V.id]|0;return i?V.alts[i-1]:V.base;};
+const vfmt=n=>{n=Math.round(n);const a=Math.abs(n).toLocaleString('en-US');return L==='bg'?(n<0?'−':'')+a.replace(/,/g,' ')+' €':(n<0?'−':'')+'€'+a;};
+function retint(img,hex){const k=hex+'|'+img.width+'|'+(img.__id||(img.__id=Math.random()));if(RTC.has(k))return RTC.get(k);
+ const W=img.width,H=img.height,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(img,0,0);const d=g.getImageData(0,0,W,H),p=d.data;
+ let s=[0,0,0],n=0;for(let i=0;i<p.length;i+=64){s[0]+=p[i];s[1]+=p[i+1];s[2]+=p[i+2];n++;}
+ const t=[(hex>>16)&255,(hex>>8)&255,hex&255],a=s.map(v=>v/n),la=(a[0]+a[1]+a[2])/3,lt=(t[0]+t[1]+t[2])/3,kk=Math.min(Math.max(lt/Math.max(la,1),.6),1.6);
+ for(let i=0;i<p.length;i+=4)for(let j=0;j<3;j++)p[i+j]=Math.min(255,Math.max(0,t[j]+(p[i+j]-a[j])*kk));
+ g.putImageData(d,0,0);RTC.set(k,c);return c;}
+function applyVar(S){const ms=[];S.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))ms.push(o);});
+ VARS.forEach(V=>{const i=vsel[V.id]|0;if(!i)return;const col=V.alts[i-1].color;if(!col)return;const hex=parseInt(col.slice(1),16),R=V.rule;
+  const imgs=(R.maps||[]).map(n=>TEXN[n]&&TEXN[n].image).filter(Boolean),hx=R.hex||[];
+  const bx=R.box?(ITEMS.find(x=>x.id===V.id)||{boxes:[]}).boxes:[];const swapped=new Map();
+  ms.forEach(o=>{const m=o.material;if(m.isMeshBasicMaterial)return;
+   if(m.map&&imgs.includes(m.map.image)){let nm=swapped.get(m);if(!nm){nm=m.clone();const t=new THREE.CanvasTexture(retint(m.map.image,hex));t.wrapS=m.map.wrapS;t.wrapT=m.map.wrapT;t.repeat.copy(m.map.repeat);t.offset.copy(m.map.offset);t.anisotropy=8;nm.map=t;swapped.set(m,nm);}o.material=nm;return;}
+   if(m.map)return;
+   const p=o.position,inBox=bx.some(b=>p.x>=b[0]-.02&&p.x<=b[1]+.02&&p.y>=b[2]-.02&&p.y<=b[3]+.02&&p.z>=b[4]-.02&&p.z<=b[5]+.02);
+   if(hx.includes(m.color.getHex())||inBox){let nm=swapped.get(m);if(!nm){nm=m.clone();nm.color.setHex(hex);swapped.set(m,nm);}o.material=nm;}});});}
+function varTotal(){let d=0;VARS.forEach(V=>{const i=vsel[V.id]|0;if(i)d+=V.alts[i-1].price-V.price;});return d;}
+function varChips(V,small){const i=vsel[V.id]|0;const ch=(k,lbl,pr)=>`<button class="vc${k===i?' on':''}" data-v="${V.id}" data-k="${k}"><span>${lbl}</span><em>${pr}</em></button>`;
+ return `<div class="vcs">${small?`<div class="vh">${L==='bg'?'Варианти':'Options'}</div>`:''}`+ch(0,(L==='bg'?'Сегашен: ':'Current: ')+V.base[L][1].split(/[,(:]/)[0].trim(),vfmt(V.price))+V.alts.map((a,k)=>ch(k+1,a['lab_'+L],(a.price>=V.price?'+':'')+vfmt(a.price-V.price))).join('')+'</div>';}
+function varSet(id,k){if(k)vsel[id]=k;else delete vsel[id];localStorage.setItem(VKEY,JSON.stringify(vsel));scenes={};draw();varPanel();}
+function varWire(root,it){root.querySelectorAll('.vc').forEach(b=>b.onclick=()=>{varSet(b.dataset.v,+b.dataset.k);const V=VARS.find(x=>x.id===b.dataset.v);card(ITEMS.find(x=>x.id===V.id)||Object.assign({id:V.id,boxes:[]},V.base));});}
+function varPanel(){const P=document.getElementById('var');if(!varOpen){P.style.display='none';return;}const d=varTotal(),dt=Math.round(d*1.15);
+ P.innerHTML=`<div class="vtop"><b>${L==='bg'?'Варианти':'Options'}</b><button class="x">×</button></div><p class="vsub">${L==='bg'?'Сегашният избор е по подразбиране. Кликнете вариант: стаята се променя и сумата се преизчислява (с 15% резерв).':'The current pick is the default. Click an option: the room changes and the total is recalculated (with the 15% reserve).'}</p>
+ <div class="vtot">${L==='bg'?'Общо':'Total'}: <b>${vfmt(VT0+dt)}</b> <span>${dt?((dt>0?'+':'')+vfmt(dt)):(L==='bg'?'без промяна':'no change')}</span>${Object.keys(vsel).length?`<button class="vr">${L==='bg'?'Върни всички':'Reset all'}</button>`:''}</div>`+
+ VARS.map(V=>`<div class="vi"><div class="vn">${V.base[L][0]}</div>${varChips(V,false)}</div>`).join('');
+ P.querySelector('.x').onclick=()=>{varOpen=false;ui();varPanel();};const r=P.querySelector('.vr');if(r)r.onclick=()=>{Object.keys(vsel).forEach(k=>delete vsel[k]);varSet('',0);};
+ varWire(P);P.style.display='block';}
+'''
 NAMES = {'room': ('Main room', 'Основно помещение'), 'bath': ('Bathroom', 'Баня'), 'house': ('Whole house', 'Цялата къща')}
 def links(key):
     return ''.join(f'<a href="{k}.html" data-en="{NAMES[k][0]}" data-bg="{NAMES[k][1]}"></a>' for k in NAMES if k != key)
@@ -223,7 +308,12 @@ for key, cfg in ROOMS.items():
     if kimg:  # the room's worktop texture: load it, then start
         v = "const kimg=new Image();kimg.onload=()=>{const c=stoneTex.image,g=c.getContext('2d');g.drawImage(kimg,0,0,915,457,0,0,c.width,c.height);stoneTex.needsUpdate=true;scenes={};draw();};kimg.src='" + kimg.group(1) + "';\n" + v
     page = PAGE.replace('__FLIP__', 'transform:scaleX(-1)' if cfg['mirror'] else '').replace('__LINKS__', links(key))
-    page = page.replace('__CODE__', code + v)
+    vd = var_data(key); vj = ''
+    if vd:
+        names = sorted({n for r in RULES[key].values() for n in r.get('maps', [])})
+        vj = VAR_JS.replace('__VARS__', json.dumps(vd, ensure_ascii=False)).replace('__KEY__', key).replace('__T0__', str(TOTALS[key])).replace('__TEXN__', ','.join(names))
+        v = v.replace("scenes={};draw();};kimg.src=", "RTC.clear();scenes={};draw();};kimg.src=")
+    page = page.replace('__CODE__', code + vj + v)
     open(os.path.join(out_dir, key + '.html'), 'w', encoding='utf-8').write(page)
     print('wrote', key)
 
