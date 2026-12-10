@@ -12892,6 +12892,67 @@
     "note_en": "Very slim 5×25 stick with wavy zellige-style glaze in warm off-white; in stock; only single-tile shots on white exist, so no texture photo.",
     "note_bg": "Тясна плочка 5×25 с вълниста гланцова глазура в топло бяло; налична; има само снимки на единична плочка на бял фон, затова без текстура.",
     "photo": "alt/b_wood_25.jpg"
+   },
+   {
+    "name_en": "Ebony oak plank, charcoal",
+    "name_bg": "Дъб абанос, въглен",
+    "product_en": "Marca Corona Elisir Touch Ebanite J740 20×120 matt relief porcelain, 15 boxes (21.6 m²)",
+    "product_bg": "Гранитогрес Marca Corona Elisir Touch Ebanite J740, 20×120 см, мат, релефен, 15 кашона (21,6 м²)",
+    "price_eur": 497.88,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/granitogres-20x120cm-marca-corona-elisir-touch-ebanite-rt-j740-matiran-relefen-144m2",
+    "color_hex": "#36322d",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "budget",
+    "look": "ebony-stained oak, deep brushed grain",
+    "note_en": "€23.05/m² on sale (was €36.88), box 1.44 m², in stock; floor and wall use; Italian rectified. Very dark charcoal-brown, not jet black. Texture photo is from Marca Corona.",
+    "note_bg": "23,05 €/м² в промоция (беше 36,88 €), кашон 1,44 м², в наличност; за под и стена; италиански, ректифициран. Много тъмен кафяво-въгленов, не катраненочерен. Снимката на текстурата е от Marca Corona.",
+    "photo": "alt/b_wood_26.jpg",
+    "tex": "alt/b_wood_26_t.jpg"
+   },
+   {
+    "name_en": "Weathered charcoal boards",
+    "name_bg": "Състарени въгленови дъски",
+    "product_en": "Prissmacer Forest Dark 10×60 matt porcelain, 20 boxes (21.6 m²)",
+    "product_bg": "Гранитогрес Prissmacer Forest Dark, 10×60 см, мат, 20 кашона (21,6 м²)",
+    "price_eur": 606.31,
+    "shop": "formabania.bg",
+    "url": "https://formabania.bg/granitogres-10x60cm-prissmacer-forest-dark-matiran-108m2",
+    "color_hex": "#3a3a39",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "mid",
+    "look": "dark grey weathered wood, strong variation",
+    "note_en": "€28.07/m², box 1.08 m², in stock; wall and floor. Short 10×60 boards (more joints than 20×120), not rectified; cool charcoal grey rather than black. No flat texture photo without white margins.",
+    "note_bg": "28,07 €/м², кашон 1,08 м², в наличност; за стена и под. Къси дъски 10×60 (повече фуги от 20×120), не е ректифициран; по-скоро студен тъмносив, не черен. Няма снимка на текстурата без бели полета.",
+    "photo": "alt/b_wood_27.jpg"
+   },
+   {
+    "name_en": "Black wenge plank",
+    "name_bg": "Черно венге",
+    "product_en": "Paradyż Wenge Anthracite 14.8×89.8 semi-polished porcelain, 20 boxes (21.2 m²)",
+    "product_bg": "Гранитогрес Paradyż Венге антрацит, 14,8×89,8 см, полуполиран, 20 кашона (21,2 м²)",
+    "price_eur": 1063.4,
+    "shop": "Siko",
+    "url": "https://siko.bg/granitogres-venge-antratsit-polupolirano-14-8x89-8",
+    "color_hex": "#242322",
+    "finish": "",
+    "style": [
+     "modern",
+     "sauna"
+    ],
+    "tier": "premium",
+    "look": "near-black wenge, fine grain, soft sheen",
+    "note_en": "€50.16/m², box 1.06 m² (€53.17), shown in stock but marked as a clearance sale, so check that 20 boxes are left. The only truly black wood-look plank found. Semi-polished sheen; the page lists bathroom use but not walls by name (it is porcelain, so walls are fine). No flat texture photo without white margins.",
+    "note_bg": "50,16 €/м², кашон 1,06 м² (53,17 €), в наличност, но е в разпродажба: проверете дали има 20 кашона. Единствената наистина черна плочка с дървесен ефект, която открих. Полуполиран блясък; страницата посочва баня, но не изрично стена (гранитогрес е, за стена става). Няма снимка на текстурата без бели полета.",
+    "photo": "alt/b_wood_28.jpg"
    }
   ],
   "b_ceil.png": [
