@@ -13,7 +13,10 @@
     "look": "matt dark grey, handleless",
     "note_en": "Estimate: fronts ~20% dearer (door 60×80 €53.69 vs €43.97), ≈ +€90; truly handleless, a bit lighter grey",
     "note_bg": "Ориентировъчно: фронтовете са ~20% по-скъпи (врата 60×80 €53.69 срещу €43.97), ≈ +€90; изцяло без дръжки, малко по-светло сиво",
-    "photo": "alt/k_front_1.jpg"
+    "photo": "alt/k_front_1.jpg",
+    "shape": {
+     "grip": 1
+    }
    },
    {
     "name_en": "Fronts: LERHYTTAN black stain",
@@ -27,7 +30,10 @@
     "look": "black-stained wood, framed",
     "note_en": "Estimate ≈ +€110 (door 60×80 €53.69); real wood grain, but framed doors and needs handles - less minimal",
     "note_bg": "Ориентировъчно ≈ +€110 (врата 60×80 €53.69); истинско дърво, но с рамка и изисква дръжки - по-малко минималистично",
-    "photo": "alt/k_front_2.jpg"
+    "photo": "alt/k_front_2.jpg",
+    "shape": {
+     "framed": 1
+    }
    }
   ],
   "k_F235": [
@@ -46,7 +52,8 @@
     "photo": "alt/k_F235_1.jpg",
     "shape": {
      "splash": "#4d4c4a",
-     "splashH": 0.55
+     "splashH": 0.55,
+     "top": "plain"
     }
    },
    {
@@ -63,7 +70,8 @@
     "note_bg": "≈ €23 повече; черно като гранит с фини светли точки вместо матов шист",
     "photo": "alt/k_F235_2.jpg",
     "shape": {
-     "splash": "#151515"
+     "splash": "#151515",
+     "top": "fleck"
     }
    },
    {
@@ -78,7 +86,10 @@
     "look": "dark rustic oak",
     "note_en": "≈ €260 more; warm dark-wood top against anthracite fronts, ties in with the wood accents",
     "note_bg": "≈ €260 повече; топъл тъмен дървесен плот към антрацитните фронтове, връзва с дървените акценти",
-    "photo": "alt/k_F235_3.jpg"
+    "photo": "alt/k_F235_3.jpg",
+    "shape": {
+     "top": "oak"
+    }
    }
   ],
   "k_sink2": [
@@ -153,7 +164,10 @@
     "look": "matt black",
     "note_en": "≈ €37 cheaper; similar high arc spout",
     "note_bg": "≈ €37 по-евтино; подобен висок извит чучур",
-    "photo": "alt/k_tap_1.jpg"
+    "photo": "alt/k_tap_1.jpg",
+    "shape": {
+     "tap": "swivel"
+    }
    },
    {
     "name_en": "Black pull-out tap",
@@ -167,7 +181,10 @@
     "look": "black",
     "note_en": "≈ €41 more; pull-out spray hose for rinsing the sink",
     "note_bg": "≈ €41 повече; изтеглящ се душ за изплакване",
-    "photo": "alt/k_tap_2.jpg"
+    "photo": "alt/k_tap_2.jpg",
+    "shape": {
+     "tap": "pull"
+    }
    }
   ],
   "a_hob": [
@@ -183,7 +200,10 @@
     "look": "black glass",
     "note_en": "≈ €55 cheaper; same 60 cm cut-out, adds bridge zone",
     "note_bg": "≈ €55 по-евтино; същия отвор 60 см, с обединена зона",
-    "photo": "alt/a_hob_1.jpg"
+    "photo": "alt/a_hob_1.jpg",
+    "shape": {
+     "frame": 1
+    }
    },
    {
     "name_en": "Induction hob BEJUBLAD",
@@ -197,7 +217,10 @@
     "look": "black glass, frameless",
     "note_en": "≈ €256 more; better power/zones, IKEA 5-year warranty",
     "note_bg": "≈ €256 повече; по-мощен с повече зони, 5 г. гаранция IKEA",
-    "photo": "alt/a_hob_2.jpg"
+    "photo": "alt/a_hob_2.jpg",
+    "shape": {
+     "flex": 1
+    }
    },
    {
     "name_en": "Hob with built-in extractor",
@@ -230,7 +253,11 @@
     "look": "black glass",
     "note_en": "≈ €78 cheaper; bigger 77 L cavity",
     "note_bg": "≈ €78 по-евтино; по-голяма камера 77 л",
-    "photo": "alt/a_oven_1.jpg"
+    "photo": "alt/a_oven_1.jpg",
+    "shape": {
+     "handle": "#1a1a1a",
+     "display": "clock"
+    }
    },
    {
     "name_en": "Oven, black, FRILLESBO",
@@ -244,7 +271,11 @@
     "look": "black glass",
     "note_en": "≈ €123 more; steam assist, IKEA 5-year warranty",
     "note_bg": "≈ €123 повече; допълнителна пара, 5 г. гаранция IKEA",
-    "photo": "alt/a_oven_2.jpg"
+    "photo": "alt/a_oven_2.jpg",
+    "shape": {
+     "handle": "#1a1a1a",
+     "display": "steam"
+    }
    },
    {
     "name_en": "Oven, pyrolytic, AEG",
@@ -258,7 +289,11 @@
     "look": "black glass",
     "note_en": "≈ €242 more; self-cleaning, telescopic rails",
     "note_bg": "≈ €242 повече; самопочистване, телескопични водачи",
-    "photo": "alt/a_oven_3.jpg"
+    "photo": "alt/a_oven_3.jpg",
+    "shape": {
+     "handle": "#9a9a9a",
+     "display": "clock"
+    }
    }
   ],
   "a_micro": [
@@ -274,7 +309,11 @@
     "look": "black",
     "note_en": "≈ €153 cheaper; same 60×39 cm size, simpler controls",
     "note_bg": "≈ €153 по-евтино; същия размер 60×39 см, по-просто управление",
-    "photo": "alt/a_micro_1.jpg"
+    "photo": "alt/a_micro_1.jpg",
+    "shape": {
+     "panel": "#2a2a2a",
+     "buttons": 1
+    }
    },
    {
     "name_en": "Built-in microwave, Bosch",
@@ -288,7 +327,11 @@
     "look": "black glass",
     "note_en": "≈ €56 cheaper; Bosch build, side-opening door",
     "note_bg": "≈ €56 по-евтино; марка Bosch, страничноотваряща се врата",
-    "photo": "alt/a_micro_2.jpg"
+    "photo": "alt/a_micro_2.jpg",
+    "shape": {
+     "panel": "#4a4a4a",
+     "buttons": 1
+    }
    },
    {
     "name_en": "Microwave SPJUTBO, matches oven",
@@ -302,7 +345,10 @@
     "look": "black",
     "note_en": "≈ €31 more; identical design line to the SPJUTBO oven above it",
     "note_bg": "≈ €31 повече; същата серия като фурната SPJUTBO под нея",
-    "photo": "alt/a_micro_3.jpg"
+    "photo": "alt/a_micro_3.jpg",
+    "shape": {
+     "handle": 1
+    }
    }
   ],
   "a_dish": [
@@ -392,7 +438,10 @@
     "look": "matt black",
     "note_en": "≈ €117 cheaper; simple box chimney, weaker motor",
     "note_bg": "≈ €117 по-евтино; семпъл комин, по-слаб мотор",
-    "photo": "alt/a_hood_1.jpg"
+    "photo": "alt/a_hood_1.jpg",
+    "shape": {
+     "hood": "slim"
+    }
    },
    {
     "name_en": "Angled black glass hood NILSBYN",
@@ -425,7 +474,16 @@
     "look": "near-black painted oak, brushed",
     "note_en": "Laminate, not real wood; almost the same colour as Midnight Oak. €31.99/m², 3–5 mm XPS underlay included free. Cheaper by €1,952.",
     "note_bg": "Ламинат, не истинско дърво; почти същият цвят като „Дъб полунощ“. €31,99/м², подложка ХПС 3–5 мм включена безплатно. По-евтино с €1 952.",
-    "photo": "alt/up_floor_1.jpg"
+    "photo": "alt/up_floor_1.jpg",
+    "shape": {
+     "pw": 0.212,
+     "Lmin": 1.38,
+     "Lmax": 1.38,
+     "grain": 10,
+     "knots": 0,
+     "bevel": 1,
+     "rough": 0.5
+    }
    },
    {
     "name_en": "Dark oak waterproof vinyl",
@@ -439,7 +497,16 @@
     "look": "dark chocolate oak, matt",
     "note_en": "Waterproof rigid vinyl with built-in underlay, good for the kitchen side; warm dark brown rather than near-black. €49.99/m². Cheaper by €1,202.",
     "note_bg": "Водоустойчив твърд винил с вградена подложка, подходящ и за кухнята; топъл тъмнокафяв, а не почти черен. €49,99/м². По-евтино с €1 202.",
-    "photo": "alt/up_floor_2.jpg"
+    "photo": "alt/up_floor_2.jpg",
+    "shape": {
+     "pw": 0.209,
+     "Lmin": 1.25,
+     "Lmax": 1.25,
+     "grain": 22,
+     "knots": 1,
+     "bevel": 1,
+     "rough": 0.6
+    }
    },
    {
     "name_en": "Smoked oak, 2.2 m planks",
@@ -453,7 +520,15 @@
     "look": "smoked oak, rustic, brushed",
     "note_en": "German 3-layer, 3.5 mm oak top layer, long planks; lighter and more rustic than Midnight Oak. €89.90/m² + same €237 underlay. €680 more.",
     "note_bg": "Немски трислоен паркет, 3,5 мм горен слой дъб, дълги дъски; по-светъл и по-рустикален от „Дъб полунощ“. €89,90/м² + същата подложка €237. С €680 повече.",
-    "photo": "alt/up_floor_3.jpg"
+    "photo": "alt/up_floor_3.jpg",
+    "shape": {
+     "pw": 0.18,
+     "Lmin": 2.2,
+     "Lmax": 2.2,
+     "grain": 34,
+     "knots": 4,
+     "rough": 0.65
+    }
    }
   ],
   "m_skirting": [
@@ -469,7 +544,12 @@
     "look": "matt black, slim",
     "note_en": "Surface-mounted, not recessed: no plaster channel needed. Matches the black oak laminate. Cheaper by €128.",
     "note_bg": "Монтира се върху стената, не е скрит: не е нужен канал в мазилката. В тон с ламината черен дъб. По-евтино с €128.",
-    "photo": "alt/m_skirting_1.jpg"
+    "photo": "alt/m_skirting_1.jpg",
+    "shape": {
+     "thick": 0.016,
+     "h": 0.08,
+     "top": 1
+    }
    },
    {
     "name_en": "Black HDF skirting, flexible",
@@ -483,7 +563,11 @@
     "look": "matt black, square edge",
     "note_en": "Surface-mounted, flexible HDF that follows slightly uneven walls. Cheaper by €106.",
     "note_bg": "Монтира се върху стената, гъвкав HDF, който следва леко неравни стени. По-евтино със €106.",
-    "photo": "alt/m_skirting_2.jpg"
+    "photo": "alt/m_skirting_2.jpg",
+    "shape": {
+     "thick": 0.012,
+     "h": 0.07
+    }
    },
    {
     "name_en": "Hidden skirting with LED diffuser",
@@ -497,7 +581,10 @@
     "look": "flush matt black, lit line",
     "note_en": "Diffuser option (+€4 per bar) turns the skirting into a floor light line; LED strip and driver not included. €52 more.",
     "note_bg": "С дифузер (+€4 на профил) первазът става светеща линия по пода; LED лентата и драйверът не са включени. С €52 повече.",
-    "photo": "alt/m_skirting_3.jpg"
+    "photo": "alt/m_skirting_3.jpg",
+    "shape": {
+     "led": 1
+    }
    }
   ],
   "m_led": [
@@ -513,7 +600,11 @@
     "look": "continuous warm line",
     "note_en": "COB gives an even line with no visible dots in the shallow profiles; dimmable. Same profiles and drivers. €44 more.",
     "note_bg": "COB дава равна линия без видими точки в плитките профили; димируема. Същите профили и драйвери. С €44 повече.",
-    "photo": "alt/m_led_1.jpg"
+    "photo": "alt/m_led_1.jpg",
+    "shape": {
+     "glow": "#ffe2b8",
+     "wide": 1
+    }
    },
    {
     "name_en": "Pro COB CRI90 + recessed profiles",
@@ -527,7 +618,11 @@
     "look": "flush, even, high colour quality",
     "note_en": "Better colour rendering (CRI>90) on wood; profiles sit flush in the plasterboard. Profile link: led-zona.bg TEKKNI SKAVE 38-4671-20 (€16.87 each). €130 more.",
     "note_bg": "По-добро цветопредаване (CRI>90) върху дървото; профилите се вграждат на едно ниво в гипсокартона. Профил: TEKKNI SKAVE 38-4671-20 в led-zona.bg (€16,87 бр.). Със €130 повече.",
-    "photo": "alt/m_led_2.jpg"
+    "photo": "alt/m_led_2.jpg",
+    "shape": {
+     "glow": "#ffdcae",
+     "wide": 1
+    }
    }
   ],
   "m_switch": [
@@ -543,7 +638,13 @@
     "look": "matt black, square",
     "note_en": "Budget brand, true matt black. Dimmers €15.35, 2-gang €4.75; the €90 for sockets/frames is kept as an estimate. Cheaper by about €116.",
     "note_bg": "Бюджетна марка, истински матово черно. Димер €15,35, двоен ключ €4,75; €90 за контакти/рамки остават като оценка. По-евтино с около €116.",
-    "photo": "alt/m_switch_1.jpg"
+    "photo": "alt/m_switch_1.jpg",
+    "shape": {
+     "frame": "#151515",
+     "insert": "#1b1b1b",
+     "size": 0.082,
+     "border": 0.008
+    }
    },
    {
     "name_en": "Legrand Valena Life Black",
@@ -557,7 +658,14 @@
     "look": "black, soft rounded",
     "note_en": "Black instead of anthracite, well-known brand. Dimmer €55, 2-gang €11.95; €90 estimate kept. Cheaper by €29.",
     "note_bg": "Черно вместо антрацит, известна марка. Димер €55, сериен ключ €11,95; оценката от €90 остава. По-евтино с €29.",
-    "photo": "alt/m_switch_2.jpg"
+    "photo": "alt/m_switch_2.jpg",
+    "shape": {
+     "frame": "#1d1d1d",
+     "insert": "#262626",
+     "size": 0.08,
+     "border": 0.012,
+     "gloss": 1
+    }
    },
    {
     "name_en": "Schneider New Unica, anthracite",
@@ -571,7 +679,13 @@
     "look": "anthracite, slim modular",
     "note_en": "Same anthracite, slimmer modular range with nicer Studio frames. Dimmer €111, 2-gang €11.95; €90 estimate kept (frames may cost a bit more). €83 more.",
     "note_bg": "Същият антрацит, по-тънка модулна серия с по-хубави рамки Studio. Димер €111, сериен ключ €11,95; оценката от €90 остава (рамките може да излязат малко повече). С €83 повече.",
-    "photo": "alt/m_switch_3.jpg"
+    "photo": "alt/m_switch_3.jpg",
+    "shape": {
+     "frame": "#2f3234",
+     "insert": "#3d4144",
+     "size": 0.086,
+     "border": 0.012
+    }
    }
   ],
   "m_ac": [
@@ -587,7 +701,12 @@
     "look": "white, plain",
     "note_en": "Same heating class as the Gree (A+), WiFi, free standard installation. Cheaper by €95.",
     "note_bg": "Същият клас на отопление като Gree (A+), WiFi, безплатен стандартен монтаж. По-евтино с €95.",
-    "photo": "alt/m_ac_1.jpg"
+    "photo": "alt/m_ac_1.jpg",
+    "shape": {
+     "w": 0.89,
+     "h": 0.29,
+     "d": 0.21
+    }
    },
    {
     "name_en": "Gree Airy",
@@ -601,7 +720,14 @@
     "look": "white, slim design unit",
     "note_en": "A++ in heating too (the Infinity II is A+), in stock, free installation. €206 more.",
     "note_bg": "A++ и при отопление (Infinity II е A+), в наличност, безплатен монтаж. С €206 повече.",
-    "photo": "alt/m_ac_2.jpg"
+    "photo": "alt/m_ac_2.jpg",
+    "shape": {
+     "w": 1.0,
+     "h": 0.31,
+     "d": 0.19,
+     "round": 1,
+     "led": 1
+    }
    },
    {
     "name_en": "Mitsubishi Heavy Premium",
@@ -615,7 +741,13 @@
     "look": "quiet Japanese unit, dark front (WB)",
     "note_en": "Quietest of the three (22 dB), A++ heating, free installation. WB code = black front, but the shop photo shows white: confirm with the shop. €381 more.",
     "note_bg": "Най-тихият от трите (22 dB), A++ отопление, безплатен монтаж. Кодът WB е черен панел, но снимката в магазина е бяла: потвърдете с магазина. С €381 повече.",
-    "photo": "alt/m_ac_3.jpg"
+    "photo": "alt/m_ac_3.jpg",
+    "shape": {
+     "w": 0.8,
+     "h": 0.29,
+     "d": 0.24,
+     "front": "#2a2a2a"
+    }
    }
   ],
   "up_spot": [
@@ -631,7 +763,10 @@
     "look": "white, flat, slim",
     "note_en": "Philips' budget brand, same light output, only 3.5 cm deep. Not dimmable. Cheaper by €31.",
     "note_bg": "Бюджетната марка на Philips, същата светлина, дълбочина само 3,5 см. Не се димира. По-евтино с €31.",
-    "photo": "alt/up_spot_1.jpg"
+    "photo": "alt/up_spot_1.jpg",
+    "shape": {
+     "flat": 1
+    }
    },
    {
     "name_en": "Black Philips spots",
@@ -880,7 +1015,8 @@
      "rug": [
       1.6,
       2.3
-     ]
+     ],
+     "pat": "jute"
     }
    },
    {
@@ -895,7 +1031,10 @@
     "look": "light beige, subtle woven pattern",
     "note_en": "Same size, lighter warm beige with a woven relief; €138 more",
     "note_bg": "Същият размер, по-светло топло бежово с тъкан релеф; с €138 по-скъп",
-    "photo": "alt/f_rug_2.jpg"
+    "photo": "alt/f_rug_2.jpg",
+    "shape": {
+     "pat": "woven"
+    }
    },
    {
     "name_en": "Wool rug, dark grey (upgrade)",
@@ -909,7 +1048,10 @@
     "look": "dark grey wool, handwoven",
     "note_en": "Same size, hand-woven wool; dark on the dark floor, little contrast; €189 more",
     "note_bg": "Същият размер, ръчно тъкана вълна; тъмен върху тъмния под, слаб контраст; с €189 по-скъп",
-    "photo": "alt/f_rug_3.jpg"
+    "photo": "alt/f_rug_3.jpg",
+    "shape": {
+     "pat": "wool"
+    }
    }
   ],
   "f_chair": [
@@ -925,7 +1067,11 @@
     "look": "plain black, slim",
     "note_en": "Simpler plastic seat; €18 cheaper for 4",
     "note_bg": "По-семпла пластмасова седалка; с €18 по-евтини за 4",
-    "photo": "alt/f_chair_1.jpg"
+    "photo": "alt/f_chair_1.jpg",
+    "shape": {
+     "frame": "#111111",
+     "low": 1
+    }
    },
    {
     "name_en": "Folding chairs ×4, dark grey velvet",
@@ -939,7 +1085,11 @@
     "look": "padded dark grey velvet",
     "note_en": "Padded upholstered seat and back; €13 cheaper for 4",
     "note_bg": "Тапицирани седалка и облегалка; с €13 по-евтини за 4",
-    "photo": "alt/f_chair_2.jpg"
+    "photo": "alt/f_chair_2.jpg",
+    "shape": {
+     "frame": "#111111",
+     "soft": 1
+    }
    },
    {
     "name_en": "Folding chairs ×4, black (upgrade)",
@@ -953,7 +1103,10 @@
     "look": "black frame, dark grey seat",
     "note_en": "Sturdier, more comfortable design chair; €66 more for 4",
     "note_bg": "По-здрав и по-удобен дизайнерски стол; с €66 по-скъпи за 4",
-    "photo": "alt/f_chair_3.jpg"
+    "photo": "alt/f_chair_3.jpg",
+    "shape": {
+     "frame": "#111111"
+    }
    }
   ],
   "f_frame": [
@@ -1008,7 +1161,10 @@
     "look": "sheer mid grey",
     "note_en": "A bit darker grey than SILVERLÖNN; €23 cheaper",
     "note_bg": "Малко по-тъмно сиво от SILVERLÖNN; с €23 по-евтини",
-    "photo": "alt/t_curtain_1.jpg"
+    "photo": "alt/t_curtain_1.jpg",
+    "shape": {
+     "sheer": 0.75
+    }
    },
    {
     "name_en": "Sheer curtains ×10, grey",
@@ -1022,7 +1178,10 @@
     "look": "sheer grey, soft texture",
     "note_en": "Textured sheer weave; €15 more",
     "note_bg": "Ефирен плат с текстура; с €15 по-скъпи",
-    "photo": "alt/t_curtain_2.jpg"
+    "photo": "alt/t_curtain_2.jpg",
+    "shape": {
+     "sheer": 0.8
+    }
    },
    {
     "name_en": "Linen-look curtains ×10 (upgrade)",
@@ -1036,7 +1195,10 @@
     "look": "natural linen, light-filtering",
     "note_en": "Warmer linen look, sold singly, 140 wide, less see-through; €42 more",
     "note_bg": "По-топъл ленен вид, продават се по 1 бр., ширина 140, по-малко прозрачни; с €42 по-скъпи",
-    "photo": "alt/t_curtain_3.jpg"
+    "photo": "alt/t_curtain_3.jpg",
+    "shape": {
+     "heavy": 1
+    }
    }
   ],
   "t_track": [
@@ -1052,7 +1214,8 @@
     "look": "slim white track",
     "note_en": "Adjustable length, gliders included, no cutting; €7 cheaper",
     "note_bg": "Регулируема дължина, с плъзгачи, без рязане; с €7 по-евтино",
-    "photo": "alt/t_track_1.jpg"
+    "photo": "alt/t_track_1.jpg",
+    "shape": {}
    },
    {
     "name_en": "Ceiling track sets ×5, complete",
@@ -1066,7 +1229,8 @@
     "look": "white VIDGA, all parts included",
     "note_en": "Same VIDGA rail but with gliders and hooks included; €26 more",
     "note_bg": "Същата релса VIDGA, но с плъзгачи и куки; с €26 по-скъпо",
-    "photo": "alt/t_track_2.jpg"
+    "photo": "alt/t_track_2.jpg",
+    "shape": {}
    },
    {
     "name_en": "Double ceiling track ×5 (upgrade)",
@@ -1080,7 +1244,10 @@
     "look": "double white track",
     "note_en": "Second rail for a blackout layer later; €110 more",
     "note_bg": "Втора релса за затъмняваща завеса по-късно; с €110 по-скъпо",
-    "photo": "alt/t_track_3.jpg"
+    "photo": "alt/t_track_3.jpg",
+    "shape": {
+     "double": 1
+    }
    }
   ]
  },
@@ -1115,7 +1282,10 @@
     "look": "white acrylic, panelled",
     "note_en": "Complete with panels and legs, deeper 55 cm body; +€48, waste extra",
     "note_bg": "Комплект с панели и крака, по-дълбоко корито (55 см); +€48, сифонът отделно",
-    "photo": "alt/b_bath_2.jpg"
+    "photo": "alt/b_bath_2.jpg",
+    "shape": {
+     "front": "panel"
+    }
    },
    {
     "name_en": "Bath 170×70, tub only",
@@ -1148,7 +1318,10 @@
     "look": "matt black, round",
     "note_en": "Complete set (mixer, hand shower, hose, holder); cheaper by €119",
     "note_bg": "Пълен комплект (смесител, ръчен душ, шлаух, държач); по-евтино с €119",
-    "photo": "alt/b_bathmix_1.jpg"
+    "photo": "alt/b_bathmix_1.jpg",
+    "shape": {
+     "mix": "round"
+    }
    },
    {
     "name_en": "Bath mixer + shower set",
@@ -1162,7 +1335,11 @@
     "look": "silk black, slim round",
     "note_en": "Same Ideal Standard black as the basin mixer, metal hose; +€43",
     "note_bg": "Същото черно на Ideal Standard като смесителя за мивка, метален шлаух; +€43",
-    "photo": "alt/b_bathmix_2.jpg"
+    "photo": "alt/b_bathmix_2.jpg",
+    "shape": {
+     "mix": "round",
+     "slim": 1
+    }
    },
    {
     "name_en": "Thermostatic bath mixer",
@@ -1176,7 +1353,10 @@
     "look": "matt black, thermostatic bar",
     "note_en": "Thermostat with 38 °C safety stop; mixer only, hand shower set extra; +€89",
     "note_bg": "Термостат с предпазител при 38 °C; само смесител, душ гарнитурата отделно; +€89",
-    "photo": "alt/b_bathmix_3.jpg"
+    "photo": "alt/b_bathmix_3.jpg",
+    "shape": {
+     "mix": "bar"
+    }
    }
   ],
   "b_shower.jpg": [
@@ -1264,7 +1444,10 @@
     "look": "white bowl, black plate",
     "note_en": "Both from Bauhaus; cheaper by €67",
     "note_bg": "И двете от Bauhaus; по-евтино с €67",
-    "photo": "alt/b_wc_1.jpg"
+    "photo": "alt/b_wc_1.jpg",
+    "shape": {
+     "form": "round"
+    }
    },
    {
     "name_en": "All-black wall-hung toilet",
@@ -1295,7 +1478,10 @@
     "look": "white premium ceramic",
     "note_en": "Premium Swiss bowl; +€174",
     "note_bg": "Висок клас швейцарска чиния; +€174",
-    "photo": "alt/b_wc_3.jpg"
+    "photo": "alt/b_wc_3.jpg",
+    "shape": {
+     "form": "square"
+    }
    }
   ],
   "b_vanity2.jpg": [
@@ -1331,7 +1517,8 @@
     "look": "matt black, classic",
     "note_en": "Grohe matching the bath mixers above; +€5",
     "note_bg": "Grohe, в тон със смесителите за вана; +€5",
-    "photo": "alt/b_basinmix_1.jpg"
+    "photo": "alt/b_basinmix_1.jpg",
+    "shape": {}
    },
    {
     "name_en": "Basin mixer, black",
@@ -1345,7 +1532,10 @@
     "look": "matt black, slim tube",
     "note_en": "Designer slim spout; +€100",
     "note_bg": "Дизайнерски тънък чучур; +€100",
-    "photo": "alt/b_basinmix_2.jpg"
+    "photo": "alt/b_basinmix_2.jpg",
+    "shape": {
+     "tall": 1
+    }
    }
   ],
   "b_mirror.jpg": [
@@ -1400,7 +1590,10 @@
     "look": "matt black metal",
     "note_en": "Budget brand, brush is free-standing glass; cheaper by €72",
     "note_bg": "Бюджетна марка, четката е стояща със стъклен съд; по-евтино с €72",
-    "photo": "alt/b_acc_1.jpg"
+    "photo": "alt/b_acc_1.jpg",
+    "shape": {
+     "square": 1
+    }
    },
    {
     "name_en": "Black accessories",
@@ -1414,7 +1607,8 @@
     "look": "matt black, slim",
     "note_en": "Hansgrohe quality, wall brush; +€22",
     "note_bg": "Качество Hansgrohe, стенна четка; +€22",
-    "photo": "alt/b_acc_2.jpg"
+    "photo": "alt/b_acc_2.jpg",
+    "shape": {}
    }
   ],
   "b_rail.png": [
@@ -1468,7 +1662,11 @@
     "look": "black square cover",
     "note_en": "Black cover matches the room; cheaper by €2; confirm IPX4 with shop",
     "note_bg": "Черен капак в тон с банята; по-евтино с €2; потвърдете IPX4 в магазина",
-    "photo": "alt/b_fan_1.jpg"
+    "photo": "alt/b_fan_1.jpg",
+    "shape": {
+     "col": "#1c1c1c",
+     "round": 1
+    }
    },
    {
     "name_en": "Smart extractor fan, black",
@@ -1482,7 +1680,10 @@
     "look": "black flat cover",
     "note_en": "Very quiet, self-regulating, wall or ceiling; +€94; IP rating not on page",
     "note_bg": "Много тих, сам се регулира, за стена или таван; +€94; IP класът не е посочен",
-    "photo": "alt/b_fan_2.jpg"
+    "photo": "alt/b_fan_2.jpg",
+    "shape": {
+     "col": "#101010"
+    }
    }
   ],
   "b_black.jpg": [
@@ -1501,8 +1702,8 @@
     "photo": "alt/b_black_1.jpg",
     "shape": {
      "tile": [
-      0.3,
-      0.6
+      0.6,
+      0.3
      ]
     }
    },
@@ -1540,7 +1741,8 @@
     "look": "dark olive-brown oak",
     "note_en": "Cheaper by ≈ €90 (offer €19.36/m², normally €21.50); slightly more olive than the Willow; box size listed as 1.23 m², confirm.",
     "note_bg": "По-евтино с ≈ 90 € (промо 19,36 €/м², иначе 21,50 €); малко по-маслинен тон от Willow; кашон 1,23 м² по спецификация, да се потвърди.",
-    "photo": "alt/b_wood_1.jpg"
+    "photo": "alt/b_wood_1.jpg",
+    "shape": {}
    },
    {
     "name_en": "Walls: grey-brown walnut planks",
@@ -1554,7 +1756,8 @@
     "look": "smoked walnut, cool brown",
     "note_en": "Cheaper by ≈ €50, same shop and almost the same tone as the Willow; made in Bulgaria.",
     "note_bg": "По-евтино с ≈ 50 €, същия магазин и почти същия тон като Willow; българско производство.",
-    "photo": "alt/b_wood_2.jpg"
+    "photo": "alt/b_wood_2.jpg",
+    "shape": {}
    },
    {
     "name_en": "Walls: rich dark oak, 10 mm",
@@ -1568,7 +1771,8 @@
     "look": "warm dark oak with knots",
     "note_en": "Upgrade, + ≈ €137: warmer, more lively oak grain with knots, thicker 10 mm tile.",
     "note_bg": "По-скъпо с ≈ 137 €: по-топъл и жив дъб с чепове, по-дебела плочка 10 мм.",
-    "photo": "alt/b_wood_3.jpg"
+    "photo": "alt/b_wood_3.jpg",
+    "shape": {}
    }
   ],
   "b_ceil.png": [
@@ -1584,7 +1788,11 @@
     "look": "light caramel thermo-wood",
     "note_en": "Cheaper by ≈ €115 (promo €3.02/lin. m); real sauna profile, but lighter and thinner (15 mm) than the Rettenmeier; ≈ 73.5 lin. m for 5.5 m² + cuts.",
     "note_bg": "По-евтино с ≈ 115 € (промо 3,02 €/л.м); истински сауна профил, но по-светъл и по-тънък (15 мм) от Rettenmeier; ≈ 73,5 л.м за 5,5 м² + фира.",
-    "photo": "alt/b_ceil_1.jpg"
+    "photo": "alt/b_ceil_1.jpg",
+    "shape": {
+     "slat": 0.09,
+     "gap": 0.03
+    }
    },
    {
     "name_en": "Thermo-pine sauna lining (Thermory)",
@@ -1598,7 +1806,11 @@
     "look": "deep chestnut, knot-free",
     "note_en": "Upgrade, + ≈ €190: knot-free sauna-grade pine, darker and richer than now; matching thick boards for the shelf; delivery 1–3 days.",
     "note_bg": "По-скъпо с ≈ 190 €: бор без чепове за сауни, по-тъмен и наситен от сегашния; плътни дъски в същия тон за рафта; доставка 1–3 дни.",
-    "photo": "alt/b_ceil_2.jpg"
+    "photo": "alt/b_ceil_2.jpg",
+    "shape": {
+     "slat": 0.09,
+     "gap": 0.03
+    }
    },
    {
     "name_en": "Thermo-aspen sauna lining",
@@ -1612,7 +1824,11 @@
     "look": "even honey-brown, resin-free",
     "note_en": "Premium sauna wood, + ≈ €300: resin- and knot-free, very stable in steam; lighter, more even honey tone.",
     "note_bg": "Премиум сауна дърво, по-скъпо с ≈ 300 €: без смола и чепове, много стабилно на пара; по-светъл, равномерен меден тон.",
-    "photo": "alt/b_ceil_3.jpg"
+    "photo": "alt/b_ceil_3.jpg",
+    "shape": {
+     "slat": 0.09,
+     "gap": 0.03
+    }
    }
   ],
   "b_led.jpg": [
@@ -1628,7 +1844,11 @@
     "look": "warm 2700 K glow",
     "note_en": "Cheaper by ≈ €17: 15 W is enough for ≈ 2.4 m of this 4.8 W/m strip; the niche uses an offcut of the same IP65 strip sealed in the profile instead of a separate IP67 piece.",
     "note_bg": "По-евтино с ≈ 17 €: 15 W стигат за ≈ 2,4 м от тази лента 4,8 W/м; нишата е с парче от същата IP65 лента, запечатано в профила, вместо отделно IP67 парче.",
-    "photo": "alt/b_led_1.jpg"
+    "photo": "alt/b_led_1.jpg",
+    "shape": {
+     "glow": "#ffc98a",
+     "boost": 1
+    }
    },
    {
     "name_en": "Dense, dot-free warm strip",
@@ -1642,7 +1862,11 @@
     "look": "smooth continuous warm line",
     "note_en": "Upgrade, + ≈ €50: 196 LEDs/m gives a seamless line in the profile; 2800 K (a touch less amber) and much brighter, best with a dimmer.",
     "note_bg": "По-скъпо с ≈ 50 €: 196 диода/м дават плътна линия в профила; 2800 K (малко по-малко кехлибарено) и много по-ярка, най-добре с димер.",
-    "photo": "alt/b_led_2.jpg"
+    "photo": "alt/b_led_2.jpg",
+    "shape": {
+     "glow": "#ffd6a0",
+     "boost": 1.6
+    }
    }
   ],
   "b_membrane.jpg": [
@@ -1724,7 +1948,11 @@
     "look": "nut-brown and black joints",
     "note_en": "Cheaper by ≈ €34; same C2TE S1 class, OK with floor heating; one shop. Only 3 brown grout bags in stock now.",
     "note_bg": "По-евтино с ≈ 34 €; същия клас C2TE S1, за подово отопление; един магазин. В момента има точно 3 кафяви фуги.",
-    "photo": "alt/adhesive_1.jpg"
+    "photo": "alt/adhesive_1.jpg",
+    "shape": {
+     "groutWood": "#5a4030",
+     "groutBlack": "#2e2e2e"
+    }
    },
    {
     "name_en": "Epoxy black grout in the shower",
@@ -1738,7 +1966,11 @@
     "look": "deep black stain-proof joints",
     "note_en": "Upgrade, + ≈ €45: epoxy joints on the black floor and shower stay black, never absorb water or mould; to order, up to 7 days.",
     "note_bg": "По-скъпо с ≈ 45 €: епоксидните фуги по черния под и душа остават черни, не попиват вода и не хващат мухъл; по поръчка до 7 дни.",
-    "photo": "alt/adhesive_2.jpg"
+    "photo": "alt/adhesive_2.jpg",
+    "shape": {
+     "groutWood": "#3a2a1e",
+     "groutBlack": "#050505"
+    }
    }
   ],
   "b_heat2.png": [
