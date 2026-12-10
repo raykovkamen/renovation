@@ -138,6 +138,10 @@ function build(withCeiling,cut,fillWall){
  return S;
 }
 
+function nightify(S){S.background=new THREE.Color(0x0b1322);S.traverse(o=>{if(o.isDirectionalLight)o.intensity*=.03;else if(o.isHemisphereLight){o.intensity=.12;o.color.set(0x8a7060);o.groundColor&&o.groundColor.set(0x30241a);}
+ else if(o.isPointLight){const h=o.color.getHex();o.intensity*=(h===0xffb36b?5:0);}
+ else if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.material.color.getHex()===0xffe0b0)o.material=new THREE.MeshBasicMaterial({color:0x4a443c});});}
+
 const MIRROR=false, BOUND=p=>{p.x=Math.min(Math.max(p.x,.25),2.3);p.z=Math.min(Math.max(p.z,.2),1.75);}, EYE=1.6, VIEWS=[["door", "From the door", "От вратата", [0.3, 1.62, 0.48], [2.4, 1.0, 1.25], 74], ["shower", "From the shower corner", "От ъгъла с душа", [2.2, 1.62, 1.2], [0.1, 0.95, 1.45], 76], ["end", "The end wall", "Челната стена", [0.45, 1.5, 1.25], [2.47, 1.1, 0.9], 72], ["shelf", "The long shelf", "Дългият рафт", [1.35, 1.55, 0.35], [1.35, 0.85, 2.0], 76]], ORBIT={t:[1.24,0,1.02],r:4.8,az:0,el:1.15};
 const L=(localStorage.getItem('lang3d')||'bg');
 const cv=document.getElementById('v');

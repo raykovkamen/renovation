@@ -157,6 +157,15 @@ function build(withCeiling,cut,guests){
  return S;
 }
 
+function nightify(S){S.background=new THREE.Color(0x0b1322);S.traverse(o=>{if(o.isDirectionalLight)o.intensity*=.03;else if(o.isHemisphereLight){o.intensity=.16;o.color.set(0x8a7a6a);o.groundColor&&o.groundColor.set(0x3a2e24);}else if(o.isPointLight)o.intensity*=2.8;});
+ const L=(c,i,d,x,y,z)=>{const p=new THREE.PointLight(c,i,d);p.position.set(x,y,z);S.add(p);};
+ L(0xffd9a8,.9,3.4,1.9,hc(1.38)-.15,1.38);                                   // L6 over the sofa table
+ L(0xffc27a,1.0,4.5,6.05,1.45,2.43);L(0xffc27a,.5,3.5,5.3,1.9,1.5);              // pendants
+ [[.26,1.0],[.26,1.9],[2.44,1.0],[2.44,1.9]].forEach(([z,y])=>L(0xffc98a,.4,1.8,.12,y,z));   // TV panel edges
+ [[.7,2.9],[.7,3.8],[1.3,3.95],[1.6,3.95]].forEach(([x,z])=>L(0xffc98a,.3,1.4,x,.06,z));    // plinth glow
+ [1.0,2.4,3.8,5.0].forEach(x=>L(0xffd2a0,.3,2.4,x,2.0,.16));               // curtain pocket
+}
+
 return {build,stoneTex:typeof stoneTex!=='undefined'?stoneTex:null};})();
 const BATHX=(function(){
 // metres: x = distance from the door wall (left on your plan), z = distance from the window wall (top on your plan), y = up
@@ -275,6 +284,10 @@ function build(withCeiling,cut,fillWall){
  const fill=new THREE.DirectionalLight(0xffffff,.22);fill.position.set(-2,4,4);S.add(fill);
  return S;
 }
+
+function nightify(S){S.background=new THREE.Color(0x0b1322);S.traverse(o=>{if(o.isDirectionalLight)o.intensity*=.03;else if(o.isHemisphereLight){o.intensity=.12;o.color.set(0x8a7060);o.groundColor&&o.groundColor.set(0x30241a);}
+ else if(o.isPointLight){const h=o.color.getHex();o.intensity*=(h===0xffb36b?5:0);}
+ else if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.material.color.getHex()===0xffe0b0)o.material=new THREE.MeshBasicMaterial({color:0x4a443c});});}
 
 return {build};})();
 const U=2.36,HW=7.19,HL=8.4,HG=2.16,CW=2.08;   // house 7.19 x 8.4 (length a guess), corridor 2.08 wide on both floors

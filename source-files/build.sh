@@ -4,8 +4,8 @@ cd "$(dirname "$0")"
 while read n h; do ./pr.sh $n $h; done <<'LIST'
 board 2500
 board-bg 2300
-room3d 4640
-room3d-bg 4720
+room3d 5560
+room3d-bg 5590
 plan-final 1750
 plan-final-bg 1730
 kitchen 1400
@@ -18,8 +18,8 @@ shopping 3950
 shopping-bg 4070
 bath-board 2100
 bath-board-bg 2100
-bath3d 4640
-bath3d-bg 4640
+bath3d 5520
+bath3d-bg 5540
 bath-plan 2970
 bath-plan-bg 3060
 bath-shopping 3660

@@ -5,6 +5,7 @@ h1{font-size:38px;margin:0 0 6px;letter-spacing:-.02em}
 p{color:#a3a39e;margin:0 0 14px;font-size:17px;max-width:1450px}
 h2{font-size:19px;margin:18px 0 8px}
 canvas{display:block;width:1488px;height:820px;border-radius:6px}
+img.shot{display:block;width:1488px;height:820px;border-radius:6px}
 .opt{color:#a3a39e;font-size:17px;max-width:1300px;margin:0 0 6px}
 </style></head><body><div class="page">
 <h1>Bathroom in 3D</h1>
@@ -19,6 +20,8 @@ canvas{display:block;width:1488px;height:820px;border-radius:6px}
 <canvas id="d" width="1488" height="820"></canvas>
 <h2>5 · The false wall: one long shelf from the toilet to the shower</h2>
 <canvas id="f" width="1488" height="820"></canvas>
+<h2>6 · Evening bath: only the warm LED glow under the shelf, the vanity and in the niche, plus the mirror</h2>
+<canvas id="n" width="1488" height="820"></canvas>
 </div>
 <script src="three.min.js"></script>
 <script>{
@@ -138,16 +141,22 @@ function build(withCeiling,cut,fillWall){
  const fill=new THREE.DirectionalLight(0xffffff,.22);fill.position.set(-2,4,4);S.add(fill);
  return S;
 }
-function render(id,ceil,pos,look,fov,cut,fillWall){
+
+function nightify(S){S.background=new THREE.Color(0x0b1322);S.traverse(o=>{if(o.isDirectionalLight)o.intensity*=.03;else if(o.isHemisphereLight){o.intensity=.12;o.color.set(0x8a7060);o.groundColor&&o.groundColor.set(0x30241a);}
+ else if(o.isPointLight){const h=o.color.getHex();o.intensity*=(h===0xffb36b?5:0);}
+ else if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.material.color.getHex()===0xffe0b0)o.material=new THREE.MeshBasicMaterial({color:0x4a443c});});}
+function render(id,ceil,pos,look,fov,cut,fillWall,night){
  const cv=document.getElementById(id);const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
- r.setSize(1488,820,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
- const S=build(ceil,cut,fillWall);S.background=new THREE.Color(cut?0x141414:0xdde5ea);
+ r.setPixelRatio(2);r.setSize(1488,820,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+ const S=build(ceil,cut,fillWall);S.background=new THREE.Color(cut?0x141414:0xdde5ea);if(night)nightify(S);
  const cam=new THREE.PerspectiveCamera(fov,1488/820,.03,100);cam.position.set(...pos);cam.lookAt(...look);r.render(S,cam);
+ const im=document.createElement('img');im.src=cv.toDataURL('image/jpeg',.92);im.className='shot';cv.replaceWith(im);r.dispose();
 }
 render('a',false,[1.25,6.4,3.9],[1.24,0,1.02],30,true,true);
 render('b',true,[.3,1.62,.48],[2.4,1.0,1.25],74,false,true);
 render('c',true,[2.2,1.62,1.2],[0.1,0.95,1.45],76,false,true);
 render('d',true,[.45,1.5,1.25],[2.47,1.1,.9],72,false,true);
 render('f',true,[1.35,1.55,.35],[1.35,0.85,2.0],76,false,true);
+render('n',true,[2.2,1.62,1.2],[0.1,0.95,1.45],76,false,true,true);
 document.title='done';
 }</script></body></html>
