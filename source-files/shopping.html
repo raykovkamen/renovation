@@ -23,7 +23,7 @@ h2{font-size:19px;margin:0 0 6px}
 </style></head><body><div class="page">
 <h1>Main room: shopping list, final picks</h1>
 <p class="lede">Real products from Bulgarian shops, checked on 7 Dec 2026. Prices change, so check them before you order. Most IKEA kitchen items are sold <b>in store only</b> (not online). Lines marked <span class="w">⚠</span> need a check: the price comes from an older listing, the size must be confirmed on site, or no exact link was found.</p>
-<div class="sum"><div><b>€2,283</b><span>Kitchen furniture</span></div><div><b>€2,098</b><span>Appliances</span></div><div><b>€4,943</b><span>Floor, AC and materials</span></div><div><b>€1,110</b><span>Furniture, textiles and lights</span></div><div><b>€6,180</b><span>Labour (estimate)</span></div><div><b>€2,230</b><span>Reserve</span></div></div>
+<div class="sum"><div><b>€2,136</b><span>Kitchen furniture</span></div><div><b>€2,098</b><span>Appliances</span></div><div><b>€4,943</b><span>Floor, AC and materials</span></div><div><b>€1,110</b><span>Furniture, textiles and lights</span></div><div><b>€5,980</b><span>Labour (estimate)</span></div><div><b>€2,230</b><span>Reserve</span></div></div>
 <table><thead><tr><th>Item</th><th>Product</th><th>Qty</th><th class="n">Total €</th><th>Shop / link</th></tr></thead><tbody id="t"></tbody></table>
 <div class="cols">
 <div><h2>Before you buy</h2><ul>
@@ -45,35 +45,34 @@ h2{font-size:19px;margin:0 0 6px}
 const I='https://www.ikea.bg/products/';
 const rows=[
 {g:'Kitchen furniture (IKEA METOD, NICKEBO matt anthracite)'},
-['Dishwasher, corner and oven-unit fronts','NICKEBO door 60×80 · 405.377.25',3,131.91,I+'nickebo-vrata/40537725/'],
+['Dishwasher and oven-unit fronts + fixed panel on the dead corner','NICKEBO door 60×80 · 405.377.25',3,131.91,I+'nickebo-vrata/40537725/'],
 ['Sink cabinet 80 (frame)','METOD base frame 80×60×80, black-grey · 205.917.04 (in store only)',1,46.02,I+'metod-ramka-za-dolen-shkaf/20591704/'],
 ['Sink cabinet doors','NICKEBO door 40×80 · 105.377.17',2,67.50,I+'nickebo-vrata/10537717/'],
-['Corner cabinet','METOD corner base frame 128×68 · 305.916.85',1,76.69,I+'metod-ramka-za-aglov-dolen-shkaf/30591685/'],
 ['Drawer cabinet 40 (frame)','METOD base frame 40×60×80 · 802.134.32',1,33.23,I+'kitchen-worktops/kitchen-systems/metod-kitchen-system/metod-cabinets/metod-cabinet-frames/metod-ramka-za-dolen-shkaf/80213432/'],
 ['Drawers for the 40 cabinet','MAXIMERA medium drawer 40 · 602.046.26 (+1 high drawer, no link ⚠ ~€45)',3,106.36,I+'maximera-chekmedzhe-sredno/60204626/'],
 ['Drawer fronts 40','NICKEBO 40×20 ×2 · 805.377.28 / 40×40 ×1 · 605.377.29',3,55.73,I+'nickebo-chelo-za-chekmedzhe/80537728/'],
 ['Hob cabinet 60 (frame)','METOD base frame 60×60×80 · 502.056.26',1,38.35,I+'metod-ramka-za-dolen-shkaf/50205626/'],
 ['Hob cabinet drawers','MAXIMERA high drawer 60 · 902.046.39',2,112.48,I+'maximera-chekmedzhe-visoko/90204639/'],
 ['Drawer fronts 60 (+ top of oven unit ⚠)','NICKEBO drawer front 60×40 · 005.377.32',3,84.36,I+'nickebo-chelo-za-chekmedzhe/00537732/'],
-['Narrow 20 cm unit','METOD frame 20×60×80 · 302.125.62 + NICKEBO door 20×80 · 805.377.09',1,54.71,I+'metod-ramka-za-dolen-shkaf/30212562/'],
+['Filler 17 cm between the hob cabinet and the oven tower','FÖRBÄTTRA cover panel 39×82.7, anthracite · 205.267.37, cut to 17 cm (+ a strip for the plinth)',1,27.61,I+'forbattra-pokriven-panel/20526737/'],
 ['Oven + microwave tall unit','METOD high frame 60×60×220 · 902.125.64',1,92.03,I+'metod-ramka-za-visok-shkaf/90212564/'],
 ['Fridge tall unit, complete with fronts','METOD high cabinet for fridge/freezer · 595.890.93',1,296.05,I+'metod-visok-shkaf-za-hladilnik-frizer/59589093/'],
 ['Plinth, anthracite','FÖRBÄTTRA plinth 220×8 · 705.267.87',2,40.90,I+'forbattra-tsokal/70526787/'],
 ['Side cover panel','FÖRBÄTTRA cover panel 62×240 · 805.267.39',1,86.41,I+'forbattra-pokriven-panel/80526739/'],
-['Legs','METOD leg, black, sold singly · 705.560.67 (in store only)',32,122.56,I+'metod-krak/70556067/'],
-['Hinges','UTRUSTA hinge, 2-pack · 602.046.45',6,79.74,I+'utrusta-panta-2-br-v-k-t/60204645/'],
+['Legs','METOD leg, black, sold singly · 705.560.67 (in store only)',24,91.92,I+'metod-krak/70556067/'],
+['Hinges','UTRUSTA hinge, 2-pack · 602.046.45',5,66.45,I+'utrusta-panta-2-br-v-k-t/60204645/'],
 ['Worktop, matt black slate','Egger F235 Scivaro Slate, 4100×600×38 mm (covers both runs, cut to size)',1,143,'https://bauhaus.bg/kuhnenski-plot-shist-skivaro-egger-f235/p/150940'],
 ['Backsplash panel, same decor','Egger double-sided splashback F235/F237, 4100×640×8 mm',1,145,'https://www.bauhaus.bg/dvulicev-grab-za-kuhnenski-plot-egger/p/150939'],
 ['Black sink','KILSVIKEN 72×46, bowl + drainer, black · 704.611.06',1,188.67,I+'kilsviken-mivka-za-vgrazhdane1korito-ottsednik-72x46-sm/70461106/'],
 ['Black tap','DELSJÖN kitchen tap · 404.887.96',1,101.75,I+'delsjon-kuhnenski-smesitel-poliran-metal/40488796/'],
 ['Rails, shelves, push-openers, small parts','Estimate: the IKEA planner gives the exact list',1,180,''],
-{s:'Kitchen furniture',v:2283},
+{s:'Kitchen furniture',v:2136},
 {g:'Appliances (all IKEA)'},
 ['Induction hob 60','VILSTA IKEA 300 · 905.577.25',1,255.13,I+'vilsta-induktsionen-gotvarski-plot-ikea-300/90557725/'],
 ['Oven 60, black','SPJUTBO IKEA 300 · 806.002.44',1,336.94,I+'spjutbo-furna-s-goresht-vazduh-ikea-300/80600244/'],
 ['Built-in microwave, black','MATTRADITION · 104.117.70 (VÄRMD is no longer sold)',1,306.26,I+'mattradition-mikrovalnova-furna/10411770/'],
 ['Integrated dishwasher 60','LAGAN · 005.680.16',1,382.96,I+'lagan-sadomialna-za-vgrazhdane/00568016/'],
-['Integrated fridge/freezer','TINAD IKEA 500 · 005.728.72 (RISNÄS is no longer sold) ⚠ check the height fits the 220 cm unit',1,613.04,I+'tinad-hladilnik-frizer-ikea-500-vgraden/00572872/'],
+['Integrated fridge/freezer','TINAD IKEA 500 · 005.728.72 185 cm, made for the METOD 220 cm unit (per IKEA's fitting guide)',1,613.04,I+'tinad-hladilnik-frizer-ikea-500-vgraden/00572872/'],
 ['Wall chimney hood 60, black','RULLBO IKEA 300, 60 cm · 106.092.24',1,204.01,I+'rullbo-aspirator-za-stenen-montazh-ikea-300-60-sm/10609224/'],
 {s:'Appliances',v:2098},
 {g:'Floor, AC and building materials'},
@@ -101,7 +100,7 @@ const rows=[
 ['Ceiling curtain track','IKEA VIDGA single rail 140 cm · 204.929.16',5,51.15,I+'vidga-ednorelsov-vodach-vklyucheni-pristavki-za-tavan-140-sm/20492916/'],
 {s:'Furniture, textiles and lights',v:1110},
 {g:'Labour and services (estimates, get quotes)'},
-['Electrician: about 30 points, new circuits, panel, fitting lights','',1,1800,''],
+['Electrician: about 30 points, new cables and circuits from the existing supply, fitting lights','',1,1600,''],
 ['Plumber: water and drain to the sink','',1,300,''],
 ['Floor fitting, about 32 m² at €15/m² (glued engineered oak may cost more: get a quote)','',1,480,''],
 ['Ceiling: plasterboard on a metal frame with 15 cm mineral wool under the roof, about 29 m² (sloped), materials included','',1,950,''],
@@ -112,7 +111,7 @@ const rows=[
 ['TV wall: battens and fitting the oak boards','',1,250,''],
 ['Delivery and transport','',1,200,''],
 ['Hood duct core hole (if venting outside)','',1,150,''],
-{s:'Labour',v:6180},
+{s:'Labour',v:5980},
 {g:'Reserve'},
 ['Reserve: price changes, dimmable LED drivers, black sofa legs, surprises','About 15%',1,2230,''],
 ];

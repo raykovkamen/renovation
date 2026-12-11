@@ -16,7 +16,7 @@ H.riser=()=>H.R(4040,2370,430,430,'var(--k)')+`<circle cx="4255" cy="2585" r="14
 // kitchen units in plan
 H.kitchen=(op=1)=>{let s=`<g opacity="${op}">`;
 s+=`<path d="M2470 0H4470V1770H3835V635H2470Z" fill="var(--k)" stroke="var(--ink)" stroke-width="16"/>`;
-s+=H.R(2470,0,600,600,'var(--k)')+H.R(3070,0,800,600,'var(--k)')+`<rect x="3230" y="110" width="480" height="380" rx="70" fill="none" stroke="var(--ink)" stroke-width="16"/>`+H.R(3870,0,600,600,'var(--k)');
+s+=H.R(2470,0,600,600,'var(--k)')+H.R(3070,0,800,600,'var(--k)')+`<rect x="3230" y="110" width="480" height="380" rx="70" fill="none" stroke="var(--ink)" stroke-width="16"/>`+H.R(3870,0,600,600,'var(--k)')+`<path d="M3870 0L4470 600M4470 0L3870 600" stroke="var(--mute)" stroke-width="10"/>`;
 s+=H.R(3870,600,600,400,'var(--k)')+H.R(3870,1000,600,600,'var(--k)')+[[4030,1150],[4310,1150],[4030,1450],[4310,1450]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="95" fill="none" stroke="var(--ink)" stroke-width="14"/>`).join('')+H.R(3870,1600,600,170,'var(--k)');
 s+=H.R(3870,1770,600,600,'var(--kt)')+H.riser()+H.R(3870,2800,600,600,'var(--kt)');
 return s+'</g>'};

@@ -21,13 +21,13 @@ td:first-child{color:var(--mute);width:150px}
 <div><svg id="plan" viewBox="2150 -700 3250 4500"></svg></div>
 <div>
 <table>
-<tr><td>Units, left to right</td><td><span class="badge">1</span>Dishwasher 60 · <span class="badge">2</span>Sink 80 · <span class="badge">3</span>Corner 60 · <span class="badge">4</span>Drawers 40 · <span class="badge">5</span>Hob 60 + pull-out 15 · <span class="badge">6</span>Oven and microwave tower 60 · <span class="badge">7</span>Fridge/freezer tower 60</td></tr>
+<tr><td>Units, left to right</td><td><span class="badge">1</span>Dishwasher 60 · <span class="badge">2</span>Sink 80 · <span class="badge">3</span>Dead corner (fixed panel, no cabinet) · <span class="badge">4</span>Drawers 40 · <span class="badge">5</span>Hob 60 + 17 cm filler · <span class="badge">6</span>Oven and microwave tower 60 · <span class="badge">7</span>Fridge/freezer tower 60</td></tr>
 <tr><td>Fronts</td><td>Matt anthracite, handleless or with slim black handles (e.g. IKEA NICKEBO matt anthracite). Plinths in the same colour.</td></tr>
 <tr><td>Worktop</td><td>Egger F235 Scivaro Slate laminate, matt black, 38 mm (Bauhaus, 4.1 m board), cut to size by a worktop shop or the fitter; top at about 92 cm. Black KILSVIKEN 72×46 sink with drainer.</td></tr>
 <tr><td>Backsplash</td><td>The same F235 decor (Egger 8 mm splashback panel), from the worktop up to 155 cm. On the east wall, use a thin panel glued on, so nothing heavy hangs there.</td></tr>
 <tr><td>Tall units</td><td>220 cm cabinets on 8 cm legs (top at 228 cm), closed to the ceiling with a cover panel.</td></tr>
 <tr><td>Hood</td><td>Black chimney hood, 60 cm wide, bottom at 155 cm (about 63 cm above the hob). Venting outside is best.</td></tr>
-<tr><td>Appliances</td><td>Induction hob 60 cm, built-in oven 60 cm, built-in microwave (38 cm niche), integrated dishwasher 60 cm, integrated fridge/freezer (178 cm niche). Oven and microwave in black glass.</td></tr>
+<tr><td>Appliances</td><td>Induction hob 60 cm, built-in oven 60 cm, built-in microwave (38 cm niche), integrated dishwasher 60 cm, integrated fridge/freezer (TINAD, 185 cm, made for the METOD 220 cm unit). Oven and microwave in black glass.</td></tr>
 <tr><td>Sink and tap</td><td>Black KILSVIKEN 72×46 bowl with drainer, black DELSJÖN tap.</td></tr>
 <tr><td>Free space</td><td>1.4 m of floor in front of the tall units. Worktop for preparing food runs from the sink round the corner to the hob, about 1 m.</td></tr>
 </table>
@@ -67,7 +67,7 @@ s+=box(0,920,1770,630,'#1c1c1c')+T('F235 backsplash',885,Y(1300),'middle',150);
 s+=plinth(0,1770)+box(0,80,600,800,'var(--front)')+T('end panel',300,Y(480),'middle',130,'var(--mute)');
 s+=front(600,400,[240,240,320]);
 s+=front(1000,600,[400,400]);
-s+=front(1600,150,[800])+box(1750,80,20,800,'#2a2a2a');
+s+=box(1600,80,170,800,'var(--front)')+T('filler',1685,Y(480),'middle',90,'var(--mute)');
 s+=box(0,880,1770,40,'var(--top)');
 s+=ln(1080,Y(925),1520,Y(925),'var(--ink)',16);
 // hood
@@ -92,7 +92,7 @@ e+=`<rect x="0" y="${Y(2120)}" width="40" height="2120" fill="var(--win)"/>`+T('
 e+=box(575,0,1600,500,'#2b2924')+ln(575,Y(250),2175,Y(250),'var(--ink)',8)+T('TV bench',1375,Y(390),'middle',130);
 e+=box(1375-40,500,80,40,'#111')+box(760,540,1230,710,'#0d0d0d')+T('TV 55"',1375,Y(930),'middle',150);
 e+=box(2470,920,2000,630,'#1c1c1c')+T('F235 backsplash (thin panel)',3470,Y(1420),'middle',130);
-e+=plinth(2470,2000)+front(2470,600,[800])+T('dishwasher',2770,Y(480),'middle',105)+front(3070,400,[800])+front(3470,400,[800])+front(3870,600,[800]);
+e+=plinth(2470,2000)+front(2470,600,[800])+T('dishwasher',2770,Y(480),'middle',105)+front(3070,400,[800])+front(3470,400,[800])+box(3870,80,600,800,'var(--front)')+T('fixed panel',4170,Y(480),'middle',105,'var(--mute)');
 e+=box(2470,880,2000,40,'var(--top)');
 e+=`<path d="M3450 ${Y(920)}v-260h-140" fill="none" stroke="var(--ink)" stroke-width="28" stroke-linecap="round"/>`;
 e+=sock(1300,300,1)+sock(1450,300,1)+sock(2700,1100)+sock(4150,1100)+sock(3150,400,1)+wat(3370,500)+wat(3570,500)+`<circle cx="3470" cy="${Y(450)}" r="70" fill="none" stroke="var(--wat)" stroke-width="18"/>`;

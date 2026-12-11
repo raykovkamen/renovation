@@ -374,7 +374,7 @@ RULES = {
           'b_vanity2.jpg': {'hex': [0x161616, 0x1c1c1c, 0x0f0f0f]}, 'b_rail.png': {'box': 1, 'only': [0x111111]}, 'b_shower.jpg': {'box': 1, 'only': [0x111111]},
           'b_bathmix.jpg': {'box': 1, 'only': [0x111111]}, 'b_basinmix.jpg': {'box': 1, 'only': [0x111111]}, 'b_showersys.jpg': {'box': 1, 'only': [0x111111]}, 'b_acc.jpg': {'box': 1, 'only': [0x111111]}, 'b_mirror.jpg': {'box': 1, 'only': [0x111111]}, 'b_spot.jpg': {'box': 1, 'only': [0x111111]}},
 }
-TOTALS = {'room': 18883, 'bath': 9666}
+TOTALS = {'room': 18497, 'bath': 9666}
 
 # Viewer-only items: not on the board, only in the Options panel (base = what the plan has now).
 VIRTUAL = {'room': {
