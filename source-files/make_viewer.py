@@ -33,7 +33,8 @@ CLICK = {
  'room': dict(board=('board.html','board-bg.html'), shop='shopping.html', items=[
   ('k_front', None, [[0,.6,0,.88,3.07,4.47],[.6,1.77,0,.88,3.87,4.47],[1.77,2.37,0,2.7,3.86,4.47]]),
   ('a_dish', 'LAGAN', [[0,.6,0,.88,2.46,3.07]]),
-  ('k_F235', 'F235', [[0,.64,.86,.945,2.44,4.47],[.6,1.77,.86,.945,3.83,4.47],[0,.025,.92,1.56,2.47,4.47],[0,1.77,.92,1.56,4.445,4.47]]),
+  ('k_F235', 'F235', [[0,.64,.86,.945,2.44,4.47],[.6,1.77,.86,.945,3.83,4.47]]),
+  ('v_splash', None, [[0,.025,.92,1.56,2.47,4.47],[0,1.77,.92,1.56,4.445,4.47]]),
   ('k_sink2', 'KILSVIKEN', [[.08,.56,.89,.95,3.1,3.84]]),
   ('k_tap', 'DELSJÖN', [[.04,.36,.92,1.32,3.26,3.42]]),
   ('a_hob', 'VILSTA', [[1.03,1.57,.91,.945,3.91,4.43]]),
@@ -41,7 +42,9 @@ CLICK = {
   ('a_oven', 'SPJUTBO', [[1.79,2.35,.87,1.49,3.85,3.91]]),
   ('a_micro', 'MATTRADITION', [[1.79,2.35,1.49,1.87,3.85,3.91]]),
   ('a_fridge2', 'TINAD', [[2.79,3.41,0,2.7,3.86,4.47]]),
-  ('up_floor', 'Midnight Oak', [[-.2,7.4,-.02,.006,-.2,4.6],[.02,.05,0,2.45,.27,2.43]]),
+  ('v_wallunits', None, [[.02,1.0,1.45,2.3,4.06,4.47]]),
+  ('up_floor', 'Midnight Oak', [[-.2,7.4,-.02,.006,-.2,4.6]]),
+  ('v_tvwall', None, [[.02,.05,0,2.45,.27,2.43]]),
   ('m_led', 'ACA Super Slim', [[0,.025,0,2.45,.25,.272],[0,.025,0,2.45,2.428,2.45]]),
   ('m_skirting', 'Hidden aluminium', [[0,.02,0,.065,0,4.47],[0,7.19,0,.065,0,.02],[0,4.99,0,.065,4.45,4.47],[4.97,4.99,0,.065,2.83,4.47],[4.99,7.19,0,.065,2.83,2.85]]),
   ('m_ac', 'Gree', [[4.77,4.99,1.94,2.26,2.88,3.91]]),
@@ -59,7 +62,7 @@ CLICK = {
   ('up_pendant', 'VITO', [[5.88,6.22,1.49,2.45,2.26,2.6],[5.13,5.47,1.94,2.45,1.33,1.67]]),
   ('i_stair', None, [[5.85,7.25,-3,1.0,-.05,1.35]]),
   ('i_window', None, [[0,7.19,.97,2.13,-.13,.035],[7.16,7.31,.97,2.33,1.41,2.84]]),
-  ('i_walls', None, [[-.2,7.4,0,2.6,-.2,4.7]]),
+  ('v_paint', None, [[-.2,7.4,0,2.6,-.2,4.7]]),
   ('i_ceiling', None, [[-.2,7.4,2.05,2.6,-.2,4.7]]),
  ], info={
   'i_tv': ('TV', 'Your own TV (about 55"), fixed to the oak panel with anchors for AAC block; cables run inside the panel.', 'Телевизор', 'Вашият телевизор (ок. 55"), монтиран на дъбовата облицовка с анкери за газобетон; кабелите минават в облицовката.'),
@@ -114,6 +117,8 @@ def click_data(key):
     for cid, term, boxes in c['items']:
         if cid.startswith('i_'):
             t = c['info'][cid]; rec = dict(en=[t[0], t[1], '', ''], bg=[t[2], t[3], '', ''], photo='', url='')
+        elif cid in VIRTUAL[key]:
+            en, bg = VIRTUAL[key][cid]; rec = dict(en=list(en), bg=list(bg), photo='', url='')
         else:
             en, bg = cd[cid][0], cd[cid][1]
             url = next((u for r, u in rows if term and term in r), '')
@@ -361,7 +366,7 @@ import json
 # default. A choice recolours its part of the 3D scene (rule: hex = materials of that colour, maps = textures, recoloured
 # keeping their grain, box = the item's click boxes) and moves the running total (price difference + the 15% reserve).
 RULES = {
- 'room': {'up_floor': {'maps': ['floorTex', 'veneerTex']}, 'k_front': {'hex': [0x3a3b3d]}, 'k_F235': {'maps': ['stoneTex']},
+ 'room': {'up_floor': {'maps': ['floorTex']}, 'k_front': {'hex': [0x3a3b3d]}, 'k_F235': {'maps': ['stoneTex']},
           'k_sink2': {'hex': [0x090909, 0x1b1b1b, 0x0e0e0e]}, 'up_sofa': {'hex': [0x4a4846]}, 'f_bench': {'hex': [0x141414]},
           'up_table': {}, 'f_rug': {'maps': ['rugTex']}, 'up_gateleg': {'box': 1}, 'f_chair': {'hex': [0x1c1c1c]},
           't_curtain': {'hex': [0xdcdbd7]}, 'up_pendant': {'hex': [0x121212]}, 'up_spot': {'hex': [0xf4f4f2]},
@@ -375,17 +380,19 @@ TOTALS = {'room': 18883, 'bath': 9666}
 # Viewer-only items: not on the board, only in the Options panel (base = what the plan has now).
 VIRTUAL = {'room': {
     'v_paint': (['Wall paint', 'White paint (in the labour line)', '120', ''], ['Боя за стените', 'Бяла боя (в реда за труд)', '120', '']),
-    'v_tvwall': (['TV wall finish', 'Same oak boards as the floor (in the floor line)', '250', ''], ['Стената с телевизора', 'Същите дъбови дъски като пода (в реда за пода)', '250', '']),
+    'v_tvwall': (['TV wall finish', 'Today\'s dark oak boards, same as today\'s floor (priced in the floor line); change it here on its own', '250', ''], ['Стената с телевизора', 'Сегашните тъмни дъбови дъски като днешния под (цената е в реда за пода); сменя се тук отделно', '250', '']),
+    'v_splash': (['Splashback', 'Same stone as the worktop (in the worktop line). The worktop prices include their matching splashback, so a different one here is on top of that', '0', ''], ['Гръб на кухнята', 'Същият камък като плота (в реда за плота). Цените на плотовете включват съответния гръб, затова друг гръб тук е допълнително', '0', '']),
     'v_wallunits': (['Kitchen wall storage', 'None: open wall left of the hood', '0', ''], ['Горни шкафове / рафтове', 'Няма: открита стена вляво от аспиратора', '0', ''])}, 'bath': {}}
 # Style tags of the current picks (the Options panel can filter by style; presets pick by style and price level).
 BASE_STYLE = {'room': ['modern'], 'bath': ['modern', 'sauna']}
 STYLES = [('modern', 'Modern dark', 'Модерно тъмно'), ('m_warm', 'Modern warm', 'Модерно топло'), ('m_contrast', 'Modern contrast', 'Модерно контрастно'), ('m_noir', 'Modern noir', 'Модерно черно'),
-          ('m_concrete', 'Modern concrete', 'Модерно бетон'), ('minimal', 'Minimal light', 'Минимализъм, светло'), ('cozy', 'Cozy warm', 'Уютно, топло'), ('sauna', 'Sauna / spa', 'Сауна / спа')]
+          ('m_concrete', 'Modern concrete', 'Модерно бетон'),
+          ('m_steel', 'Smoked oak & steel', 'Опушен дъб и стомана'), ('m_green', 'Forest green & oak', 'Горско зелено и дъб'), ('m_mocha', 'Mocha tonal', 'Мока в тон'), ('m_trav', 'Travertine & graphite', 'Травертин и графит'), ('minimal', 'Minimal light', 'Минимализъм, светло'), ('cozy', 'Cozy warm', 'Уютно, топло'), ('sauna', 'Sauna / spa', 'Сауна / спа')]
 TAGS = ['modern', 'minimal', 'cozy', 'sauna']   # style tags the options carry (filter tabs); m_* are modern looks built from them
 TIERS = ['budget', 'mid', 'premium']
 FINPREF = {'modern': ['black'], 'minimal': ['black', 'steel', 'white', 'chrome'], 'cozy': ['brass', 'black'], 'sauna': ['black', 'brass']}
 HIDDEN = {'a_dish', 'a_fridge2', 'b_membrane.jpg', 'b_heat2.png'}
-GROUPS = {'room': [('kitchen', 'Kitchen', 'Кухня', ('k_', 'a_', 'v_wallunits')), ('surf', 'Floor and walls', 'Под и стени', ('up_floor', 'm_skirting', 'v_paint', 'v_tvwall')),
+GROUPS = {'room': [('kitchen', 'Kitchen', 'Кухня', ('k_', 'a_', 'v_splash', 'v_wallunits')), ('surf', 'Floor and walls', 'Под и стени', ('up_floor', 'm_skirting', 'v_paint', 'v_tvwall')),
                    ('light', 'Light, switches, AC', 'Осветление, ключове, климатик', ('m_', 'up_spot', 'up_pendant')), ('living', 'Living and textiles', 'Дневна и текстил', ('up_', 'f_', 't_'))],
           'bath': [('surf', 'Tiles, ceiling, light', 'Плочки, таван, светлина', ('b_wood', 'b_black', 'b_ceil', 'b_spot', 'b_led', 'b_membrane', 'b_heat')),
                    ('wet', 'Bath and shower', 'Вана и душ', ('b_bath', 'b_shower')), ('basin', 'Basin, mirror, toilet', 'Мивка, огледало, тоалетна', ('b_wc', 'b_vanity', 'b_basinmix', 'b_mirror')),
@@ -397,7 +404,7 @@ def group_of(key, cid):
     return GROUPS[key][-1][0]
 
 # Colours of today's picks, for the swatch strips on the preset cards (the options carry their own colour).
-BASE_COLOR = {'up_floor': '#3b302a', 'k_front': '#3a3b3c', 'k_F235': '#1f1f1f', 'v_paint': '#f3f1ec', 'v_tvwall': '#3b302a', 'up_sofa': '#4a4a4e', 'k_tap': '#1b1b1b',
+BASE_COLOR = {'up_floor': '#3b302a', 'k_front': '#3a3b3c', 'k_F235': '#1f1f1f', 'v_paint': '#f3f1ec', 'v_tvwall': '#3b302a', 'v_splash': '#1f1f1f', 'up_sofa': '#4a4a4e', 'k_tap': '#1b1b1b',
               'b_wood.jpg': '#4e3a2a', 'b_black.jpg': '#2a2a2b', 'b_ceil.png': '#8a5a3a', 'b_vanity2.jpg': '#1f1f1f', 'b_shower.jpg': '#1c1c1c', 'b_basinmix.jpg': '#1e1e1e'}
 
 def style_names(key):
@@ -706,6 +713,11 @@ v_tvwall:(S,s,col)=>{const r=tsel('v_tvwall'),c=col||0xdedbd5;let T=null;
  if(r)T=slabTex(r,1024,1024,s.slats?(g,W,H)=>{const n=Math.round(2.16/s.slats);g.fillStyle='rgba(8,6,5,.85)';for(let k=0;k<n;k++)g.fillRect(k*W/n,0,Math.max(3,W/n*.18),H);}:null);
  else if(s.slats)T=VH.tex(1024,1024,(g,W,H)=>{const n=Math.round(2.16/s.slats);g.fillStyle=rgbS(c);g.fillRect(0,0,W,H);for(let k=0;k<n;k++){g.fillStyle=`rgba(255,255,255,${Math.random()*.08})`;g.fillRect(k*W/n,0,W/n,H);g.fillStyle='rgba(8,6,5,.85)';g.fillRect(k*W/n,0,Math.max(3,W/n*.18),H);}});
  S.children.forEach(o=>{if(!o.isMesh||!o.material.map||o.material.map.image!==veneerTex.image)return;const m=o.material.clone();if(T){m.map=T;m.color.setHex(0xffffff);}else{m.map=null;m.color.setHex(c);}m.roughness=s.gloss?.3:.8;o.material=m;VH.keep(o);});},
+v_splash:(S,s,col)=>{const r=tsel('v_splash');let T=null,sx=1,sy=1;
+ if(r){const e=r.e;({T,sx,sy}=layTex(r,e.w,e.h,e.lay||'stack',1.2,1024,s.grout?VH.c(s.grout):0x8a8680,e.w<1?.002:0));}
+ S.children.forEach(o=>{const g=o.geometry&&o.geometry.parameters,p=o.position;if(!o.isMesh||!g||!o.material.map||!(p.y>1.0&&p.y<1.6&&(p.x<.04||p.z>4.43)&&g.height*o.scale.y>.3&&g.height*o.scale.y<.9&&Math.max(g.width,g.depth)>1.2))return;
+  const m=VH.M(T?0xffffff:(col||0x1f1f1f),{roughness:s.gloss?.18:s.metal?.35:.6,metalness:s.metal?.8:0});if(s.wood&&!T)woodify(m);if(T){const t=T.clone();t.needsUpdate=true;t.repeat.set(Math.max(g.width,g.depth)/sx,g.height/sy);m.map=t;}
+  o.material=m;VH.keep(o);});},
 v_wallunits:(S,s,col)=>{const z1=4.47,x0=.02,x1=s.w?x0+s.w:.98,c=col||0x3a3b3d,mt=VH.M(c,{roughness:.6}),bl=VH.M(0x111111,{roughness:.35,metalness:.4});
  if(s.kind==='cab'){const y0=1.50,y1=Math.min(2.22,hc(z1)-.08),d=s.d||.37,n=Math.max(1,Math.round((x1-x0)/.4));VH.keep(VH.box(S,x0,x1,y0,y1,z1-d,z1,VH.M(VH.mul(c,.8),{roughness:.7})));
   for(let k=0;k<n;k++){const a=x0+(x1-x0)*k/n+.002,b=x0+(x1-x0)*(k+1)/n-.002;VH.keep(VH.box(S,a,b,y0+.002,y1-.002,z1-d-.018,z1-d,mt,false));
@@ -808,7 +820,7 @@ function DECOR(S){const Mt=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({
 # Real product photos for the bathroom wall and floor tiles (cropped to the tile face), embedded as data URLs because a
 # page opened from disk may not put local image files into WebGL. Index 0 = current pick, then the alternatives in order.
 # How each surface item is laid from its photo: kind, default tile size (m) and layout.
-SURF = {'room': {'up_floor': ('plank', 'hr'), 'k_F235': ('slab', ''), 'k_front': ('slab', ''), 'f_rug': ('slab', ''), 'v_tvwall': ('slab', ''), 'f_frame': ('art', '')},
+SURF = {'room': {'up_floor': ('plank', 'hr'), 'k_F235': ('slab', ''), 'k_front': ('slab', ''), 'f_rug': ('slab', ''), 'v_tvwall': ('slab', ''), 'v_splash': ('tile', ''), 'f_frame': ('art', '')},
         'bath': {'b_wood.jpg': ('tile', ''), 'b_black.jpg': ('tile', 'stack'), 'b_ceil.png': ('plank', 'v3')}}
 def tile_size(txt):
     m = re.search(r'(\d+(?:[.,]\d+)?)\s*[x×х]\s*(\d+(?:[.,]\d+)?)\s*(cm|см)?', txt or '')
@@ -836,7 +848,7 @@ def tex_images(key):
         rows = [dict(photo=cid if key == 'bath' and cid != 'b_ceil.png' else '', product_en=base_txt, look='', color_hex='', tex='')] + alts.get(cid, [])
         lst = []
         for a in rows:
-            ph = a.get('tex') or (a.get('photo', '') if kind in ('tile', 'art') else '')
+            ph = a.get('tex') or (a.get('photo', '') if kind in ('tile', 'art') and cid != 'v_splash' else '')
             if not ph or not os.path.exists(os.path.join(here, 'photos', ph)): lst.append(''); continue
             im = Image.open(os.path.join(here, 'photos', ph)).convert('RGB')
             # shop photo on white: crop to the product; skip photos that are still mostly background (angled shots)
@@ -848,7 +860,9 @@ def tex_images(key):
             if kind == 'tile':
                 tw, th = sz or ((.2, 1.2) if 'wood' in look else (.6, .6))
                 wood = 'wood' in look or 'oak' in look or 'plank' in look or max(tw, th) / min(tw, th) >= 4
-                if cid == 'b_wood.jpg':   # walls: long tiles vertical; small ones horizontal in a brick bond
+                if cid == 'v_splash':   # kitchen splashback: tiles vertical in a stack bond; panels without a size as one big sheet
+                    tw, th, lay = (min(sz), max(sz), 'stack') if sz else (1.2, .64, 'stack')
+                elif cid == 'b_wood.jpg':   # walls: long tiles vertical; small ones horizontal in a brick bond
                     if wood or min(tw, th) >= .3: tw, th, lay = min(tw, th), max(tw, th), 'v3' if wood else 'stack'
                     else: tw, th, lay = max(tw, th), min(tw, th), 'h2'
                 else:
