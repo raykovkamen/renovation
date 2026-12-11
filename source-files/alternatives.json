@@ -6771,7 +6771,8 @@
     "photo": "alt/f_chair_8.jpg",
     "shape": {
      "frame": "#d9b98e",
-     "soft": 0
+     "soft": 0,
+     "wood": 1
     }
    },
    {
@@ -6794,7 +6795,8 @@
     "photo": "alt/f_chair_9.jpg",
     "shape": {
      "frame": "#efeeea",
-     "soft": 0
+     "soft": 0,
+     "wood": 1
     }
    },
    {
@@ -6818,7 +6820,8 @@
     "photo": "alt/f_chair_10.jpg",
     "shape": {
      "frame": "#4e3424",
-     "soft": 0
+     "soft": 0,
+     "wood": 1
     }
    },
    {
@@ -6841,7 +6844,8 @@
     "photo": "alt/f_chair_11.jpg",
     "shape": {
      "frame": "#d8bf94",
-     "soft": 0
+     "soft": 0,
+     "wood": 1
     }
    },
    {
@@ -6865,7 +6869,8 @@
     "photo": "alt/f_chair_12.jpg",
     "shape": {
      "frame": "#a07850",
-     "soft": 0
+     "soft": 0,
+     "wood": 1
     }
    },
    {
@@ -7891,7 +7896,9 @@
     "note_en": "Folds flat and is stored away; 67 × 67 is tight for 4; €43 cheaper",
     "note_bg": "Сгъва се на плоско и се прибира; 67 × 67 е тясно за 4; с €43 по-евтина",
     "photo": "alt/up_gateleg_1.jpg",
-    "shape": {}
+    "shape": {
+     "t": "fold"
+    }
    },
    {
     "name_en": "Wall cabinet with fold-down table",
@@ -7911,7 +7918,10 @@
     "note_en": "Seats 4 open; closed depth not stated (looks ~20–25 cm); must hang on a solid wall, not the AAC one; €128 more",
     "note_bg": "Отворена за 4; дълбочината затворена не е посочена (изглежда ~20–25 см); иска здрава стена, не газобетонната; с €128 по-скъпа",
     "photo": "alt/up_gateleg_2.jpg",
-    "shape": {}
+    "shape": {
+     "t": "cab",
+     "wood": 1
+    }
    },
    {
     "name_en": "Gateleg table, white",
@@ -7952,7 +7962,10 @@
     "note_en": "Legs fold flat (9 cm) to lean against a wall; seats 4; €179 more",
     "note_bg": "Краката се сгъват на плоско (9 см) и се подпира на стена; за 4 души; с €179 по-скъпа",
     "photo": "alt/up_gateleg_4.jpg",
-    "shape": {}
+    "shape": {
+     "t": "fold",
+     "wood": 1
+    }
    },
    {
     "name_en": "Wall-mounted drop-leaf table, white",
@@ -7972,7 +7985,9 @@
     "note_en": "Folds almost flat to the wall (smaller than the current 23 cm), seats 2; needs a solid wall – not the AAC east wall",
     "note_bg": "Сгъва се почти плоско до стената (по-малко от сегашните 23 см), за 2-ма; иска здрава стена – не източната от газобетон",
     "photo": "alt/up_gateleg_5.jpg",
-    "shape": {}
+    "shape": {
+     "t": "drop"
+    }
    },
    {
     "name_en": "Gateleg table, warm oak",
@@ -8033,7 +8048,9 @@
     "note_en": "Stands as a 45 cm deep console and opens to a round Ø 90 table for 4; 22 cm deeper than now when closed; 1 in stock",
     "note_bg": "Стои като конзола 45 см и се разгъва в кръгла маса Ø 90 за 4-ма; сгъната е с 22 см по-дълбока; 1 бр. наличен",
     "photo": "alt/up_gateleg_8.jpg",
-    "shape": {}
+    "shape": {
+     "t": "half"
+    }
    },
    {
     "name_en": "Half-moon folding table, walnut tone",
@@ -8054,7 +8071,10 @@
     "note_en": "Same as the white Jubi in dark ash veneer; 45 cm deep closed; 1 in stock",
     "note_bg": "Като бялата Jubi, в тъмен ясен; сгъната 45 см; 1 бр. наличен",
     "photo": "alt/up_gateleg_9.jpg",
-    "shape": {}
+    "shape": {
+     "t": "half",
+     "wood": 1
+    }
    }
   ],
   "v_paint": [

@@ -320,7 +320,7 @@ button.on{background:#e2622f;border-color:#e2622f}
 #var .vtot small{display:block;color:#a3a39e;font-size:11px;letter-spacing:.03em}#var .vtot b{font-size:22px;color:#fff;font-weight:700}#var .vtot span{font-size:12.5px;margin-left:6px;color:#a3a39e}#var .vtot span.up{color:#f0a37f}#var .vtot span.dn{color:#8fd19e}
 #var .vr{display:inline-block;margin:0;padding:5px 11px;font-size:12px;white-space:nowrap;border-color:rgba(255,255,255,.2)}
 #var h4{margin:18px 0 2px;font-size:11.5px;color:#8e8e89;letter-spacing:.1em;font-weight:600}#var .vsub{margin:2px 0 8px;font-size:12px;color:#8e8e89}
-#var .pcs{display:grid;gap:8px}#var .pc{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:12px;padding:9px 10px}#var .pc.on{border-color:rgba(226,98,47,.6);background:rgba(226,98,47,.07)}
+#var h5{margin:10px 0 6px;font-size:12px;font-weight:600;color:#d8d8d3}#var .pcs{display:grid;gap:8px}#var .pc{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);border-radius:12px;padding:9px 10px}#var .pc.on{border-color:rgba(226,98,47,.6);background:rgba(226,98,47,.07)}
 #var .pch{display:flex;align-items:baseline;justify-content:space-between;gap:6px}#var .pch b{font-size:14px}#var .pch small{color:#8e8e89;font-size:11px}
 #var .pd{margin:3px 0 0;font-size:11.5px;line-height:1.35;color:#a3a39e}#var .sw{display:flex;gap:3px;margin:7px 0 8px}#var .sw i{flex:1;height:18px;border-radius:5px;border:1px solid rgba(255,255,255,.12);background:#333}
 #var .pt{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#var .pb{display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 4px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}#var .pb:hover{background:rgba(255,255,255,.1)}
@@ -379,7 +379,9 @@ VIRTUAL = {'room': {
     'v_wallunits': (['Kitchen wall storage', 'None: open wall left of the hood', '0', ''], ['Горни шкафове / рафтове', 'Няма: открита стена вляво от аспиратора', '0', ''])}, 'bath': {}}
 # Style tags of the current picks (the Options panel can filter by style; presets pick by style and price level).
 BASE_STYLE = {'room': ['modern'], 'bath': ['modern', 'sauna']}
-STYLES = [('modern', 'Modern dark', 'Модерно тъмно'), ('minimal', 'Minimal light', 'Минимализъм, светло'), ('cozy', 'Cozy warm', 'Уютно, топло'), ('sauna', 'Sauna / spa', 'Сауна / спа')]
+STYLES = [('modern', 'Modern dark', 'Модерно тъмно'), ('m_warm', 'Modern warm', 'Модерно топло'), ('m_contrast', 'Modern contrast', 'Модерно контрастно'), ('m_noir', 'Modern noir', 'Модерно черно'),
+          ('m_concrete', 'Modern concrete', 'Модерно бетон'), ('minimal', 'Minimal light', 'Минимализъм, светло'), ('cozy', 'Cozy warm', 'Уютно, топло'), ('sauna', 'Sauna / spa', 'Сауна / спа')]
+TAGS = ['modern', 'minimal', 'cozy', 'sauna']   # style tags the options carry (filter tabs); m_* are modern looks built from them
 TIERS = ['budget', 'mid', 'premium']
 FINPREF = {'modern': ['black'], 'minimal': ['black', 'steel', 'white', 'chrome'], 'cozy': ['brass', 'black'], 'sauna': ['black', 'brass']}
 HIDDEN = {'a_dish', 'a_fridge2', 'b_membrane.jpg', 'b_heat2.png'}
@@ -400,7 +402,7 @@ BASE_COLOR = {'up_floor': '#3b302a', 'k_front': '#3a3b3c', 'k_F235': '#1f1f1f', 
 
 def style_names(key):
     # style labels for the panel; presets.json can rename a style for one room (the main room's 'sauna' is Japandi)
-    names = {'modern': ['Modern dark', 'Модерно тъмно'], 'minimal': ['Minimal', 'Минимализъм'], 'cozy': ['Cozy warm', 'Уютно'], 'sauna': ['Sauna / spa', 'Сауна / спа']}
+    names = {st: [en, bg] for st, en, bg in STYLES}; names.update({'modern': ['Modern dark', 'Модерно тъмно'], 'minimal': ['Minimal', 'Минимализъм'], 'cozy': ['Cozy warm', 'Уютно'], 'sauna': ['Sauna / spa', 'Сауна / спа']})
     pj = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'presets.json')
     if os.path.exists(pj):
         for st, v in json.load(open(pj, encoding='utf-8')).get(key, {}).items():
@@ -435,7 +437,7 @@ def presets(vd, key=None):
                 for V in vd:
                     if V['id'] in HIDDEN: continue
                     cands = [(0, V['price'], V['st'], V['tier'], '')] + [(k + 1, a['price'], a['st'], a['tier'], a['fin']) for k, a in enumerate(V['alts'])]
-                    c = [x for x in cands if st in x[2]]
+                    c = [x for x in cands if (st if st in TAGS else 'modern') in x[2]]
                     if not c: continue
                     def score(x):
                         td = abs(TIERS.index(x[3]) - TIERS.index(lv)) if x[3] in TIERS else 1
@@ -630,13 +632,27 @@ m_ac:(S,s)=>{VH.rm(S,o=>{const p=o.position;return p.x>4.7&&p.x<5.0&&p.y>1.9&&p.
  VH.box(S,x0+(s.round?d/2:0),x1,y0,y1,z0,z1,bd);if(s.round){const c=new THREE.Mesh(new THREE.CylinderGeometry(d/2,d/2,w,32,1,false,0,Math.PI),bd);c.rotation.x=Math.PI/2;c.rotation.z=Math.PI/2;c.position.set(x0+d/2,(y0+y1)/2,3.395);c.scale.set(1,1,h/d);S.add(c);}
  if(s.front)VH.keep(VH.box(S,x0-.004,x0+.002,y0+.07,y1-.01,z0+.01,z1-.01,VH.M(VH.c(s.front),{roughness:.3}),false));
  VH.keep(VH.box(S,x0+.01,x0+.05,y0-.002,y0+.004,z0+.06,z1-.06,VH.M(0x3a3a3a),false));if(s.led)VH.keep(VH.box(S,x0-.005,x0,y0+.04,y0+.05,z1-.12,z1-.08,new THREE.MeshBasicMaterial({color:0x6fd0ff}),false));},
+up_gateleg:(S,s,col)=>{if(!s.t)return;const open=S.children.some(o=>o.isMesh&&Math.abs(o.position.y-.73)<.006&&Math.abs(o.position.x-6)<.01&&Math.abs(o.position.z-2.455)<.01);
+ VH.rm(S,o=>{const p=o.position,h=VH.hx(o);return(h===0x161616||h===0x111111)&&p.x>5.25&&p.x<6.75&&p.z>2.0&&p.z<2.86&&p.y<.8;});
+ const m=VH.M(col||0x161616,{roughness:.45});if(s.wood)woodify(m);const dk=VH.M(VH.mul(col||0x161616,.75),{roughness:.5});if(s.wood)woodify(dk);
+ const B=(x0,x1,y0,y1,z0,z1,mm)=>VH.keep(VH.box(S,x0,x1,y0,y1,z0,z1,mm||m)),leg=(x,z,y1,t)=>B(x-t,x+t,0,y1,z-t,z+t,s.wood?m:VH.M(0x161616,{roughness:.4,metalness:.3}));
+ const cyl=(r,y0,y1,cx,cz,half)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,y1-y0,48,1,false,half?Math.PI/2:0,half?Math.PI:Math.PI*2),m);o.position.set(cx,(y0+y1)/2,cz);o.castShadow=true;o.receiveShadow=true;S.add(o);VH.keep(o);};
+ if(s.t==='fold'){if(open){B(5.4,6.6,.72,.745,2.13,2.83);[[5.45,2.18],[6.55,2.18],[5.45,2.78],[6.55,2.78]].forEach(([x,z])=>leg(x,z,.72,s.wood?.02:.012));}
+  else{B(5.45,6.55,.06,.80,2.79,2.815);leg(5.55,2.825,.78,.01);leg(6.45,2.825,.78,.01);}}
+ else if(s.t==='cab'){const z0=2.68,t=1.17;B(5.6,6.4,.30,.32,z0,2.84,dk);B(5.6,6.4,t-.02,t,z0,2.84,dk);B(5.6,5.62,.30,t,z0,2.84,dk);B(6.38,6.4,.30,t,z0,2.84,dk);B(5.62,6.38,.32,t-.02,2.825,2.84,dk);
+  B(5.62,6.38,.95,.965,2.70,2.825,dk);if(open){B(5.6,6.4,.72,.745,1.98,z0);leg(6.0,2.02,.72,.015);}else B(5.6,6.4,.32,t-.02,z0-.02,z0,m);}
+ else if(s.t==='drop'){B(5.5,6.5,.70,.745,2.79,2.84,dk);if(open){B(5.5,6.5,.72,.745,2.19,2.84);[5.65,6.35].forEach(x=>{B(x-.012,x+.012,.45,.72,2.80,2.84,dk);const b=B(x-.012,x+.012,.45,.72,2.55,2.80,dk);b.scale.y=.3;b.position.y=.62;});}
+  else B(5.5,6.5,.12,.70,2.765,2.79);}
+ else if(s.t==='half'){if(open){cyl(.46,.72,.745,6.0,2.38);cyl(.05,0,.72,6.0,2.38);cyl(.22,0,.025,6.0,2.38);}
+  else{cyl(.42,.72,.745,6.0,2.84,true);cyl(.42,.745,.77,6.0,2.84,true);[[5.72,2.80],[6.28,2.80],[5.85,2.6],[6.15,2.6]].forEach(([x,z])=>leg(x,z,.72,s.wood?.018:.012));}}},
 f_chair:(S,s,col)=>{const stack=S.children.some(o=>o.isMesh&&VH.hx(o)===0x1c1c1c&&o.position.x>6.98&&Math.abs(o.position.y-.41)<.01);VH.rm(S,o=>VH.hx(o)===0x1c1c1c&&o.position.x>4.7);
  const seat=VH.M(0x1c1c1c,{roughness:s.soft?1:.6}),fr=VH.keep,frm=VH.M(VH.c(s.frame),{roughness:.4,metalness:.3});
  if(stack){const th=s.soft?.055:.035;for(let i=0;i<4;i++){const x1=7.17-th*i,x0=x1-th+.005;VH.box(S,x0,x1,.06,.82,2.05,2.5,seat);fr(VH.box(S,x0-.002,x1+.002,0,.86,2.06,2.08,frm));fr(VH.box(S,x0-.002,x1+.002,0,.86,2.47,2.49,frm));}return;}
- const chair=(cx,cz,bx,bz)=>{[[-.18,-.18],[.18,-.18],[-.18,.18],[.18,.18]].forEach(([dx,dz])=>fr(VH.box(S,cx+dx-.012,cx+dx+.012,0,.44,cz+dz-.012,cz+dz+.012,frm)));
+ const lt=s.wood?.017:.012,chair=(cx,cz,bx,bz)=>{[[-.18,-.18],[.18,-.18],[-.18,.18],[.18,.18]].forEach(([dx,dz])=>fr(VH.box(S,cx+dx-lt,cx+dx+lt,0,.44,cz+dz-lt,cz+dz+lt,frm)));
   VH.box(S,cx-.2,cx+.2,.44,.44+(s.soft?.06:.02),cz-.2,cz+.2,seat);const y0=s.low?.62:.5,y1=s.low?.84:.86,bt=s.soft?.05:.02;
-  if(bz){fr(VH.box(S,cx-.19,cx-.17,.44,.86,cz+bz*.19-.01,cz+bz*.19+.01,frm));fr(VH.box(S,cx+.17,cx+.19,.44,.86,cz+bz*.19-.01,cz+bz*.19+.01,frm));VH.box(S,cx-.18,cx+.18,y0,y1,cz+bz*.19-bt/2,cz+bz*.19+bt/2,seat);}
-  else{fr(VH.box(S,cx+bx*.19-.01,cx+bx*.19+.01,.44,.86,cz-.19,cz-.17,frm));fr(VH.box(S,cx+bx*.19-.01,cx+bx*.19+.01,.44,.86,cz+.17,cz+.19,frm));VH.box(S,cx+bx*.19-bt/2,cx+bx*.19+bt/2,y0,y1,cz-.18,cz+.18,seat);}};
+  const ux=bz?0:bx*.19,uz=bz?bz*.19:0,post=(o)=>fr(bz?VH.box(S,cx+o-.01,cx+o+.01,.44,.86,cz+uz-.01,cz+uz+.01,frm):VH.box(S,cx+ux-.01,cx+ux+.01,.44,.86,cz+o-.01,cz+o+.01,frm));post(-.18);post(.18);
+  const pan=(a,b)=>bz?VH.box(S,cx-.18,cx+.18,a,b,cz+uz-bt/2,cz+uz+bt/2,seat):VH.box(S,cx+ux-bt/2,cx+ux+bt/2,a,b,cz-.18,cz+.18,seat);
+  if(s.wood){pan(.58,.63);pan(.70,.75);pan(.80,.86);}else pan(y0,y1);};
  chair(5.05,2.455,-1,0);chair(6.95,2.455,1,0);chair(5.65,1.84,0,-1);chair(6.35,1.86,0,-1);},
 t_curtain:(S,s,col)=>{const m=new THREE.MeshStandardMaterial({color:col||0xdcdbd7,roughness:1,transparent:!!s.sheer,opacity:s.sheer||1});
  S.children.forEach(o=>{if(!o.isMesh||VH.hx(o)!==0xdcdbd7)return;o.material=m;VH.keep(o);if(s.heavy){const p=o.geometry.parameters;if(p.width<p.depth)o.scale.x=1.7;else o.scale.z=1.7;}});},
@@ -965,9 +981,11 @@ let vopen=null,overVar=false;
 function varPanel(){const P=document.getElementById('var');if(!varOpen){P.style.display='none';return;}const d=varTotal(),dt=Math.round(d*1.15),n=VARS.reduce((s,V)=>s+V.alts.length,0);
  const SWI={room:['up_floor','k_front','k_F235','v_paint','v_tvwall','up_sofa','k_tap'],bath:['b_wood.jpg','b_black.jpg','b_ceil.png','b_vanity2.jpg','b_shower.jpg','b_basinmix.jpg']}['__KEY__']||[];
  const sw=Pp=>SWI.map(id=>{const V=VARS.find(v=>v.id===id);if(!V)return '';const k=Pp.picks[id]|0,a=k?V.alts[k-1]:V.base;return `<i title="${V.base[L][0]}: ${k?a['lab_'+L]:(L==='bg'?'сегашният':'current')}" style="${a.color?'background:'+a.color:a.photo?`background:#fff url(../source-files/photos/${a.photo}) center/cover`:''}"></i>`;}).join('');
- const pg='<div class="pcs">'+Object.keys(STN).map(st=>{const ks=['budget','mid','premium'].map(lv=>PRESETS.findIndex(x=>x.st===st&&x.lv===lv)),on=ks.find(k=>presetOn(PRESETS[k])),shown=PRESETS[on!==undefined?on:ks[1]];
-  return `<div class="pc${on!==undefined?' on':''}"><div class="pch"><b>${tl(STN[st])}</b>${st==='modern'?`<small>${L==='bg'?'сегашният план = Среден':'current plan = Mid'}</small>`:''}</div>${PRESETS[ks[1]].d?`<p class="pd">${tl(PRESETS[ks[1]].d)}</p>`:''}<div class="sw">${sw(shown)}</div><div class="pt">`+ks.map((k,j)=>`<button class="pb${k===on?' on':''}" data-p="${k}"><span>${tl(LVN[['budget','mid','premium'][j]])}</span><b>${vfmt(presetTotal(PRESETS[k]))}</b></button>`).join('')+'</div></div>';}).join('')+'</div>';
- const tabs=`<div class="vst">${['',...Object.keys(STN)].map(st=>`<button class="${vstyle===st?'on':''}" data-s="${st}">${st?tl(STN[st]):(L==='bg'?'Всички':'All')}</button>`).join('')}<button class="vfo${vfonly?' on':''}">★ ${L==='bg'?'Само любими':'Favourites only'}</button></div>`;
+ const card=st=>{const ks=['budget','mid','premium'].map(lv=>PRESETS.findIndex(x=>x.st===st&&x.lv===lv)),on=ks.find(k=>presetOn(PRESETS[k])),shown=PRESETS[on!==undefined?on:ks[1]];
+  return `<div class="pc${on!==undefined?' on':''}"><div class="pch"><b>${tl(STN[st])}</b>${st==='modern'?`<small>${L==='bg'?'сегашният план = Среден':'current plan = Mid'}</small>`:''}</div>${PRESETS[ks[1]].d?`<p class="pd">${tl(PRESETS[ks[1]].d)}</p>`:''}<div class="sw">${sw(shown)}</div><div class="pt">`+ks.map((k,j)=>`<button class="pb${k===on?' on':''}" data-p="${k}"><span>${tl(LVN[['budget','mid','premium'][j]])}</span><b>${vfmt(presetTotal(PRESETS[k]))}</b></button>`).join('')+'</div></div>';};
+ const sts=[...new Set(PRESETS.map(p=>p.st))],modS=sts.filter(st=>st==='modern'||st.startsWith('m_')),othS=sts.filter(st=>!modS.includes(st));
+ const pg=`<h5>${L==='bg'?'Модерни':'Modern'}</h5><div class="pcs">${modS.map(card).join('')}</div>`+(othS.length?`<h5>${L==='bg'?'Други стилове':'Other styles'}</h5><div class="pcs">${othS.map(card).join('')}</div>`:'');
+ const tabs=`<div class="vst">${['','modern','minimal','cozy','sauna'].map(st=>`<button class="${vstyle===st?'on':''}" data-s="${st}">${st?tl(STN[st]):(L==='bg'?'Всички':'All')}</button>`).join('')}<button class="vfo${vfonly?' on':''}">★ ${L==='bg'?'Само любими':'Favourites only'}</button></div>`;
  let g0='';const items=VARS.map(V=>{const h=V.g!==g0?`<h4>${tl(GRN[V.g])}</h4>`:'';g0=V.g;const i=vsel[V.id]|0,a=i?V.alts[i-1]:null,op=vopen===V.id;return h+`<div class="vi"><button class="vih${op?' op':''}" data-o="${V.id}"><span class="vn">${V.base[L][0]}<small>${a?`<b>${a['lab_'+L]}</b> · ${(a.price>=V.price?'+':'')+vfmt(a.price-V.price)}`:(L==='bg'?'сегашният':'current')}</small></span><em>${favs(V).length?`<i class="fc">★${favs(V).length}</i>`:''}${V.alts.length+1} ${op?'▾':'▸'}</em></button>${op?varChips(V,false):''}</div>`;}).join('');
  P.innerHTML=`<div class="vhd"><div class="vtop"><b>${L==='bg'?'Варианти':'Options'} <span>${n} ${L==='bg'?'алтернативи':'alternatives'}</span></b><button class="x">×</button></div>
  <div class="vtot"><div><small>${L==='bg'?'Общо с 15% резерв':'Total incl. 15% reserve'}</small><b>${vfmt(VT0+dt)}</b> <span class="${dt>0?'up':dt<0?'dn':''}">${dt?((dt>0?'+':'')+vfmt(dt)):(L==='bg'?'сегашният план':'current plan')}</span></div>${Object.keys(vsel).length?`<button class="vr">↺ ${L==='bg'?'Сегашният план':'Back to plan'}</button>`:''}</div></div>
