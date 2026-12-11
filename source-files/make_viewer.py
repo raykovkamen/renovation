@@ -1073,12 +1073,12 @@ PLACEHOLDERS = [
   'Склад: бойлер, пералня, гардероб', 'Под банята на плана: тук отиват бойлерът, пералнята и гардеробът (не са в бюджета). Засега само обем, размерът е приблизителен.', [[2.2, 4.67, 0, 2.16, 2.11, 4.25]]),
  ('Storage', 'Placeholder, door from outside. The house plan is not to scale, so its size is approximate.',
   'Склад', 'Засега само обем, вход отвън. Планът на къщата не е в мащаб, затова размерът е приблизителен.', [[4.77, 7.19, 0, 2.16, 0, 4.25]]),
- ('Bedroom', 'Placeholder: not designed yet. Size approximate (about 5.0 × 4.0 m).',
-  'Спалня', 'Засега само обем, не е проектирана. Размерът е приблизителен (ок. 5,0 × 4,0 м).', [[2.2, 7.19, 0, 2.16, 4.35, HL]]),
+ ('Bedroom', 'Placeholder: not designed yet. Size approximate (about 4.0 × 4.0 m).',
+  'Спалня', 'Засега само обем, не е проектирана. Размерът е приблизителен (ок. 4,0 × 4,0 м).', [[2.2, 6.19, 0, 2.16, 4.35, HL]]),
  ('Open terrace', 'Open, roofed space at the top of the outside stair, with a railing and no outer walls; door into the second living room. Size approximate.',
   'Открита тераса', 'Открито пространство под покрива на върха на външната стълба, с парапет и без външни стени; врата към втората всекидневна. Размерът е приблизителен.', [[-.12, 2.08, U, U + 2.5, 5.9, HL + 1.1]]),
- ('Second living room', 'Behind the main room’s door, next to the kitchen. L-shaped, reaching back to the west wall, where it has a window. About 25 m² as drawn (you estimated 20–25). Placeholder.',
-  'Втора всекидневна', 'Зад вратата на основното помещение, до кухнята. Г-образна, стига до западната стена, където има прозорец. Ок. 25 м² както е начертана (по ваша преценка 20–25). Засега само обем.', [[2.2, 7.19, U, U + 2.4, 4.59, HL], [0, 2.08, U, U + 2.4, 2.95, 5.8]]),
+ ('Second living room', 'Behind the main room’s door, next to the kitchen. L-shaped, reaching back to the west wall, where it has a window. About 21 m²: its outer wall is 1 m in from the main room’s line (the strip beyond is outside). Placeholder.',
+  'Втора всекидневна', 'Зад вратата на основното помещение, до кухнята. Г-образна, стига до западната стена, където има прозорец. Ок. 21 м²: външната ѝ стена е 1 м навътре от линията на основното помещение (ивицата отвъд е навън). Засега само обем.', [[2.2, 6.19, U, U + 2.4, 4.59, HL], [0, 2.08, U, U + 2.4, 2.95, 5.8]]),
 ]
 
 def house_items():
@@ -1101,7 +1101,7 @@ const ROOMX=(function(){__RCODE__
 return {build,stoneTex:typeof stoneTex!=='undefined'?stoneTex:null};})();
 const BATHX=(function(){__BCODE__
 return {build};})();
-const U=2.36,HW=7.19,HL=8.4,HG=2.16,CW=2.08;   // house 7.19 x 8.4 (length a guess), corridor 2.08 wide on both floors
+const U=2.36,HW=7.19,HL=8.4,HG=2.16,CW=2.08,HE=6.19;   // HE: outer wall of the bedroom and the second living room, 1 m in from the main room's line   // house 7.19 x 8.4 (length a guess), corridor 2.08 wide on both floors
 function lbl(t,x,y,z){const c=document.createElement('canvas'),g=c.getContext('2d'),f='600 40px "Segoe UI",system-ui,sans-serif';g.font=f;const w=Math.ceil(g.measureText(t).width)+48;c.width=w;c.height=72;
  if(MIRROR){g.translate(w,0);g.scale(-1,1);}g.fillStyle='rgba(20,20,20,.8)';g.beginPath();if(g.roundRect)g.roundRect(0,0,w,72,18);else g.rect(0,0,w,72);g.fill();
  g.font=f;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,w/2,38);
@@ -1120,35 +1120,35 @@ function build(withCeiling,cut,o){   // o: 0 inside from above, 1 ground floor o
  const win=(ax,c,a,b,ya,yb)=>{const d=.04;P(ax,a,b,ya,ya+.05,c-d,c+d,brn);P(ax,a,b,yb-.05,yb,c-d,c+d,brn);P(ax,a,a+.05,ya,yb,c-d,c+d,brn);P(ax,b-.05,b,ya,yb,c-d,c+d,brn);P(ax,a,b,ya,yb,c-.004,c+.004,gl,false);};
  const door=(ax,c,a,b)=>P(ax,a,b,0,2.0,c-.025,c+.025,brn);
  // ---- ground floor
- box(-.12,HW+.12,-.25,0,-.12,HL+.12,M(0x7d776f),false);
- box(0,CW,0,.004,0,HL,flr,false);box(2.2,HW,0,.004,2.11,HL,flr,false);box(4.77,HW,0,.004,0,2.11,flr,false);
+ {const gm=M(0x7d776f);box(-.12,HW+.12,-.25,0,-.12,4.35,gm,false);box(-.12,HE+.12,-.25,0,4.35,HL+.12,gm,false);}
+ box(0,CW,0,.004,0,HL,flr,false);box(2.2,HW,0,.004,2.11,4.25,flr,false);box(2.2,HE,0,.004,4.25,HL,flr,false);box(4.77,HW,0,.004,0,2.11,flr,false);
  wall('x',-.12,-.005,-.12,HW+.12,0,U,[[2.85,3.67,1.30,1.90],[5.6,6.4,0,2.0]],ext);door('x',-.065,5.6,6.4);         // top: bathroom window, storage door
- wall('x',HL,HL+.12,-.12,HW+.12,0,U,[[.6,1.5,0,2.05],[5.9,7.0,.9,2.1]],ext);door('x',HL+.06,.6,1.5);win('x',HL+.06,5.9,7.0,.9,2.1);   // bottom: entrance, bedroom window
+ wall('x',HL,HL+.12,-.12,HE+.12,0,U,[[.6,1.5,0,2.05],[4.9,6.0,.9,2.1]],ext);door('x',HL+.06,.6,1.5);win('x',HL+.06,4.9,6.0,.9,2.1);   // bottom: entrance, bedroom window
  {const ws=[[4.6,5.5],[5.9,6.8],[7.2,8.1]];wall('z',-.12,0,0,HL,0,U,ws.map(([a,b])=>[a,b,.9,2.0]),ext);ws.forEach(([a,b])=>win('z',-.06,a,b,.9,2.0));}
- wall('z',HW,HW+.12,0,HL,0,U,[],ext);   // east: no windows
+ wall('z',HW,HW+.12,0,4.35,0,U,[],ext);wall('x',4.25,4.35,HE,HW+.12,0,U,[],ext);wall('z',HE,HE+.12,4.25,HL+.12,0,U,[],ext);   // east: no windows; the bedroom part is 1 m in
  wall('z',CW,2.195,0,HL,0,HG,[[.10,.80,0,2.02],[2.9,3.7,0,2.02],[5.6,6.4,0,2.02]],part);       // corridor wall: bathroom, storage, bedroom doors
  box(4.675,4.77,0,HG,-.005,4.25,part);box(2.2,4.675,0,HG,2.015,2.11,part);box(2.2,2.405,0,HG,1.685,2.015,part);box(4.375,4.675,0,HG,1.835,2.015,part);
  box(2.2,HW,0,HG,4.25,4.35,part);
  {const b=BATHX.build(withCeiling,false,true),g=new THREE.Group();take(b,g);g.position.set(2.2,0,0);S.add(g);}
  if(lab&&groundOnly){[[T('Corridor','Коридор'),1.05,1.5,5.0],[T('Entrance','Вход'),1.05,1.1,8.0],[T('Stair','Стълба'),.65,2.0,.65],[T('Bathroom','Баня'),3.4,1.8,1.0],[T('Storage','Склад'),5.98,1.5,2.0],
-  [T('Storage: boiler, washer, wardrobe','Склад: бойлер, пералня, гардероб'),3.45,1.5,3.2],[T('Bedroom','Спалня'),4.7,1.5,6.6]].forEach(a=>S.add(lbl(...a)));}
+  [T('Storage: boiler, washer, wardrobe','Склад: бойлер, пералня, гардероб'),3.45,1.5,3.2],[T('Bedroom','Спалня'),4.2,1.5,6.6]].forEach(a=>S.add(lbl(...a)));}
  // ---- slab with the stair opening, the main room (mirrored model), the upstairs corridor and the second living room
- if(upper){const sh=new THREE.Shape();sh.moveTo(-.12,-.12);sh.lineTo(HW+.12,-.12);sh.lineTo(HW+.12,HL+.12);sh.lineTo(-.12,HL+.12);sh.lineTo(-.12,-.12);
+ if(upper){const sh=new THREE.Shape();sh.moveTo(-.12,-.12);sh.lineTo(HW+.12,-.12);sh.lineTo(HW+.12,4.59);sh.lineTo(HE+.12,4.59);sh.lineTo(HE+.12,HL+.12);sh.lineTo(-.12,HL+.12);sh.lineTo(-.12,-.12);
   const h=new THREE.Path();h.absarc(.645,.65,.62,0,Math.PI*2,true);sh.holes.push(h);const sg=new THREE.ExtrudeGeometry(sh,{depth:U-.015-HG,bevelEnabled:false,curveSegments:40});sg.rotateX(Math.PI/2);
   const sl=new THREE.Mesh(sg,M(0xf2f1ee));sl.position.y=U-.01;sl.receiveShadow=true;S.add(sl);
   const r=ROOMX.build(withCeiling,false,false),g=new THREE.Group();take(r,g);g.scale.x=-1;g.position.set(7.19,U,0);S.add(g);
   wall('z',-.12,0,2.95,5.9,U,U+2.5,[[4.2,5.4,U+.9,U+2.1]],ext);win('z',-.06,4.2,5.4,U+.9,U+2.1);   // west window of the second living room (photo), corridor window
-  wall('x',HL,HL+.12,CW,HW+.12,U,U+2.5,[[3.6,5.6,U+1.0,U+2.1]],ext);
+  wall('x',HL,HL+.12,CW,HE+.12,U,U+2.5,[[3.6,5.6,U+1.0,U+2.1]],ext);
   win('x',HL+.06,3.6,5.6,U+1.0,U+2.1);
-  wall('z',HW,HW+.12,4.59,HL+.12,U,U+2.5,[],ext);   // east: no windows
+  wall('z',HE,HE+.12,4.47,HL+.12,U,U+2.5,[],ext);wall('x',4.47,4.59,HE+.12,HW+.12,U,U+2.5,[],ext);   // east: no windows, 1 m in from the main room's wall
   wall('z',CW,2.2,5.8,HL+.12,U,U+2.5,[[6.5,7.9,U+.9,U+2.1]],ext);win('z',2.14,6.5,7.9,U+.9,U+2.1);wall('x',5.8,5.9,-.12,CW,U,U+2.5,[[.6,1.4,U,U+2.05]],ext);P('x',.6,1.4,U,U+2.0,5.925,5.975,brn);   // open roofed terrace at the top of the outside stair; door into the living room
-  box(0,CW,U,U+.004,2.95,HL,flr,false);box(2.2,HW,U,U+.004,4.59,HL,flr,false);
-  if(withCeiling){box(0,2.2,U+2.38,U+2.4,2.95,5.8,part);box(2.2,HW,U+2.38,U+2.4,4.59,HL,part);}
+  box(0,CW,U,U+.004,2.95,HL,flr,false);box(2.2,HE,U,U+.004,4.59,HL,flr,false);
+  if(withCeiling){box(0,2.2,U+2.38,U+2.4,2.95,5.8,part);box(2.2,HE,U+2.38,U+2.4,4.59,HL,part);}
   if(lab)[[T('Main room: kitchen + living','Основно помещение: кухня + хол'),3.6,U+1.6,2.0],[T('Open terrace','Открита тераса'),1.05,U+1.3,7.4],
-   [T('Second living room (~25 m²)','Втора всекидневна (~25 м²)'),4.7,U+1.4,6.4]].forEach(a=>S.add(lbl(...a)));}
+   [T('Second living room (~21 m²)','Втора всекидневна (~21 м²)'),4.2,U+1.4,6.4]].forEach(a=>S.add(lbl(...a)));}
  // ---- outside (photos): cream render with an ochre band upstairs, covered porch at the upstairs exit, outside stair along the front, roofs
  const con=M(0xc9c4bb),rl=M(0x6a5a3c,{roughness:.6,metalness:.3});
- if(upper){const och=M(0xd9a74a,{roughness:.9});box(CW,HW+.13,U+.5,U+.85,HL+.12,HL+.13,och,false);box(HW+.12,HW+.13,U+.5,U+.85,4.59,HL+.13,och,false);box(-.13,-.12,U+.5,U+.85,4.47,5.8,och,false);
+ if(upper){const och=M(0xd9a74a,{roughness:.9});box(CW,HE+.13,U+.5,U+.85,HL+.12,HL+.13,och,false);box(HE+.12,HE+.13,U+.5,U+.85,4.59,HL+.13,och,false);box(-.13,-.12,U+.5,U+.85,4.47,5.8,och,false);
   box(-.12,2.75,U-.15,U,HL+.12,HL+1.1,con);box(-.12,2.75,U+.9,U+.94,HL+1.06,HL+1.1,rl);box(-.12,-.08,U+.9,U+.94,5.9,HL+1.1,rl);for(let z=6.1;z<HL+1.05;z+=.3)box(-.11,-.09,U,U+.9,z,z+.02,rl);
   for(let x=0;x<2.7;x+=.3)box(x,x+.02,U,U+.9,HL+1.07,HL+1.09,rl);
   box(-.12,-.02,U,U+2.58,HL+1.0,HL+1.1,brn);box(2.65,2.75,U,U+2.58,HL+1.0,HL+1.1,brn);
@@ -1158,7 +1158,7 @@ function build(withCeiling,cut,o){   // o: 0 inside from above, 1 ground floor o
  if(outside){const rf=new THREE.MeshStandardMaterial({color:0x6b3a2c,roughness:.8,side:THREE.DoubleSide});
   const tri=(pts)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts.flat(),3));g.computeVertexNormals();const m=new THREE.Mesh(g,rf);m.castShadow=true;m.receiveShadow=true;S.add(m);};
   // hipped roof over the old house (front part, porch included); ridge along the front
-  const x0=-.6,x1=HW+.6,z0=4.45,z1=HL+1.35,y=U+2.58,d=(z1-z0)/2,zc=(z0+z1)/2,yr=y+d*.47;
+  const x0=-.6,x1=HE+.6,z0=4.45,z1=HL+1.35,y=U+2.58,d=(z1-z0)/2,zc=(z0+z1)/2,yr=y+d*.47;
   const A=[x0,y,z0],B=[x1,y,z0],C=[x1,y,z1],D=[x0,y,z1],E=[x0+d,yr,zc],F=[x1-d,yr,zc];
   tri([A,B,F,A,F,E,D,E,F,D,F,C,A,E,D,B,C,F]);
   // low mono-pitch roof over the main room, falling to the north (2.40 -> 2.12 m inside)
@@ -1172,13 +1172,13 @@ function build(withCeiling,cut,o){   // o: 0 inside from above, 1 ground floor o
 '''
 
 hv = [('entry', 'Entrance', 'Входът', [1.0, 1.6, 8.1], [.9, 1.3, 1.0], 64),
-      ('bedroom', 'Bedroom', 'Спалнята', [2.7, 1.6, 4.75], [6.8, 1.0, 8.0], 72),
+      ('bedroom', 'Bedroom', 'Спалнята', [2.7, 1.6, 4.75], [5.8, 1.0, 8.0], 72),
       ('bath', 'Bathroom', 'Банята', [BX + .3, 1.62, .48], [BX + 2.4, 1.0, 1.25], 74)]
 for k, en, bg, p, t, f in ROOMS['room']['views']:
     if k in ('door', 'kitchen'):
         hv.append(('m' + k, 'Main room' if k == 'door' else en, 'Основно помещение' if k == 'door' else bg, room_pt(p), room_pt(t), f))
 hv.append(('terrace', 'Open terrace', 'Терасата', [1.6, U + 1.6, HL + .8], [.6, U + 1.1, 5.9], 70))
-hv.append(('uliving', 'Second living room', 'Втората всекидневна', [6.6, U + 1.6, 8.0], [.5, U + 1.2, 4.0], 70))
+hv.append(('uliving', 'Second living room', 'Втората всекидневна', [5.7, U + 1.6, 8.0], [.5, U + 1.2, 4.0], 70))
 hv.append(('street', 'From the street', 'От улицата', [10.5, 1.65, 17.0], [3.4, 2.6, 6.5], 58))
 _, rcode = scene_code('room3d.html'); _, bcode = scene_code('bath3d.html')
 rtail = open('room3d.html', encoding='utf-8').read()
