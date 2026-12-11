@@ -73,11 +73,11 @@ s+=ln(1080,Y(925),1520,Y(925),'var(--ink)',16);
 // hood
 s+=`<path d="M1000 ${Y(1550)}H1600L1520 ${Y(1650)}H1080Z" fill="#111" stroke="var(--ink)" stroke-width="12"/>`+box(1180,1650,240,750,'#111');
 // oven tower
-s+=plinth(1770,600)+front(1770,600,[400,400])+box(1770,880,600,600,'#0d0d0d')+ln(1830,Y(1400),2310,Y(1400),'var(--mute)',10)+T('oven',2070,Y(1150),'middle',140)+box(1770,1480,600,400,'#0d0d0d')+T('microwave',2070,Y(1660),'middle',115)+box(1770,1880,600,400,'var(--front)')+box(1770,2280,600,120,'#2a2a2a');
+s+=plinth(1770,600)+front(1770,600,[800])+box(1770,880,600,600,'#0d0d0d')+ln(1830,Y(1400),2310,Y(1400),'var(--mute)',10)+T('oven',2070,Y(1150),'middle',140)+box(1770,1480,600,400,'#0d0d0d')+T('microwave',2070,Y(1660),'middle',115)+box(1770,1880,600,400,'var(--front)')+box(1770,2280,600,120,'#2a2a2a');
 // riser
 s+=box(2370,0,430,2400,'var(--kt)')+T('riser',2585,Y(1300),'middle',140);
 // fridge tower
-s+=plinth(2800,600)+front(2800,600,[800,1000,400])+box(2800,2280,600,120,'#2a2a2a')+T('freezer',3100,Y(480),'middle',140)+T('fridge',3100,Y(1380),'middle',140);
+s+=plinth(2800,600)+front(2800,600,[1000,1200])+box(2800,2280,600,120,'#2a2a2a')+T('freezer',3100,Y(480),'middle',140)+T('fridge',3100,Y(1380),'middle',140);
 // door + wall
 s+=box(3700,0,800,2050,'none','stroke-dasharray="40 30"')+T('door',4100,Y(1100),'middle',150);
 // outlets

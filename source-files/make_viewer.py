@@ -374,7 +374,7 @@ RULES = {
           'b_vanity2.jpg': {'hex': [0x161616, 0x1c1c1c, 0x0f0f0f]}, 'b_rail.png': {'box': 1, 'only': [0x111111]}, 'b_shower.jpg': {'box': 1, 'only': [0x111111]},
           'b_bathmix.jpg': {'box': 1, 'only': [0x111111]}, 'b_basinmix.jpg': {'box': 1, 'only': [0x111111]}, 'b_showersys.jpg': {'box': 1, 'only': [0x111111]}, 'b_acc.jpg': {'box': 1, 'only': [0x111111]}, 'b_mirror.jpg': {'box': 1, 'only': [0x111111]}, 'b_spot.jpg': {'box': 1, 'only': [0x111111]}},
 }
-TOTALS = {'room': 18497, 'bath': 9666}
+TOTALS = {'room': 18484, 'bath': 9666}
 
 # Viewer-only items: not on the board, only in the Options panel (base = what the plan has now).
 VIRTUAL = {'room': {
@@ -566,7 +566,7 @@ const SHP={
 
 SHAPES_JS['room'] += r"""
 Object.assign(SHP,{
-k_front:(S,s,col)=>{const R=[['x',.58,2.47,3.07,.08,.88],['x',.58,3.07,3.47,.08,.88],['x',.58,3.47,3.87,.08,.88],['x',.58,3.87,4.47,.08,.88],['z',3.89,.6,1.0,.08,.48],['z',3.89,.6,1.0,.48,.88],['z',3.89,1.0,1.6,.08,.48],['z',3.89,1.0,1.6,.48,.88],['z',3.89,1.6,1.77,.08,.88],['z',3.89,1.77,2.37,.08,.48],['z',3.89,1.77,2.37,.48,.88],['z',3.89,2.80,3.40,.08,.88],['z',3.89,2.80,3.40,.88,2.28]];
+k_front:(S,s,col)=>{const R=[['x',.58,2.47,3.07,.08,.88],['x',.58,3.07,3.47,.08,.88],['x',.58,3.47,3.87,.08,.88],['x',.58,3.87,4.47,.08,.88],['z',3.89,.6,1.0,.08,.48],['z',3.89,.6,1.0,.48,.88],['z',3.89,1.0,1.6,.08,.48],['z',3.89,1.0,1.6,.48,.88],['z',3.89,1.6,1.77,.08,.88],['z',3.89,1.77,2.37,.08,.88],['z',3.89,2.80,3.40,.08,1.08],['z',3.89,2.80,3.40,1.08,2.28]];
  const c=col||0x3a3b3d,dk=VH.M(VH.mul(c,.55),{roughness:.8}),hd=VH.M(0x111111,{roughness:.35,metalness:.4});
  const face=(ax,f,a0,a1,y0,y1,d,m)=>VH.keep(ax==='x'?VH.box(S,f,f+d,y0,y1,a0,a1,m,false):VH.box(S,a0,a1,y0,y1,f-d,f,m,false));
  R.forEach(([ax,f,a0,a1,y0,y1])=>{

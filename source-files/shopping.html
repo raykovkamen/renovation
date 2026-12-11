@@ -23,15 +23,15 @@ h2{font-size:19px;margin:0 0 6px}
 </style></head><body><div class="page">
 <h1>Main room: shopping list, final picks</h1>
 <p class="lede">Real products from Bulgarian shops, checked on 7 Dec 2026. Prices change, so check them before you order. Most IKEA kitchen items are sold <b>in store only</b> (not online). Lines marked <span class="w">⚠</span> need a check: the price comes from an older listing, the size must be confirmed on site, or no exact link was found.</p>
-<div class="sum"><div><b>€2,136</b><span>Kitchen furniture</span></div><div><b>€2,098</b><span>Appliances</span></div><div><b>€4,943</b><span>Floor, AC and materials</span></div><div><b>€1,110</b><span>Furniture, textiles and lights</span></div><div><b>€5,980</b><span>Labour (estimate)</span></div><div><b>€2,230</b><span>Reserve</span></div></div>
+<div class="sum"><div><b>€2,159</b><span>Kitchen furniture</span></div><div><b>€2,098</b><span>Appliances</span></div><div><b>€4,907</b><span>Floor, AC and materials</span></div><div><b>€1,110</b><span>Furniture, textiles and lights</span></div><div><b>€5,980</b><span>Labour (estimate)</span></div><div><b>€2,230</b><span>Reserve</span></div></div>
 <table><thead><tr><th>Item</th><th>Product</th><th>Qty</th><th class="n">Total €</th><th>Shop / link</th></tr></thead><tbody id="t"></tbody></table>
 <div class="cols">
 <div><h2>Before you buy</h2><ul>
-<li><b>Build the kitchen in the IKEA kitchen planner</b> (ikea.bg) from this list. It works out the exact rails, shelves, hinges and legs, and checks that the oven/microwave tall unit works with NICKEBO fronts.</li>
+<li><b>Kitchen small parts:</b> take this list to the IKEA kitchen desk in store; they add the exact rails, shelves and fixings. The cabinets, fronts, drawers and hinges above are already checked against ikea.bg.</li>
 <li><b>Not included in this list (done separately, no cost):</b> spiral stair and railing with the floor opening, floor levelling, the windows with their reveals and sills. The ceiling and the wall plastering are paid and are in the labour below.</li>
 <li><b>Order early (long delivery):</b> the made-to-order Quick-Step floor, the spiral stair, the bathroom shower kit and the floor-heating mat. Ask one crew to quote the bathroom (tiling and plumbing) and the floor together: combined jobs usually come out cheaper.</li>
 <li><b>Measure the windows</b> before buying the curtains and tracks. The north windows by the stair stay bare: a curtain there would rub on the spiral stair.</li>
-<li><b>LED dimming:</b> the listed drivers can't be dimmed. Ask the electrician whether to use dimmable 24 V drivers (about €25–35 each instead of €14) or a 24 V dimmer. Already in the reserve.</li>
+<li><b>LED dimming:</b> each LED strip driver gets a small 24 V remote dimmer after it (ACA JLRFD01, about €12), so the TV wall, plinth and curtain strips all dim. The ceiling spots are plain on/off; the pendant over the guest table has a wall dimmer.</li>
 <li><b>Floor:</b> Quick-Step Palazzo Midnight Oak is very dark, almost black-brown, and made to order. Look at a real board in daylight first. 38 m² covers the floor (32 m²) and the TV wall (6 m²).</li>
 <li><b>Recessed skirting</b> goes in before plastering. €20 is per 2 m bar.</li></ul></div>
 <div><h2>Notes on the picks</h2><ul>
@@ -49,11 +49,13 @@ const rows=[
 ['Sink cabinet 80 (frame)','METOD base frame 80×60×80, black-grey · 205.917.04 (in store only)',1,46.02,I+'metod-ramka-za-dolen-shkaf/20591704/'],
 ['Sink cabinet doors','NICKEBO door 40×80 · 105.377.17',2,67.50,I+'nickebo-vrata/10537717/'],
 ['Drawer cabinet 40 (frame)','METOD base frame 40×60×80 · 802.134.32',1,33.23,I+'kitchen-worktops/kitchen-systems/metod-kitchen-system/metod-cabinets/metod-cabinet-frames/metod-ramka-za-dolen-shkaf/80213432/'],
-['Drawers for the 40 cabinet','MAXIMERA medium drawer 40 · 602.046.26 (+1 high drawer, no link ⚠ ~€45)',3,106.36,I+'maximera-chekmedzhe-sredno/60204626/'],
+['Drawers for the 40 cabinet','MAXIMERA medium drawer 40 · 602.046.26 (for the two 40×20 fronts)',2,70.91,I+'maximera-chekmedzhe-sredno/60204626/'],
+['High drawer for the 40 cabinet','KNIVSHULT high drawer 40, dark grey · 106.006.57 (for the 40×40 front)',1,58.80,I+'knivshult-chekmedzhe-visoko/10600657/'],
 ['Drawer fronts 40','NICKEBO 40×20 ×2 · 805.377.28 / 40×40 ×1 · 605.377.29',3,55.73,I+'nickebo-chelo-za-chekmedzhe/80537728/'],
 ['Hob cabinet 60 (frame)','METOD base frame 60×60×80 · 502.056.26',1,38.35,I+'metod-ramka-za-dolen-shkaf/50205626/'],
 ['Hob cabinet drawers','MAXIMERA high drawer 60 · 902.046.39',2,112.48,I+'maximera-chekmedzhe-visoko/90204639/'],
-['Drawer fronts 60 (+ top of oven unit ⚠)','NICKEBO drawer front 60×40 · 005.377.32',3,84.36,I+'nickebo-chelo-za-chekmedzhe/00537732/'],
+['Top door of the oven unit','NICKEBO door 60×40 · 905.377.23',1,28.12,I+'nickebo-vrata/90537723/'],
+['Drawer fronts 60 (hob cabinet)','NICKEBO drawer front 60×40 · 005.377.32',2,56.24,I+'nickebo-chelo-za-chekmedzhe/00537732/'],
 ['Filler 17 cm between the hob cabinet and the oven tower','FÖRBÄTTRA cover panel 39×82.7, anthracite · 205.267.37, cut to 17 cm (+ a strip for the plinth)',1,27.61,I+'forbattra-pokriven-panel/20526737/'],
 ['Oven + microwave tall unit','METOD high frame 60×60×220 · 902.125.64',1,92.03,I+'metod-ramka-za-visok-shkaf/90212564/'],
 ['Fridge tall unit, complete with fronts','METOD high cabinet for fridge/freezer · 595.890.93',1,296.05,I+'metod-visok-shkaf-za-hladilnik-frizer/59589093/'],
@@ -65,29 +67,30 @@ const rows=[
 ['Backsplash panel, same decor','Egger double-sided splashback F235/F237, 4100×640×8 mm',1,145,'https://www.bauhaus.bg/dvulicev-grab-za-kuhnenski-plot-egger/p/150939'],
 ['Black sink','KILSVIKEN 72×46, bowl + drainer, black · 704.611.06',1,188.67,I+'kilsviken-mivka-za-vgrazhdane1korito-ottsednik-72x46-sm/70461106/'],
 ['Black tap','DELSJÖN kitchen tap · 404.887.96',1,101.75,I+'delsjon-kuhnenski-smesitel-poliran-metal/40488796/'],
-['Rails, shelves, push-openers, small parts','Estimate: the IKEA planner gives the exact list',1,180,''],
-{s:'Kitchen furniture',v:2136},
+['Rails, shelves, push-openers, small parts','Estimate: the IKEA kitchen desk gives the exact list',1,180,''],
+{s:'Kitchen furniture',v:2159},
 {g:'Appliances (all IKEA)'},
 ['Induction hob 60','VILSTA IKEA 300 · 905.577.25',1,255.13,I+'vilsta-induktsionen-gotvarski-plot-ikea-300/90557725/'],
 ['Oven 60, black','SPJUTBO IKEA 300 · 806.002.44',1,336.94,I+'spjutbo-furna-s-goresht-vazduh-ikea-300/80600244/'],
 ['Built-in microwave, black','MATTRADITION · 104.117.70 (VÄRMD is no longer sold)',1,306.26,I+'mattradition-mikrovalnova-furna/10411770/'],
 ['Integrated dishwasher 60','LAGAN · 005.680.16',1,382.96,I+'lagan-sadomialna-za-vgrazhdane/00568016/'],
-['Integrated fridge/freezer','TINAD IKEA 500 · 005.728.72 185 cm, made for the METOD 220 cm unit (per IKEA's fitting guide)',1,613.04,I+'tinad-hladilnik-frizer-ikea-500-vgraden/00572872/'],
+['Integrated fridge/freezer','TINAD IKEA 500 · 005.728.72 185 cm, made for the METOD 220 cm unit (per the IKEA fitting guide)',1,613.04,I+'tinad-hladilnik-frizer-ikea-500-vgraden/00572872/'],
 ['Wall chimney hood 60, black','RULLBO IKEA 300, 60 cm · 106.092.24',1,204.01,I+'rullbo-aspirator-za-stenen-montazh-ikea-300-60-sm/10609224/'],
 {s:'Appliances',v:2098},
 {g:'Floor, AC and building materials'},
 ['Floor + TV wall, engineered oak (packs of 2.076 m²)','Quick-Step Palazzo 3889 Midnight Oak, 3-layer, €76.69/m², 19 packs = 39.4 m², made to order',19,3024.99,'https://parketensviat.com/en/products/trisloen-parket-quickstep-3889-dub-polunosht-4v'],
 ['Floor underlay','Superior Sound 2.8 mm (related product on the same page)',32,237.12,'https://www.bergbg.com/bg/item/8085/laminiran-parket-8-mm-exquisit-plus-d-4766-er-v4-pettersson-oak-dark-as5-33.htm'],
-['Air conditioner 18000 BTU (for heating in winter too), installation included (up to 3 m)','Gree INFINITY II WiFi, A++ · GWH18AAD ⚠ the indoor unit is about 1 m wide: check the step wall',1,989,'https://klimatici.bg/invertoren-klimatik-gree-gwh18aad-k6dna2e-i-gwh18ald-k6dna1a-o-infinity-ii-wifi-18000-btu-klas-a'],
+['Air conditioner 18000 BTU (for heating in winter too), installation included (up to 3 m)','Gree INFINITY II WiFi, A++ · GWH18AAD; indoor unit 97 × 30 × 22.5 cm (drawn at this size on the step wall)',1,989,'https://klimatici.bg/invertoren-klimatik-gree-gwh18aad-k6dna2e-i-gwh18ald-k6dna1a-o-infinity-ii-wifi-18000-btu-klas-a'],
 ['Recessed skirting, black','Hidden aluminium skirting, matt black, €20 per 2 m bar',13,260,'https://vrati-yukka.bg/bg/catalog/skrit-pervaz/podvoz-pervaz'],
 ['LED strip 3000 K (TV panel, plinth, curtains)','ACA Super Slim 24 V 9.6 W/m, 5 m',3,38.34,'https://www.led-zona.bg/p/led-lenta-aca-lighting-super-slim-2428359630sl-5-mm-24v-dc-9-6w-m-3000k-1080-lm-m-ip20-5-m/'],
 ['LED profile with diffuser','ACA P151B black, 2 m',5,36.80,'https://www.led-zona.bg/p/cheren-aluminiev-profil-2-metra-aca-p151b-v-komplekt-s-opalov-razseivatel/'],
-['LED drivers','Optonica 60 W 24 V ⚠ not dimmable',3,41.67,'https://www.led-zona.bg/led-draiver-60w-ac110-240v-24vdc-2-5a-metal-ip20'],
-['Dimmers (example of the switch range)','Schneider Sedna Design LED rotary dimmer, anthracite (L6 and L7)',2,142.00,'https://bauhaus.bg/led-rotacionen-dimer-schneider-electric-sedna-design-elements-sdd114501/p/136133'],
+['LED drivers','Optonica 60 W 24 V (not dimmable itself: the dimmer below goes after it)',3,41.67,'https://www.led-zona.bg/led-draiver-60w-ac110-240v-24vdc-2-5a-metal-ip20'],
+['LED strip dimmers with remote, one per driver','ACA Lighting JLRFD01 RF, single-colour strips, 5–24 V DC, 14-button remote',3,36.36,'https://www.led-zona.bg/p/led-kontroler-aca-lighting-jlrfd01-rf-5-24vdc-30a-distantsionno-s-14-butona/'],
+['Dimmers (example of the switch range)','Schneider Sedna Design LED rotary dimmer, anthracite (L7)',1,71.00,'https://bauhaus.bg/led-rotacionen-dimer-schneider-electric-sedna-design-elements-sdd114501/p/136133'],
 ['2-gang switch (example)','Schneider Sedna Design, anthracite (+ frames ~€3 each)',1,7.35,'https://bauhaus.bg/klyuch-serien-schneider-electric-sedna-design-elements-sdd114105/p/136254'],
 ['Sockets, switches, frames, boxes, cable','Estimate for about 30 points, same Sedna range',1,90,''],
-['Spots 3000 K, recessed, white: 5 kitchen + 1 over the sofa table','Philips Ledinaire DN065B, ø17.5 cm, 12 W ⚠ not dimmable: buy the sofa one as a dimmable version',6,75.60,'https://www.led-zona.bg/p/led-luna-za-vgrazhdane-philips-ledinaire-dn065b-145-mm-12w-3000k/'],
-{s:'Floor, AC and materials',v:4943},
+['Spots 3000 K, recessed, white: 5 kitchen + 1 over the sofa table','Philips Ledinaire DN065B, ø17.5 cm, 12 W, not dimmable (all six on plain switches)',6,75.60,'https://www.led-zona.bg/p/led-luna-za-vgrazhdane-philips-ledinaire-dn065b-145-mm-12w-3000k/'],
+{s:'Floor, AC and materials',v:4907},
 {g:'Furniture, textiles and lights'},
 ['3-seat sofa, dark grey','JYSK EGENSE, 200 × 80 cm, fabric',1,369,'https://jysk.bg/dnevna/divani/divan-egense-3-mesten-tmnosiv-tekstil'],
 ['TV bench, black','IKEA JÄTTESTA 160×40 · 705.089.34',1,156.70,I+'jattesta-tv-shkaf/70508934/'],
@@ -113,7 +116,7 @@ const rows=[
 ['Hood duct core hole (if venting outside)','',1,150,''],
 {s:'Labour',v:5980},
 {g:'Reserve'},
-['Reserve: price changes, dimmable LED drivers, black sofa legs, surprises','About 15%',1,2230,''],
+['Reserve: price changes, black sofa legs, surprises','About 15%',1,2230,''],
 ];
 let tot=0;
 document.getElementById('t').innerHTML=rows.map(r=>{
