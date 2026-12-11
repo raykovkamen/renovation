@@ -72,11 +72,10 @@ const S=[
 ['Guest corner and windows',[
 ['up_gateleg','Guest table','Homcom drop-leaf, black, folds to 23 cm, on wheels','80','eMAG'],
 ['f_chair','Folding chairs ×4','IKEA VIHALS, black','63','IKEA'],
-['f_frame','Art frame + poster','IKEA LOMVIKEN 61×91 black + BILD poster','39','IKEA'],
 ['t_curtain','Sheer curtains ×10','IKEA SILVERLÖNN, light grey, 145×300: north and west windows','128','IKEA'],
 ['t_track','Ceiling curtain track','IKEA VIDGA, 5 × 140 cm','51','IKEA'],
 ]]];
-const sums=[['Kitchen furniture','2,283'],['Appliances','2,098'],['Floor, walls, technical','4,943'],['Furniture and textiles','1,149'],['Labour (estimate)','6,180'],['Reserve 15%','2,230']];
-document.getElementById('sum').innerHTML=sums.map(([a,b])=>`<div><b>€${b}</b><span>${a}</span></div>`).join('')+`<div class="t"><b>≈ €18,880</b><span>Total</span></div>`;
+const sums=[['Kitchen furniture','2,283'],['Appliances','2,098'],['Floor, walls, technical','4,943'],['Furniture and textiles','1,110'],['Labour (estimate)','6,180'],['Reserve 15%','2,230']];
+document.getElementById('sum').innerHTML=sums.map(([a,b])=>`<div><b>€${b}</b><span>${a}</span></div>`).join('')+`<div class="t"><b>≈ €18,840</b><span>Total</span></div>`;
 document.getElementById('g').innerHTML=S.map(([h,items])=>`<h2>${h}</h2><div class="grid">`+items.map(([f,t,p,pr,sh,cov])=>`<div class="c"><div class="im${f?'':' none'}${cov?' cover':''}">${f?`<img src="photos/${f}.${f=='m_switch'?'png':'jpg'}">`:'no photo found'}</div><div class="tx"><b>${t}</b><div class="p">${p}</div><div class="pr"><span>€${pr}</span><span>${sh}</span></div></div></div>`).join('')+`</div>`).join('');
 </script></body></html>

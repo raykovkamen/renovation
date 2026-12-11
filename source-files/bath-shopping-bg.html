@@ -115,7 +115,7 @@ let html=rows.map(r=>{
 const res=Math.round(tot*.15/10)*10;tot+=res;subs.push(['Резерв 15%',res]);
 html+=`<tr class="grp"><td colspan="5">Резерв</td></tr><tr><td>Резерв: промени в цените, допълнителни плочки, изненади под старите плочки</td><td>Ок. 15%</td><td class="n">1</td><td class="n">${fmt(res)}</td><td><span class="note">—</span></td></tr>`+
  `<tr class="tot"><td colspan="3">Общо за банята</td><td class="n">${eur(Math.round(tot))}</td><td></td></tr>`+
- `<tr><td colspan="3" class="note">Общо за основното помещение (предишната страница) 18&nbsp;883&nbsp;€ + баня = целият ремонт</td><td class="n"><b>${eur(Math.round(tot+18883))}</b></td><td></td></tr>`;
+ `<tr><td colspan="3" class="note">Общо за основното помещение (предишната страница) 18&nbsp;844&nbsp;€ + баня = целият ремонт</td><td class="n"><b>${eur(Math.round(tot+18844))}</b></td><td></td></tr>`;
 document.getElementById('t').innerHTML=html;
 document.getElementById('sum').innerHTML=subs.map(([a,b])=>`<div><b>${eur(Math.round(b))}</b><span>${a}</span></div>`).join('')+`<div style="border-color:var(--acc)"><b style="color:var(--acc)">${eur(Math.round(tot))}</b><span>Общо за банята</span></div>`;
 </script></body></html>

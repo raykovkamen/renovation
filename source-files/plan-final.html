@@ -55,8 +55,7 @@ const items=[
 {n:13,name:'Drop-leaf table Homcom, black, on wheels',w:'Right of the stair: folded 75 × 23 cm, open 140 × 75 cm'},
 {n:14,name:'4 folding chairs IKEA VIHALS, black',w:'Stored flat beside the table'},
 {n:15,name:'AC indoor unit, white',w:'Step wall by the door, top at about 225 cm'},
-{n:16,name:'Sheer curtains in ceiling pockets (the windows by the stair stay bare)',w:'North windows; west window'},
-{n:17,name:'Artwork, black frame',w:'LOMVIKEN 91 × 61 cm, landscape, above the table'}];
+{n:16,name:'Sheer curtains in ceiling pockets (the windows by the stair stay bare)',w:'North windows; west window'}];
 document.getElementById('list').innerHTML=items.map(i=>i.g?`<tr class="grp"><td colspan="3">${i.g}</td></tr>`:`<tr><td><span class="badge">${i.n}</span></td><td>${i.name}</td><td><small>${i.w}</small></td></tr>`).join('');
 const R=(x,y,w,h,f,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="var(--ink)" stroke-width="18" ${extra}/>`;
 const B=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="170" fill="var(--acc)"/><text x="${x}" y="${y+70}" text-anchor="middle" font-size="${n>9?170:200}" font-weight="700" fill="#fff">${n}</text>`;
@@ -96,7 +95,7 @@ s+=ln(4470,3700,4470,4500,'var(--paper)',140)+ln(4470,3700,3670,3700,'var(--acc)
 s+=ln(2790,5750,2790,6550,'#e8e5de',40);
 // badges
 s+=B(1,2770,300)+B(2,3470,300)+B(3,4170,300)+B(4,4170,800)+B(5,4170,1300)+B(6,4170,2070)+B(7,4170,3100);
-s+=B(8,300,-330)+B(9,1375,700)+B(10,1375,2860)+B(11,1375,1900)+B(12,2100,1250)+B(13,2300,6150)+B(14,1850,7000)+B(15,3350,4550)+B(16,420,3500)+B(17,3100,6150);
+s+=B(8,300,-330)+B(9,1375,700)+B(10,1375,2860)+B(11,1375,1900)+B(12,2100,1250)+B(13,2300,6150)+B(14,1850,7000)+B(15,3350,4550)+B(16,420,3500);
 // labels
 s+=T('Kitchen',3170,1250)+T('Living',1950,750,'start',200)+T('Guest corner',2400,4700,'middle',170)+T('Stair down, Ø120',170,5880,'start',150)+T('Entry',3550,4300)+T('Riser',3780,2660,'end',190);
 // dims

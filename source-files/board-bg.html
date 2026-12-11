@@ -72,11 +72,10 @@ const S=[
 ['Кът за гости и прозорци',[
 ['up_gateleg','Маса за гости','Homcom, сгъваема, черна, сгъната 23 см, на колелца','80','eMAG'],
 ['f_chair','Сгъваеми столове ×4','IKEA VIHALS, черни','63','IKEA'],
-['f_frame','Рамка с постер','IKEA LOMVIKEN 61×91, черна + постер BILD','39','IKEA'],
 ['t_curtain','Тюлени пердета ×10','IKEA SILVERLÖNN, светлосиви, 145×300: северните и западният прозорец','128','IKEA'],
 ['t_track','Таванна релса','IKEA VIDGA, 5 × 140 см','51','IKEA'],
 ]]];
-const sums=[['Кухненски мебели','2 283'],['Уреди','2 098'],['Под, стени, техника','4 943'],['Мебели и текстил','1 149'],['Труд (прибл. оценка)','6 180'],['Резерв 15%','2 230']];
-document.getElementById('sum').innerHTML=sums.map(([a,b])=>`<div><b>${b} €</b><span>${a}</span></div>`).join('')+`<div class="t"><b>≈ 18 880 €</b><span>Общо</span></div>`;
+const sums=[['Кухненски мебели','2 283'],['Уреди','2 098'],['Под, стени, техника','4 943'],['Мебели и текстил','1 110'],['Труд (прибл. оценка)','6 180'],['Резерв 15%','2 230']];
+document.getElementById('sum').innerHTML=sums.map(([a,b])=>`<div><b>${b} €</b><span>${a}</span></div>`).join('')+`<div class="t"><b>≈ 18 840 €</b><span>Общо</span></div>`;
 document.getElementById('g').innerHTML=S.map(([h,items])=>`<h2>${h}</h2><div class="grid">`+items.map(([f,t,p,pr,sh,cov])=>`<div class="c"><div class="im${f?'':' none'}${cov?' cover':''}">${f?`<img src="photos/${f}.${f=='m_switch'?'png':'jpg'}">`:'няма снимка'}</div><div class="tx"><b>${t}</b><div class="p">${p}</div><div class="pr"><span>${pr} €</span><span>${sh}</span></div></div></div>`).join('')+`</div>`).join('');
 </script></body></html>
