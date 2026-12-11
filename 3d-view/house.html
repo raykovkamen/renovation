@@ -563,6 +563,6 @@ function card(it){const c=document.getElementById('card');if(!it){c.style.displa
  c.querySelector('.x').onclick=()=>card(null);if(V)varWire(c,it);const same=c.dataset.id===it.id&&c.style.display==='block',sc=c.scrollTop;c.dataset.id=it.id;c.style.display='block';c.scrollTop=same?sc:0;
  if(!c.dataset.w){c.dataset.w=1;['wheel','touchmove','pointerdown'].forEach(t=>c.addEventListener(t,e=>e.stopPropagation(),{passive:true}));c.addEventListener('mouseenter',()=>overVar=true);c.addEventListener('mouseleave',()=>overVar=false);}}
 addEventListener('resize',req);
-setView(VIEWS[0],true);
+setView(VIEWS[0],true);mode='orbit';ui();draw();
 
 }</script></body></html>

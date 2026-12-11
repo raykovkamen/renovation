@@ -1188,7 +1188,7 @@ for a, b in [('__MIRROR__', 'false'), ('__EYE__', '1.6'), ('__VIEWS__', json.dum
              ('__BOUNDS__', 'p=>{p.x=Math.min(Math.max(p.x,-8),15);p.z=Math.min(Math.max(p.z,-6),20);}'),
              ('const k=mode+(opt?1:0);', 'const k=mode+(+opt);'),
              ("if(__TOG__)add(__TOG__[L],opt,()=>{opt=!opt;ui();draw();});", "add(L==='bg'?'Само долният етаж':'Ground floor only',opt===1,()=>{opt=opt===1?0:1;mode='orbit';st.o=Object.assign({},ORBIT);ui();draw();});add(L==='bg'?'Отвън':'Outside',opt===2,()=>{opt=opt===2?0:2;mode='orbit';st.o=Object.assign({},opt===2?{t:[3.6,2.4,5.5],r:21,az:.45,el:.35}:ORBIT);ui();draw();});"),
-             ('__ORBIT__', '{t:[3.6,1.3,4.5],r:17,az:.55,el:.9}'), ('__THIRD__', 'opt'), ('__BG__', '0xdde5ea'),
+             ('__ORBIT__', '{t:[3.6,1.3,4.5],r:17,az:.55,el:.9}'), ('setView(VIEWS[0],true);', "setView(VIEWS[0],true);mode='orbit';ui();draw();"), ('__THIRD__', 'opt'), ('__BG__', '0xdde5ea'),
              ('__TITLE__', json.dumps({'en': 'Whole house in 3D (other rooms are placeholders)', 'bg': 'Цялата къща в 3D (другите стаи са условни)'}, ensure_ascii=False)),
              ('__ITEMS__', json.dumps(house_items(), ensure_ascii=False)),
              ('st.pos.y=EYE;', 'st.pos.y=st.pos.y>2.2?U+1.6:1.6;'),
