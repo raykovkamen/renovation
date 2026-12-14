@@ -21,7 +21,7 @@ td:first-child{color:var(--mute);width:150px}
 <div><svg id="plan" viewBox="2150 -700 3250 4500"></svg></div>
 <div>
 <table>
-<tr><td>Units, left to right</td><td><span class="badge">1</span>Dishwasher 60 · <span class="badge">2</span>Sink 80 · <span class="badge">3</span>Dead corner (fixed panel, no cabinet) · <span class="badge">4</span>Drawers 40 · <span class="badge">5</span>Hob 60 + 17 cm filler · <span class="badge">6</span>Oven and microwave tower 60 · <span class="badge">7</span>Fridge/freezer tower 60</td></tr>
+<tr><td>Units, left to right</td><td><span class="badge">1</span>Dishwasher 60 · <span class="badge">2</span>Sink 80 · <span class="badge">3</span>Dead corner (fixed panel, no cabinet) · <span class="badge">4</span>Hob 60 (4 cm strip at the corner, so the drawers clear the sink door) · <span class="badge">5</span>Drawers 40 + 13 cm filler · <span class="badge">6</span>Oven and microwave tower 60 · <span class="badge">7</span>Fridge/freezer tower 60</td></tr>
 <tr><td>Fronts</td><td>Matt anthracite, handleless or with slim black handles (e.g. IKEA NICKEBO matt anthracite). Plinths in the same colour.</td></tr>
 <tr><td>Worktop</td><td>Egger F235 Scivaro Slate laminate, matt black, 38 mm (Bauhaus, 4.1 m board), cut to size by a worktop shop or the fitter; top at about 92 cm. Black KILSVIKEN 72×46 sink with drainer.</td></tr>
 <tr><td>Backsplash</td><td>The same F235 decor (Egger 8 mm splashback panel), from the worktop up to 155 cm. On the east wall, use a thin panel glued on, so nothing heavy hangs there.</td></tr>
@@ -29,7 +29,7 @@ td:first-child{color:var(--mute);width:150px}
 <tr><td>Hood</td><td>Black chimney hood, 60 cm wide, bottom at 155 cm (about 63 cm above the hob). Venting outside is best.</td></tr>
 <tr><td>Appliances</td><td>Induction hob 60 cm, built-in oven 60 cm, built-in microwave (38 cm niche), integrated dishwasher 60 cm, integrated fridge/freezer (TINAD, 185 cm, made for the METOD 220 cm unit). Oven and microwave in black glass.</td></tr>
 <tr><td>Sink and tap</td><td>Black KILSVIKEN 72×46 bowl with drainer, black DELSJÖN tap.</td></tr>
-<tr><td>Free space</td><td>1.4 m of floor in front of the tall units. Worktop for preparing food runs from the sink round the corner to the hob, about 1 m.</td></tr>
+<tr><td>Free space</td><td>1.4 m of floor in front of the tall units. Worktop for preparing food: the corner between the sink and the hob (about 65 cm), and 53 cm on the other side of the hob, over the drawers.</td></tr>
 </table>
 <p class="note">Sizes follow the IKEA METOD system. Ceiling: 240 cm at the south wall, sloping down to 212 cm at the north windows. The tall units (top 228 cm) get an 8–12 cm filler to the ceiling.</p>
 </div></div>
@@ -44,7 +44,7 @@ const {R,T,ln,dimV,dimH}=H;
 let p=H.room()+H.kitchen();
 p+=H.walls();
 const B=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="170" fill="var(--acc)"/><text x="${x}" y="${y+66}" text-anchor="middle" font-size="190" font-weight="700" fill="#fff">${n}</text>`;
-p+=B(1,2770,300)+B(2,3470,300)+B(3,4170,300)+B(4,4170,800)+B(5,4170,1300)+B(6,4170,2070)+B(7,4170,3100);
+p+=B(1,2770,300)+B(2,3470,300)+B(3,4170,300)+B(4,4170,940)+B(5,4170,1440)+B(6,4170,2070)+B(7,4170,3100);
 p+=dimH(-380,2470,4470,'2.00 m · east wall run');
 p+=dimV(4880,0,1770,'1.77')+dimV(4880,1770,2370,'0.60')+dimV(4880,2370,2800,'0.43')+dimV(4880,2800,3400,'0.60')+dimV(4880,3700,4500,'door');
 p+=T('1.4 m clear',3200,1300,'middle',180)+T('Riser',3770,2640,'end',170);
@@ -65,13 +65,14 @@ const hdim=(x,ys)=>ys.map((y,i)=>i?dimV(x,Y(y),Y(ys[i-1]),''):'').join('')+ys.ma
 let s=frame(4990);
 s+=box(0,920,1770,630,'#1c1c1c')+T('F235 backsplash',885,Y(1300),'middle',150);
 s+=plinth(0,1770)+box(0,80,600,800,'var(--front)')+T('end panel',300,Y(480),'middle',130,'var(--mute)');
-s+=front(600,400,[240,240,320]);
-s+=front(1000,600,[400,400]);
-s+=box(1600,80,170,800,'var(--front)')+T('filler',1685,Y(480),'middle',90,'var(--mute)');
+s+=box(600,80,40,800,'var(--front)');
+s+=front(640,600,[400,400]);
+s+=front(1240,400,[240,240,320]);
+s+=box(1640,80,130,800,'var(--front)')+T('filler',1705,Y(480),'middle',90,'var(--mute)');
 s+=box(0,880,1770,40,'var(--top)');
-s+=ln(1080,Y(925),1520,Y(925),'var(--ink)',16);
+s+=ln(720,Y(925),1160,Y(925),'var(--ink)',16);
 // hood
-s+=`<path d="M1000 ${Y(1550)}H1600L1520 ${Y(1650)}H1080Z" fill="#111" stroke="var(--ink)" stroke-width="12"/>`+box(1180,1650,240,750,'#111');
+s+=`<path d="M640 ${Y(1550)}H1240L1160 ${Y(1650)}H720Z" fill="#111" stroke="var(--ink)" stroke-width="12"/>`+box(820,1650,240,750,'#111');
 // oven tower
 s+=plinth(1770,600)+front(1770,600,[800])+box(1770,880,600,600,'#0d0d0d')+ln(1830,Y(1400),2310,Y(1400),'var(--mute)',10)+T('oven',2070,Y(1150),'middle',140)+box(1770,1480,600,400,'#0d0d0d')+T('microwave',2070,Y(1660),'middle',115)+box(1770,1880,600,400,'var(--front)')+box(1770,2280,600,120,'#2a2a2a');
 // riser
@@ -81,8 +82,8 @@ s+=plinth(2800,600)+front(2800,600,[1000,1200])+box(2800,2280,600,120,'#2a2a2a')
 // door + wall
 s+=box(3700,0,800,2050,'none','stroke-dasharray="40 30"')+T('door',4100,Y(1100),'middle',150);
 // outlets
-s+=sock(800,1100)+sock(1300,300,1)+sock(1300,2200,1)+sock(2010,2100,1)+sock(2130,2100,1)+sock(3100,2100,1)+sock(4700,300)+`<rect x="4640" y="${Y(1050)-90}" width="120" height="180" rx="16" fill="none" stroke="var(--ink)" stroke-width="14"/>`;
-s+=spot(600)+spot(1300)+spot(2070);
+s+=sock(1450,1100)+sock(940,300,1)+sock(940,2200,1)+sock(2010,2100,1)+sock(2130,2100,1)+sock(3100,2100,1)+sock(4700,300)+`<rect x="4640" y="${Y(1050)-90}" width="120" height="180" rx="16" fill="none" stroke="var(--ink)" stroke-width="14"/>`;
+s+=spot(600)+spot(1200)+spot(2070);
 s+=hdim(-120,[0,920,1550,2400]);
 document.getElementById('south').innerHTML=s;
 

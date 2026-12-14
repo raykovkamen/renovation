@@ -35,15 +35,15 @@ h2{font-size:18px;margin:0 0 6px}ul{margin:0;padding-left:1.1em}li{margin-bottom
 const {R,T,ln}=H;
 const rows=[
 {g:'Kitchen'},
-['P1','p','Hob connection box (behind the bottom drawer)','South wall, 130 cm from the east corner','30 cm'],
-['P2','p','Hood power, hidden in the chimney','South wall, 130 cm','220 cm'],
+['P1','p','Hob connection box (behind the bottom drawer)','South wall, 94 cm from the east corner','30 cm'],
+['P2','p','Hood power, hidden in the chimney','South wall, 94 cm','220 cm'],
 ['P3','p','Oven socket, in the top compartment of the tall unit','South wall, 200 cm','210 cm'],
 ['P4','p','Microwave socket, next to P3','South wall, 215 cm','210 cm'],
 ['P5','p','Fridge/freezer socket, in the top compartment','South wall, 310 cm','210 cm'],
 ['P6','p','Dishwasher socket, inside the sink cabinet (not behind the dishwasher)','East wall, 315 cm from the window corner','40 cm'],
 ['P7','p','Double worktop socket','East wall, 270 cm','110 cm'],
 ['P8','p','Double worktop socket','East wall, 415 cm (corner)','110 cm'],
-['P9','p','Double worktop socket','South wall, 80 cm from the east corner','110 cm'],
+['P9','p','Double worktop socket','South wall, 145 cm from the east corner','110 cm'],
 ['W1','w','Cold and hot water supply with shut-off valves','East wall, 337 and 357 cm','50 cm'],
 ['W2','w','Drain Ø50 for the sink and dishwasher','East wall, 347 cm','45 cm'],
 ['L1–L5','l','5 ceiling spots over the worktop front edge, about 60 cm from the walls. Plain on/off (task light; these spots are not dimmable)','Above the dishwasher, sink, corner, hob and oven','ceiling'],
@@ -87,9 +87,9 @@ s+=H.walls();
 s+=`<path d="M4170 1300V60" fill="none" stroke="var(--mute)" stroke-width="40" stroke-dasharray="80 50"/>`;
 const C=(t,x,y,cl)=>{const col={p:'var(--pow)',l:'var(--lit)',w:'var(--wat)',s:'var(--sw)'}[cl];const tc=(cl==='l'||cl==='s')?'#111':'#fff';const w=t.length>2?440:330;return `<rect x="${x-w/2}" y="${y-140}" width="${w}" height="280" rx="${cl==='s'?40:140}" fill="${col}" stroke="var(--bg)" stroke-width="20"/><text x="${x}" y="${y+62}" text-anchor="middle" font-size="175" font-weight="700" fill="${tc}">${t}</text>`};
 // kitchen power (south wall badges just inside wall)
-s+=C('P1',4250,1150,'p')+C('P2',4250,1460,'p')+C('P3',4250,1900,'p')+C('P4',4250,2210,'p')+C('P5',4250,3100,'p')+C('P9',4250,800,'p');
+s+=C('P1',4250,790,'p')+C('P2',4250,1090,'p')+C('P3',4250,1900,'p')+C('P4',4250,2210,'p')+C('P5',4250,3100,'p')+C('P9',4250,1450,'p');
 s+=C('P7',2700,220,'p')+C('P6',3150,220,'p')+C('W1',3530,220,'w')+C('W2',3530,520,'w')+C('P8',4000,220,'p');
-s+=C('L1',2770,720,'l')+C('L2',3300,720,'l')+C('L3',3720,720,'l')+C('L4',3700,1300,'l')+C('L5',3700,2070,'l');
+s+=C('L1',2770,720,'l')+C('L2',3300,720,'l')+C('L3',3720,720,'l')+C('L4',3700,1200,'l')+C('L5',3700,2070,'l');
 s+=C('S3',4250,500,'s');
 // living
 s+=C('P10',1375,560,'p')+C('P11',2600,3200,'p')+C('P12',230,4650,'p')+C('L6',1375,1830,'l')+C('L7',2430,6050,'l')+C('L8',1250,5850,'l');

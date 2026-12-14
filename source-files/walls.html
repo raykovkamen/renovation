@@ -54,10 +54,10 @@ document.getElementById('east').innerHTML=e;
 
 // SOUTH
 let s=frame(4990);
-s+=ghost(0,0,1770,920,'')+ghost(1000,1550,600,950,'')+T('hood',1300,Y(1700),'middle',120)+ghost(1770,0,600,2280,'oven')+ghost(2370,0,430,2500,'riser')+ghost(2800,0,600,2280,'fridge')+`<rect x="3700" y="${Y(2050)}" width="800" height="2050" fill="var(--bg)" stroke="var(--ink)" stroke-width="14"/>`+T('door',4100,Y(1000),'middle',140);
-s+=T('hob',1300,Y(1000)-30,'middle',120);
-s+=M('S3',450,1100,'s')+M('P9',800,1100,'p')+M('P1',1300,300,'p',1,'30 · hob')+M('P2',1300,2200,'p',1)+M('P3',1880,2100,'p',1)+M('P4',2250,2100,'p',1)+M('P5',3100,2100,'p',1)+M('S1',4620,1050,'s')+M('P13',4750,300,'p');
-s+=ruler(4990,[0,450,800,1300,2070,3100,3700,4500,4990])+hgrid([300,1100,2100,2400]);
+s+=ghost(0,0,1770,920,'')+ghost(640,1550,600,950,'')+T('hood',940,Y(1700),'middle',120)+ghost(1770,0,600,2280,'oven')+ghost(2370,0,430,2500,'riser')+ghost(2800,0,600,2280,'fridge')+`<rect x="3700" y="${Y(2050)}" width="800" height="2050" fill="var(--bg)" stroke="var(--ink)" stroke-width="14"/>`+T('door',4100,Y(1000),'middle',140);
+s+=T('hob',940,Y(1000)-30,'middle',120);
+s+=M('S3',450,1100,'s')+M('P9',1450,1100,'p')+M('P1',940,300,'p',1,'30 · hob')+M('P2',940,2200,'p',1)+M('P3',1880,2100,'p',1)+M('P4',2250,2100,'p',1)+M('P5',3100,2100,'p',1)+M('S1',4620,1050,'s')+M('P13',4750,300,'p');
+s+=ruler(4990,[0,450,940,1450,2070,3100,3700,4500,4990])+hgrid([300,1100,2100,2400]);
 document.getElementById('south').innerHTML=s;
 
 // NORTH (windows), 0 = east corner
@@ -84,7 +84,7 @@ document.getElementById('stepwall').innerHTML=q;
 // CEILING plan
 let c=H.room()+H.kitchen(.35)+`<g opacity=".35">`+H.R(575,0,1600,400,'var(--l)')+H.R(375,2550,2000,800,'var(--l)','rx="50"')+H.R(875,1650,1000,500,'var(--l)')+`</g>`+H.stair('#555')+H.walls();
 const L=(t,x,y)=>`<circle cx="${x}" cy="${y}" r="230" fill="var(--lit)" stroke="var(--bg)" stroke-width="20"/><text x="${x}" y="${y+60}" text-anchor="middle" font-size="170" font-weight="700" fill="#111">${t}</text>`;
-c+=L('L1',2770,600)+L('L2',3470,600)+L('L3',3870,600)+L('L4',3870,1300)+L('L5',3870,2070)+L('L6',1400,1900)+L('L7',2430,6050)+L('L8',1500,5300);
+c+=L('L1',2770,600)+L('L2',3470,600)+L('L3',3870,600)+L('L4',3870,1200)+L('L5',3870,2070)+L('L6',1400,1900)+L('L7',2430,6050)+L('L8',1500,5300);
 c+=T('sofa',1375,3050,'middle',170)+T('sofa table',1375,2380,'middle',140);
 c+=H.ln(150,0,150,5300,'var(--mute)',45)+H.ln(1420,7080,2830,7080,'var(--mute)',45)+H.R(2890,4790,1010,200,'#e9e9e6')+T('AC',3350,4700,'middle',150,'var(--ink)')+H.R(2080,5300,750,1400,'none','stroke-dasharray="60 50" stroke-opacity=".6"')+H.R(2050,7020,450,160,'var(--l)')+T('guest table',2430,6800,'middle',120)+L('L11',420,2700);
 document.getElementById('ceil').innerHTML=c;
